@@ -37,8 +37,12 @@ def material(name, color, metallic=0.0, roughness=0.7, emission=0.0):
     principled.inputs["Metallic"].default_value = metallic
     principled.inputs["Roughness"].default_value = roughness
     if emission > 0:
-        principled.inputs["Emission Color"].default_value = (*color, 1.0)
-        principled.inputs["Emission Strength"].default_value = emission
+        emission_color = principled.inputs.get("Emission Color") or principled.inputs.get("Emission")
+        emission_strength = principled.inputs.get("Emission Strength")
+        if emission_color:
+            emission_color.default_value = (*color, 1.0)
+        if emission_strength:
+            emission_strength.default_value = emission
     return mat
 
 def cube(name, location, scale, mat, bevel=0.0):
@@ -181,7 +185,7 @@ def render_one(exercise_id, animation_name, frame_fraction):
     world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.45
     scene.world = world
 
-    engine = "BLENDER_EEVEE_NEXT" if hasattr(bpy.types, "BLENDER_EEVEE_NEXT") else "BLENDER_EEVEE"
+    engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4, 2, 0) else "BLENDER_EEVEE"
     scene.render.engine = engine
     if hasattr(scene, "eevee"):
         scene.eevee.use_gtao = True
