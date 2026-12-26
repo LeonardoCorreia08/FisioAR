@@ -52,22 +52,367 @@ jobs:
           path: .ara3d-cache
           key: ara3d-data-${{ env.ARA3D_VERSION }}
 
-      - name: Decide whether to rebuild the full exercise models
+      - name: Decide which generated assets need rebuilding
         id: model_mode
         shell: bash
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
             rebuild="${{ inputs.rebuild_full_models }}"
+            if [[ "$rebuild" == "true" ]]; then
+              attach=true
+              render=true
+              hero=true
+            else
+              attach=false
+              render=false
+              hero=false
+            fi
           elif [[ "${{ github.event.before }}" =~ ^0+$ ]]; then
             rebuild=true
-          elif git diff --name-only "${{ github.event.before }}" "$GITHUB_SHA" | grep -Eq '^(model/|characters/)'; then
-            rebuild=true
+            attach=true
+            render=true
+            hero=true
           else
-            rebuild=false
+            changed="$(git diff --name-only "${{ github.event.before }}" "$GITHUB_SHA")"
+            if grep -Eq '^(model/|characters/)' <<< "$changed"; then
+              rebuild=true
+            else
+              rebuild=false
+            fi
+            if [[ "$rebuild" == "true" ]] || grep -Eq '^scripts/attach-exercise-equipment.py
+
+      - name: Prepare generated visual assets
+        run: |
+          set -euo pipefail
+          rm -rf models/mobile-exercises models/mobile-hero .build-human .rendered
+          mkdir -p models/mobile-exercises models/mobile-hero .build-human/hero .rendered/exercises
+          if [[ "${{ steps.model_mode.outputs.rebuild_hero }}" == "true" ]]; then
+            rm -rf models/hero
+          fi
+          if [[ "${{ steps.model_mode.outputs.render_thumbnails }}" == "true" ]]; then
+            rm -rf assets/exercises
+          fi
+          mkdir -p models/hero assets/exercises
+
+      - name: Prepare full model folders
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          rm -rf models/realistic models/exercises
+          mkdir -p models/realistic models/exercises .build-human/base
+
+      - name: Build base male and female human characters
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          npx -y "ara3d@${ARA3D_VERSION}" retarget model/ \
+            --params characters/fisioar-athlete-male.json \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail high \
+            --name fisioar-base-library \
+            --out models/realistic
+
+      - name: Generate one dedicated GLB for each exercise
+        if: steps.model_mode.outputs.rebuild == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS='|' read -r exercise_id source_file avatar expected_animation; do
+            [[ -z "$exercise_id" ]] && continue
+
+            case "$avatar" in
+              male)
+                params="characters/fisioar-athlete-male.json"
+                character_label="Masculino"
+                ;;
+              female)
+                params="characters/fisioar-athlete-female.json"
+                character_label="Feminino"
+                ;;
+              *)
+                echo "Avatar desconhecido: $avatar" >&2
+                exit 1
+                ;;
+            esac
+
+            output_dir=".build-human/$exercise_id"
+            mkdir -p "$output_dir"
+
+            echo "Gerando $exercise_id com $avatar — $expected_animation"
+            npx -y "ara3d@${ARA3D_VERSION}" retarget "model/$source_file" \
+              --params "$params" \
+              --formats glb \
+              --detail high \
+              --name "fisioar-$exercise_id" \
+              --out "$output_dir"
+
+            generated="$output_dir/FisioAR_Atleta_$character_label.glb"
+            if [[ ! -f "$generated" ]]; then
+              generated="$(find "$output_dir" -maxdepth 1 -type f -name '*.glb' -print -quit)"
+            fi
+            if [[ -z "$generated" || ! -f "$generated" ]]; then
+              echo "GLB não foi gerado para $exercise_id" >&2
+              find "$output_dir" -maxdepth 2 -type f -print
+              exit 1
+            fi
+
+            cp "$generated" "models/exercises/$exercise_id.glb"
+          done <<'EXERCISES'
+          back-squat|BackSquat.glb|male|Back squat
+          bicycle-crunch|BicycleCrunch.glb|female|Bicycle crunch
+          burpee|Burpee.glb|male|Burpee
+          jumping-jacks|JumpingJacks.glb|female|Jumping jacks
+          kettlebell-swing|KettlebellSwing.glb|male|Kettlebell swing
+          overhead-squat|OverheadSquat.glb|female|Overhead squat
+          pike-walk|PikeWalk.glb|male|Pike walk
+          pistol|Pistol.glb|female|Pistol
+          plank|Plank.glb|male|Plank
+          push-up|PushUp.glb|female|Push up
+          quick-steps|QuickSteps.glb|male|Quick steps
+          situps|Situps.glb|female|Situps
+          start-bicycle-situp|StartBicycleSitUp.glb|female|Start bicycle sit up
+          EXERCISES
+
+      - name: Build a low-poly jumping-jacks hero model
+        if: steps.model_mode.outputs.rebuild_hero == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .build-human/hero models/hero
+          npx -y "ara3d@${ARA3D_VERSION}" retarget model/JumpingJacks.glb \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail low \
+            --name fisioar-polichinelo-lowpoly \
+            --out .build-human/hero
+          generated="$(find .build-human/hero -maxdepth 1 -type f -name '*.glb' -print -quit)"
+          if [[ -z "$generated" ]]; then
+            echo "O modelo low-poly do polichinelo não foi gerado." >&2
+            find .build-human/hero -maxdepth 2 -type f -print
+            exit 1
+          fi
+          cp "$generated" models/hero/fisioar-polichinelo-lowpoly.glb
+
+      - name: Install Blender and WebP encoder
+        if: steps.model_mode.outputs.attach_equipment == 'true' || steps.model_mode.outputs.render_thumbnails == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender webp python3-numpy libegl1 libgl1 xvfb
+
+      - name: Attach equipment to animated rigs and ground exercise models
+        if: steps.model_mode.outputs.attach_equipment == 'true'
+        run: |
+          set -euo pipefail
+          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+
+      - name: Generate low-poly mobile GLB variants
+        run: |
+          set -euo pipefail
+          bash scripts/build-mobile-models.sh
+
+      - name: Render lightweight static thumbnails from exercise movements
+        if: steps.model_mode.outputs.render_thumbnails == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .rendered/exercises assets/exercises
+          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
+          for image in .rendered/exercises/*.png; do
+            id="$(basename "$image" .png)"
+            cwebp -quiet -q 88 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
+          done
+          rm -rf .rendered
+          echo "Generated thumbnails:"
+          du -h assets/exercises/*.webp
+
+      - name: Validate each model, animation, scale and write manifest
+        run: node scripts/validate-fisioar-human-models.mjs
+
+      - name: Commit generated GLB models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/realistic models/exercises models/hero models/mobile-exercises models/mobile-hero assets/exercises
+          if git diff --cached --quiet; then
+            echo "No generated model changes."
+            exit 0
+          fi
+          git commit -m "Generate single-animation human GLBs for FisioAR exercises"
+          git pull --rebase origin main
+          git push
+ <<< "$changed"; then
+              attach=true
+            else
+              attach=false
+            fi
+            if [[ "$attach" == "true" ]] || grep -Eq '^scripts/render-exercise-thumbnails.py
+
+      - name: Prepare generated visual assets
+        run: |
+          set -euo pipefail
+          rm -rf models/hero models/mobile-exercises models/mobile-hero assets/exercises .build-human .rendered
+          mkdir -p models/hero models/mobile-exercises models/mobile-hero assets/exercises .build-human/hero .rendered/exercises
+
+      - name: Prepare full model folders
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          rm -rf models/realistic models/exercises
+          mkdir -p models/realistic models/exercises .build-human/base
+
+      - name: Build base male and female human characters
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          npx -y "ara3d@${ARA3D_VERSION}" retarget model/ \
+            --params characters/fisioar-athlete-male.json \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail high \
+            --name fisioar-base-library \
+            --out models/realistic
+
+      - name: Generate one dedicated GLB for each exercise
+        if: steps.model_mode.outputs.rebuild == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS='|' read -r exercise_id source_file avatar expected_animation; do
+            [[ -z "$exercise_id" ]] && continue
+
+            case "$avatar" in
+              male)
+                params="characters/fisioar-athlete-male.json"
+                character_label="Masculino"
+                ;;
+              female)
+                params="characters/fisioar-athlete-female.json"
+                character_label="Feminino"
+                ;;
+              *)
+                echo "Avatar desconhecido: $avatar" >&2
+                exit 1
+                ;;
+            esac
+
+            output_dir=".build-human/$exercise_id"
+            mkdir -p "$output_dir"
+
+            echo "Gerando $exercise_id com $avatar — $expected_animation"
+            npx -y "ara3d@${ARA3D_VERSION}" retarget "model/$source_file" \
+              --params "$params" \
+              --formats glb \
+              --detail high \
+              --name "fisioar-$exercise_id" \
+              --out "$output_dir"
+
+            generated="$output_dir/FisioAR_Atleta_$character_label.glb"
+            if [[ ! -f "$generated" ]]; then
+              generated="$(find "$output_dir" -maxdepth 1 -type f -name '*.glb' -print -quit)"
+            fi
+            if [[ -z "$generated" || ! -f "$generated" ]]; then
+              echo "GLB não foi gerado para $exercise_id" >&2
+              find "$output_dir" -maxdepth 2 -type f -print
+              exit 1
+            fi
+
+            cp "$generated" "models/exercises/$exercise_id.glb"
+          done <<'EXERCISES'
+          back-squat|BackSquat.glb|male|Back squat
+          bicycle-crunch|BicycleCrunch.glb|female|Bicycle crunch
+          burpee|Burpee.glb|male|Burpee
+          jumping-jacks|JumpingJacks.glb|female|Jumping jacks
+          kettlebell-swing|KettlebellSwing.glb|male|Kettlebell swing
+          overhead-squat|OverheadSquat.glb|female|Overhead squat
+          pike-walk|PikeWalk.glb|male|Pike walk
+          pistol|Pistol.glb|female|Pistol
+          plank|Plank.glb|male|Plank
+          push-up|PushUp.glb|female|Push up
+          quick-steps|QuickSteps.glb|male|Quick steps
+          situps|Situps.glb|female|Situps
+          start-bicycle-situp|StartBicycleSitUp.glb|female|Start bicycle sit up
+          EXERCISES
+
+      - name: Build a low-poly jumping-jacks hero model
+        run: |
+          set -euo pipefail
+          mkdir -p .build-human/hero models/hero
+          npx -y "ara3d@${ARA3D_VERSION}" retarget model/JumpingJacks.glb \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail low \
+            --name fisioar-polichinelo-lowpoly \
+            --out .build-human/hero
+          generated="$(find .build-human/hero -maxdepth 1 -type f -name '*.glb' -print -quit)"
+          if [[ -z "$generated" ]]; then
+            echo "O modelo low-poly do polichinelo não foi gerado." >&2
+            find .build-human/hero -maxdepth 2 -type f -print
+            exit 1
+          fi
+          cp "$generated" models/hero/fisioar-polichinelo-lowpoly.glb
+
+      - name: Install Blender and WebP encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender webp python3-numpy libegl1 libgl1 xvfb
+
+      - name: Attach equipment to animated rigs and ground exercise models
+        run: |
+          set -euo pipefail
+          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+
+      - name: Generate low-poly mobile GLB variants
+        run: |
+          set -euo pipefail
+          bash scripts/build-mobile-models.sh
+
+      - name: Render lightweight static thumbnails from exercise movements
+        run: |
+          set -euo pipefail
+          mkdir -p .rendered/exercises assets/exercises
+          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
+          for image in .rendered/exercises/*.png; do
+            id="$(basename "$image" .png)"
+            cwebp -quiet -q 88 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
+          done
+          rm -rf .rendered
+          echo "Generated thumbnails:"
+          du -h assets/exercises/*.webp
+
+      - name: Validate each model, animation, scale and write manifest
+        run: node scripts/validate-fisioar-human-models.mjs
+
+      - name: Commit generated GLB models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/realistic models/exercises models/hero models/mobile-exercises models/mobile-hero assets/exercises
+          if git diff --cached --quiet; then
+            echo "No generated model changes."
+            exit 0
+          fi
+          git commit -m "Generate single-animation human GLBs for FisioAR exercises"
+          git pull --rebase origin main
+          git push
+ <<< "$changed"; then
+              render=true
+            else
+              render=false
+            fi
+            if [[ "$rebuild" == "true" ]]; then hero=true; else hero=false; fi
           fi
           echo "rebuild=$rebuild" >> "$GITHUB_OUTPUT"
+          echo "attach_equipment=$attach" >> "$GITHUB_OUTPUT"
+          echo "render_thumbnails=$render" >> "$GITHUB_OUTPUT"
+          echo "rebuild_hero=$hero" >> "$GITHUB_OUTPUT"
           echo "Rebuild full exercise models: $rebuild"
+          echo "Attach equipment / ground GLBs: $attach"
+          echo "Render static thumbnails: $render"
+          echo "Rebuild hero model: $hero"
 
       - name: Prepare generated visual assets
         run: |
