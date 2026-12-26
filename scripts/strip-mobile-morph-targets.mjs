@@ -1,11 +1,12 @@
 import { NodeIO } from "@gltf-transform/core";
+import { KHRMeshQuantization } from "@gltf-transform/extensions";
 
 const [inputPath, outputPath] = process.argv.slice(2);
 if (!inputPath || !outputPath) {
   throw new Error("Uso: node strip-mobile-morph-targets.mjs entrada.glb saida.glb");
 }
 
-const io = new NodeIO();
+const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
 const document = await io.read(inputPath);
 const root = document.getRoot();
 
