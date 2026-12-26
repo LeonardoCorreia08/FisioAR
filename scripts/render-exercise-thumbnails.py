@@ -171,8 +171,8 @@ def render_one(exercise_id, animation_name, frame_fraction):
     camera.location = target + Vector((dimensions.x * 0.30 + 2.4, -8.8, dimensions.z * 0.22 + 2.0))
     aim(camera, target)
     camera_data.type = "ORTHO"
-    camera_data.ortho_scale = max(dimensions.x * 1.12, dimensions.z * 1.42,
-                                  dimensions.y * 1.24, 2.45)
+    camera_data.ortho_scale = max(dimensions.x * 1.35, dimensions.z * 1.55,
+                                  dimensions.y * 1.12, 1.8)
     scene.camera = camera
 
     add_area_light("Large soft key", target + Vector((-3.5, -4.0, 6.0)), target, 1450, 5.0, (0.84, 0.92, 1.0))
