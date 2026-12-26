@@ -8,6 +8,8 @@ on:
       - "model/*.glb"
       - "scripts/validate-fisioar-human-models.mjs"
       - "scripts/render-exercise-thumbnails.py"
+      - "scripts/attach-exercise-equipment.py"
+      - "scripts/build-mobile-models.sh"
       - ".github/workflows/build-fisioar-human-models.yml"
   workflow_dispatch:
     inputs:
@@ -69,8 +71,8 @@ jobs:
       - name: Prepare generated visual assets
         run: |
           set -euo pipefail
-          rm -rf models/hero assets/exercises .build-human .rendered
-          mkdir -p models/hero assets/exercises .build-human/hero .rendered/exercises
+          rm -rf models/hero models/mobile-exercises models/mobile-hero assets/exercises .build-human .rendered
+          mkdir -p models/hero models/mobile-exercises models/mobile-hero assets/exercises .build-human/hero .rendered/exercises
 
       - name: Prepare full model folders
         if: steps.model_mode.outputs.rebuild == 'true'
@@ -176,6 +178,16 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y blender webp python3-numpy libegl1 libgl1 xvfb
 
+      - name: Attach equipment to animated rigs and ground exercise models
+        run: |
+          set -euo pipefail
+          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+
+      - name: Generate low-poly mobile GLB variants
+        run: |
+          set -euo pipefail
+          bash scripts/build-mobile-models.sh
+
       - name: Render lightweight static thumbnails from exercise movements
         run: |
           set -euo pipefail
@@ -197,7 +209,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models/realistic models/exercises models/hero assets/exercises
+          git add models/realistic models/exercises models/hero models/mobile-exercises models/mobile-hero assets/exercises
           if git diff --cached --quiet; then
             echo "No generated model changes."
             exit 0
