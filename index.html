@@ -99,14 +99,9 @@
     .exercise-card:hover{transform:translateY(-5px);border-color:rgba(57,215,208,.32);box-shadow:0 20px 40px rgba(0,0,0,.24)}
     .card-visual{height:158px;position:relative;background:#020508;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.07)}
     .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 72%,rgba(0,0,0,.55))}
-    .card-visual .card-preview-host{position:absolute;inset:0;z-index:0}
-    .card-visual .card-preview-host model-viewer{position:absolute;inset:0;width:100%;height:100%;background:#020508;--poster-color:#020508;opacity:0;transition:opacity .2s}
-    .card-visual .card-preview-host model-viewer.is-loaded{opacity:1}
-    .card-preview-state{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at 50% 55%,rgba(57,215,208,.09),transparent 55%),#020508;color:#86a2b7;pointer-events:none}
-    .card-preview-state[hidden]{display:none}
-    .card-preview-state span{font-size:28px;color:var(--cyan);opacity:.8}
-    .card-preview-state small{font-size:9px;letter-spacing:.5px;text-align:center;padding:0 12px}
-    .card-preview-state.is-loading small{color:#b8d4e4}
+    .card-visual{background:linear-gradient(145deg,#263f43 0%,#1b3037 48%,#101d27 100%)}
+    .card-visual .card-model{position:absolute;inset:0;z-index:0;width:100%;height:100%;background:transparent;--poster-color:transparent}
+    .card-visual .card-model::part(default-progress-bar){background:var(--cyan);height:3px}
 
     .hero-content{position:relative;z-index:1;max-width:56%}
     .hero-demo{position:absolute;z-index:1;right:2.5%;top:9%;width:39%;height:82%;border:1px solid rgba(115,229,224,.24);border-radius:18px;overflow:hidden;background:#02070c;box-shadow:0 14px 35px rgba(0,0,0,.3)}
@@ -620,11 +615,17 @@
     $("#musclePanelSummary").textContent = "Principais grupos musculares envolvidos em " + exercise.pt.toLowerCase() + ".";
   }
 
+  const EXERCISE_ANIMATIONS = {
+    "back-squat":"Back squat","bicycle-crunch":"Bicycle crunch","burpee":"Burpee",
+    "jumping-jacks":"Jumping jacks","kettlebell-swing":"Kettlebell swing",
+    "overhead-squat":"Overhead squat","pike-walk":"Pike walk","pistol":"Pistol",
+    "plank":"Plank","push-up":"Push up","quick-steps":"Quick steps",
+    "situps":"Situps","start-bicycle-situp":"Start bicycle sit up"
+  };
+  const FISIOAR_GYM_HDR = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr";
   let currentExercise = null;
   let currentSection = "catalog";
   let modelsReady = false;
-  let cardPreviewObserver = null;
-  let cardPreviewCandidates = new Map();
 
   const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -645,121 +646,33 @@
     saveHistory();
   }
 
-  function releaseCardPreview(host) {
-    if (!host) return;
-    const model = host.querySelector("model-viewer");
-    if (model) {
-      try { model.pause(); } catch (_) {}
-      model.removeAttribute("src");
-      model.remove();
-    }
-    const state = host.parentElement?.querySelector("[data-preview-state]");
-    if (state) {
-      state.hidden = false;
-      state.classList.remove("is-loading");
-      const small = state.querySelector("small");
-      if (small) small.textContent = "Prévia 3D sob demanda";
-    }
-  }
-
-  function suspendCardPreviews() {
-    if (cardPreviewObserver) {
-      cardPreviewObserver.disconnect();
-      cardPreviewObserver = null;
-    }
-    cardPreviewCandidates.clear();
-    document.querySelectorAll(".card-preview-host").forEach(releaseCardPreview);
-  }
-
-  function activateCardPreview(host) {
-    if (!host || host.querySelector("model-viewer")) return;
-    const source = host.dataset.modelSrc;
-    if (!source) return;
-
-    const state = host.parentElement?.querySelector("[data-preview-state]");
-    if (state) {
-      state.hidden = false;
-      state.classList.add("is-loading");
-      const small = state.querySelector("small");
-      if (small) small.textContent = "Carregando modelo 3D…";
-    }
-
-    const model = document.createElement("model-viewer");
-    model.setAttribute("alt",host.dataset.modelAlt || "Modelo humano 3D do exercício");
-    model.setAttribute("camera-controls","");
-    model.setAttribute("touch-action","pan-y");
-    model.setAttribute("shadow-intensity","0.7");
-    model.setAttribute("exposure","1");
-    model.setAttribute("loading","eager");
-    model.setAttribute("reveal","manual");
-    model.setAttribute("interaction-prompt","none");
-    if (host.dataset.animation) model.setAttribute("animation-name",host.dataset.animation);
-
-    model.setAttribute("skybox-image","https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr");
-    model.addEventListener("load", async () => {
-      model.classList.add("is-loaded");
-      const previewState = host.parentElement?.querySelector("[data-preview-state]");
-      if (previewState) previewState.hidden = true;
-      try {
-        await model.updateComplete;
-        model.currentTime = 0;
-        if (model.availableAnimations && model.availableAnimations.length) model.play({repetitions:Infinity});
-      } catch (error) {
-        console.warn("Não foi possível iniciar a animação da prévia.",error);
-      }
-    }, { once:true });
-    model.addEventListener("error", () => {
-      const previewState = host.parentElement?.querySelector("[data-preview-state]");
-      if (previewState) {
-        previewState.hidden = false;
-        previewState.classList.remove("is-loading");
-        const small = previewState.querySelector("small");
-        if (small) small.textContent = "Não foi possível carregar a prévia";
-      }
-    }, { once:true });
-
-    host.appendChild(model);
-    model.setAttribute("autoplay","");
-    model.src = source;
-  }
-
-  function scheduleCardPreviews() {
-    if (!modelsReady || currentSection !== "catalog") return;
-    const maxActive = window.matchMedia("(max-width: 680px)").matches ? 1 : 2;
-    const selected = [...cardPreviewCandidates.entries()]
-      .sort((a,b) => b[1].ratio - a[1].ratio || Math.abs(a[1].top) - Math.abs(b[1].top))
-      .slice(0,maxActive)
-      .map(([host]) => host);
-    const selectedSet = new Set(selected);
-    document.querySelectorAll(".card-preview-host").forEach((host) => {
-      if (selectedSet.has(host)) activateCardPreview(host);
-      else if (host.querySelector("model-viewer")) releaseCardPreview(host);
-    });
-  }
-
-  function setupCardPreviews() {
-    suspendCardPreviews();
-    if (!modelsReady || currentSection !== "catalog") return;
-    const hosts = [...document.querySelectorAll(".card-preview-host")];
-    if (!hosts.length) return;
-    if (!("IntersectionObserver" in window)) {
-      activateCardPreview(hosts[0]);
-      return;
-    }
-    cardPreviewObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && entry.intersectionRatio > 0.05) {
-          cardPreviewCandidates.set(entry.target,{
-            ratio:entry.intersectionRatio,
-            top:entry.boundingClientRect.top
-          });
-        } else {
-          cardPreviewCandidates.delete(entry.target);
+  function initializeCardModels() {
+    document.querySelectorAll("#exerciseGrid .card-model").forEach((model) => {
+      if (model.dataset.animationBound === "true") return;
+      model.dataset.animationBound = "true";
+      model.addEventListener("load", async () => {
+        try {
+          await model.updateComplete;
+          const requested = model.dataset.animation || model.getAttribute("animation-name") || "";
+          const available = model.availableAnimations || [];
+          const clip = available.includes(requested) ? requested : (available[0] || "");
+          if (clip) {
+            model.setAttribute("animation-name",clip);
+            model.currentTime = 0;
+            model.play({repetitions:Infinity});
+          }
+        } catch (error) {
+          console.error("Falha ao iniciar a animação do card.",error);
         }
       });
-      scheduleCardPreviews();
-    }, { root:null, rootMargin:"0px", threshold:[0.05,0.2,0.45,0.7,0.95] });
-    hosts.forEach((host) => cardPreviewObserver.observe(host));
+      model.addEventListener("error", () => console.error("Falha ao carregar GLB do card:",model.src));
+      if (model.availableAnimations?.length) {
+        const requested=model.dataset.animation || model.getAttribute("animation-name") || "";
+        const clip=model.availableAnimations.includes(requested)?requested:model.availableAnimations[0];
+        model.setAttribute("animation-name",clip);
+        model.play({repetitions:Infinity});
+      }
+    });
   }
 
   function updateHeroPreview() {
@@ -793,8 +706,7 @@
     const favorite = favorites.has(exercise.id);
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
-        '<div class="card-preview-host" data-model-src="' + escapeHTML(modelsReady ? exercise.model : "") + '" data-model-alt="Pessoa humana realista em 3D executando: ' + escapeHTML(exercise.pt) + '" data-animation="' + escapeHTML(exercise.animation || "Armature|mixamo.com|Layer0") + '"></div>' +
-        '<div class="card-preview-state" data-preview-state><span>✳</span><small>Prévia 3D sob demanda</small></div>' +
+        '<model-viewer class="card-model" src="' + escapeHTML("models/exercises/" + exercise.id + ".glb") + '" alt="Atleta humano 3D executando ' + escapeHTML(exercise.pt) + '" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1.12" skybox-image="' + FISIOAR_GYM_HDR + '" animation-name="' + escapeHTML(exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "") + '" autoplay loading="lazy" reveal="auto" interaction-prompt="none" data-animation="' + escapeHTML(exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "") + '"></model-viewer>' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
         '<span class="visual-hint">PESSOA HUMANA 3D · ANIMADA</span>' +
@@ -811,7 +723,7 @@
   }
 
   function renderCatalog() {
-    suspendCardPreviews();
+    
     const query = $("#searchInput").value.trim().toLocaleLowerCase("pt-BR");
     const level = $("#difficultyFilter").value;
     const group = $("#groupFilter").value;
@@ -824,7 +736,7 @@
       ? filtered.map(cardMarkup).join("")
       : '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>Nenhum exercício encontrado</h3><p>Tente outro termo ou limpe os filtros.</p></div>';
     document.querySelectorAll("#quickFilters .chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.group === group));
-    setupCardPreviews();
+    initializeCardModels();
   }
 
   function renderFavorites() {
@@ -864,10 +776,10 @@
     $("#breadcrumbCurrent").textContent = labels[section] || "FisioAR";
     $("#hero").style.display = section === "catalog" ? "" : "none";
     if (section === "catalog") {
-      setupCardPreviews();
+      
       updateHeroPreview();
     } else {
-      suspendCardPreviews();
+      
       updateHeroPreview();
     }
     if (section === "favorites") renderFavorites();
@@ -881,18 +793,18 @@
     if (!exercise) return;
     currentExercise = exercise;
     recordView(exercise);
-    suspendCardPreviews();
+    
     $("#detailTitle").textContent = exercise.pt + " (" + exercise.name + ")";
     const model = $("#detailModel");
     model.pause();
     model.removeAttribute("src");
-    model.setAttribute("skybox-image","https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr");
-    model.setAttribute("animation-name",exercise.animation || "Armature|mixamo.com|Layer0");
+    model.setAttribute("skybox-image",FISIOAR_GYM_HDR);
+    model.setAttribute("animation-name",exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "");
     model.alt = "Pessoa humana realista em 3D executando " + exercise.pt;
     model.addEventListener("load", async () => {
       try {
         await model.updateComplete;
-        const selectedClip = exercise.animation || "Armature|mixamo.com|Layer0";
+        const selectedClip = exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "";
         if (model.availableAnimations && model.availableAnimations.includes(selectedClip)) {
           model.currentTime = 0;
           model.play({repetitions:Infinity});
@@ -932,7 +844,6 @@
     detailModel.removeAttribute("src");
     $("#detailOverlay").classList.remove("open");
     document.body.style.overflow = "";
-    if (currentSection === "catalog") setupCardPreviews();
   }
 
   document.querySelectorAll(".nav-btn").forEach((button) => button.addEventListener("click", () => showSection(button.dataset.section)));
@@ -1100,10 +1011,7 @@
   $("#heroExerciseCount").textContent = EXERCISES.length;
   renderCatalog();
   renderProgress();
-  window.addEventListener("resize", () => {
-    scheduleCardPreviews();
-    updateHeroPreview();
-  }, { passive:true });
+  window.addEventListener("resize", updateHeroPreview, { passive:true });
   loadRealisticHumanModels();
 </script>
 </body>
