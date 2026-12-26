@@ -130,4 +130,5 @@ jobs:
             exit 0
           fi
           git commit -m "Generate single-animation human GLBs for FisioAR exercises"
+          git pull --rebase origin main
           git push
