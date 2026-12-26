@@ -138,13 +138,13 @@ jobs:
       - name: Install Blender and WebP encoder
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender webp
+          sudo apt-get install -y blender webp python3-numpy
 
       - name: Render lightweight static thumbnails from exercise movements
         run: |
           set -euo pipefail
           mkdir -p .rendered/exercises assets/exercises
-          blender --background --factory-startup --python scripts/render-exercise-thumbnails.py
+          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" blender --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
           for image in .rendered/exercises/*.png; do
             id="$(basename "$image" .png)"
             cwebp -quiet -q 82 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
