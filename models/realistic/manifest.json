@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T07:27:46.081Z",
+  "generatedAt": "2026-12-26T08:00:54.269Z",
   "generator": "Ara 3D Gen + Blender",
   "license": "MakeHuman CC0 character data; Ara 3D Gen MIT tooling; Blender GPL; exercise thumbnails rendered from project GLBs.",
   "heroModel": {
@@ -15,11 +15,11 @@
   "models": [
     {
       "file": "FisioAR_Atleta_Masculino.glb",
-      "bytes": 15226792,
-      "nodes": 71,
+      "bytes": 15516828,
+      "nodes": 75,
       "meshes": 1,
-      "joints": 69,
-      "triangles": 164872,
+      "joints": 73,
+      "triangles": 143258,
       "animations": [
         "Back squat",
         "Bicycle crunch",
@@ -66,12 +66,12 @@
       "id": "back-squat",
       "file": "back-squat.glb",
       "thumbnail": "assets/exercises/back-squat.webp",
-      "thumbnailBytes": 105362,
+      "thumbnailBytes": 98084,
       "avatar": "male",
-      "bytes": 13508952,
+      "bytes": 13641088,
       "meshes": 1,
-      "joints": 69,
-      "triangles": 164872,
+      "joints": 73,
+      "triangles": 143258,
       "animations": [
         "Back squat"
       ]
@@ -80,7 +80,7 @@
       "id": "bicycle-crunch",
       "file": "bicycle-crunch.glb",
       "thumbnail": "assets/exercises/bicycle-crunch.webp",
-      "thumbnailBytes": 100566,
+      "thumbnailBytes": 100918,
       "avatar": "female",
       "bytes": 11432268,
       "meshes": 1,
@@ -94,12 +94,12 @@
       "id": "burpee",
       "file": "burpee.glb",
       "thumbnail": "assets/exercises/burpee.webp",
-      "thumbnailBytes": 76776,
+      "thumbnailBytes": 72006,
       "avatar": "male",
-      "bytes": 13402136,
+      "bytes": 13524740,
       "meshes": 1,
-      "joints": 69,
-      "triangles": 164872,
+      "joints": 73,
+      "triangles": 143258,
       "animations": [
         "Burpee"
       ]
@@ -108,7 +108,7 @@
       "id": "jumping-jacks",
       "file": "jumping-jacks.glb",
       "thumbnail": "assets/exercises/jumping-jacks.webp",
-      "thumbnailBytes": 85590,
+      "thumbnailBytes": 85800,
       "avatar": "female",
       "bytes": 11429752,
       "meshes": 1,
@@ -122,12 +122,12 @@
       "id": "kettlebell-swing",
       "file": "kettlebell-swing.glb",
       "thumbnail": "assets/exercises/kettlebell-swing.webp",
-      "thumbnailBytes": 87640,
+      "thumbnailBytes": 82574,
       "avatar": "male",
-      "bytes": 13358096,
+      "bytes": 13476776,
       "meshes": 1,
-      "joints": 69,
-      "triangles": 164872,
+      "joints": 73,
+      "triangles": 143258,
       "animations": [
         "Kettlebell swing"
       ]
@@ -136,7 +136,7 @@
       "id": "overhead-squat",
       "file": "overhead-squat.glb",
       "thumbnail": "assets/exercises/overhead-squat.webp",
-      "thumbnailBytes": 99156,
+      "thumbnailBytes": 92286,
       "avatar": "female",
       "bytes": 11459900,
       "meshes": 1,
@@ -150,12 +150,12 @@
       "id": "pike-walk",
       "file": "pike-walk.glb",
       "thumbnail": "assets/exercises/pike-walk.webp",
-      "thumbnailBytes": 104928,
+      "thumbnailBytes": 100140,
       "avatar": "male",
-      "bytes": 13527792,
+      "bytes": 13661608,
       "meshes": 1,
-      "joints": 69,
-      "triangles": 164872,
+      "joints": 73,
+      "triangles": 143258,
       "animations": [
         "Pike walk"
       ]
@@ -164,7 +164,7 @@
       "id": "pistol",
       "file": "pistol.glb",
       "thumbnail": "assets/exercises/pistol.webp",
-      "thumbnailBytes": 87442,
+      "thumbnailBytes": 88880,
       "avatar": "female",
       "bytes": 11541672,
       "meshes": 1,
@@ -178,12 +178,12 @@
       "id": "plank",
       "file": "plank.glb",
       "thumbnail": "assets/exercises/plank.webp",
-      "thumbnailBytes": 102272,
+      "thumbnailBytes": 98142,
       "avatar": "male",
-      "bytes": 13395836,
+      "bytes": 13517884,
       "meshes": 1,
-      "joints": 69,
-      "triangles": 164872,
+      "joints": 73,
+      "triangles": 143258,
       "animations": [
         "Plank"
       ]
@@ -192,7 +192,7 @@
       "id": "push-up",
       "file": "push-up.glb",
       "thumbnail": "assets/exercises/push-up.webp",
-      "thumbnailBytes": 100632,
+      "thumbnailBytes": 100716,
       "avatar": "female",
       "bytes": 11447332,
       "meshes": 1,
@@ -206,12 +206,12 @@
       "id": "quick-steps",
       "file": "quick-steps.glb",
       "thumbnail": "assets/exercises/quick-steps.webp",
-      "thumbnailBytes": 88932,
+      "thumbnailBytes": 79794,
       "avatar": "male",
-      "bytes": 13559212,
+      "bytes": 13695824,
       "meshes": 1,
-      "joints": 69,
-      "triangles": 164872,
+      "joints": 73,
+      "triangles": 143258,
       "animations": [
         "Quick steps"
       ]
@@ -220,7 +220,7 @@
       "id": "situps",
       "file": "situps.glb",
       "thumbnail": "assets/exercises/situps.webp",
-      "thumbnailBytes": 102494,
+      "thumbnailBytes": 102496,
       "avatar": "female",
       "bytes": 11475016,
       "meshes": 1,
@@ -234,7 +234,7 @@
       "id": "start-bicycle-situp",
       "file": "start-bicycle-situp.glb",
       "thumbnail": "assets/exercises/start-bicycle-situp.webp",
-      "thumbnailBytes": 98154,
+      "thumbnailBytes": 98216,
       "avatar": "female",
       "bytes": 11622068,
       "meshes": 1,
