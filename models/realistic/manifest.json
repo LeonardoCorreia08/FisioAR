@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:50:57.479Z",
+  "generatedAt": "2026-12-26T20:35:59.349Z",
   "generator": "Ara 3D Gen + Blender",
   "license": "MakeHuman CC0 character data; Ara 3D Gen MIT tooling; Blender GPL; exercise thumbnails rendered from project GLBs.",
   "heroModel": {
@@ -12,16 +12,317 @@
       "Jumping jacks"
     ],
     "mobileFile": "fisioar-polichinelo-mobile.glb",
-    "mobileBytes": 1160640,
-    "mobileTriangles": 12884,
+    "mobileBytes": 512864,
+    "mobileTriangles": 6967,
     "mobileMorphTargets": 0,
-    "mobileImageBytes": 737222
+    "mobileImageBytes": 231792
   },
   "models": [
     {
       "file": "FisioAR_Atleta_Masculino.glb",
       "bytes": 15516828,
-      "nodes": 75,
+      "nodes": [
+        {
+          "index": 0,
+          "name": "FisioAR_Atleta_Masculino"
+        },
+        {
+          "index": 1,
+          "name": "Armature"
+        },
+        {
+          "index": 2,
+          "name": "Hips"
+        },
+        {
+          "index": 3,
+          "name": "Spine"
+        },
+        {
+          "index": 4,
+          "name": "Spine1"
+        },
+        {
+          "index": 5,
+          "name": "Spine2"
+        },
+        {
+          "index": 6,
+          "name": "Neck"
+        },
+        {
+          "index": 7,
+          "name": "Head"
+        },
+        {
+          "index": 8,
+          "name": "HeadTop_End"
+        },
+        {
+          "index": 9,
+          "name": "Jaw"
+        },
+        {
+          "index": 10,
+          "name": "LeftEye"
+        },
+        {
+          "index": 11,
+          "name": "RightEye"
+        },
+        {
+          "index": 12,
+          "name": "LeftShoulder"
+        },
+        {
+          "index": 13,
+          "name": "LeftArm"
+        },
+        {
+          "index": 14,
+          "name": "LeftForeArm"
+        },
+        {
+          "index": 15,
+          "name": "LeftHand"
+        },
+        {
+          "index": 16,
+          "name": "LeftHandThumb1"
+        },
+        {
+          "index": 17,
+          "name": "LeftHandThumb2"
+        },
+        {
+          "index": 18,
+          "name": "LeftHandThumb3"
+        },
+        {
+          "index": 19,
+          "name": "LeftHandThumb4"
+        },
+        {
+          "index": 20,
+          "name": "LeftHandIndex1"
+        },
+        {
+          "index": 21,
+          "name": "LeftHandIndex2"
+        },
+        {
+          "index": 22,
+          "name": "LeftHandIndex3"
+        },
+        {
+          "index": 23,
+          "name": "LeftHandIndex4"
+        },
+        {
+          "index": 24,
+          "name": "LeftHandMiddle1"
+        },
+        {
+          "index": 25,
+          "name": "LeftHandMiddle2"
+        },
+        {
+          "index": 26,
+          "name": "LeftHandMiddle3"
+        },
+        {
+          "index": 27,
+          "name": "LeftHandMiddle4"
+        },
+        {
+          "index": 28,
+          "name": "LeftHandRing1"
+        },
+        {
+          "index": 29,
+          "name": "LeftHandRing2"
+        },
+        {
+          "index": 30,
+          "name": "LeftHandRing3"
+        },
+        {
+          "index": 31,
+          "name": "LeftHandRing4"
+        },
+        {
+          "index": 32,
+          "name": "LeftHandPinky1"
+        },
+        {
+          "index": 33,
+          "name": "LeftHandPinky2"
+        },
+        {
+          "index": 34,
+          "name": "LeftHandPinky3"
+        },
+        {
+          "index": 35,
+          "name": "LeftHandPinky4"
+        },
+        {
+          "index": 36,
+          "name": "LeftUpLeg"
+        },
+        {
+          "index": 37,
+          "name": "LeftLeg"
+        },
+        {
+          "index": 38,
+          "name": "LeftFoot"
+        },
+        {
+          "index": 39,
+          "name": "LeftToeBase"
+        },
+        {
+          "index": 40,
+          "name": "LeftToe_End"
+        },
+        {
+          "index": 41,
+          "name": "RightShoulder"
+        },
+        {
+          "index": 42,
+          "name": "RightArm"
+        },
+        {
+          "index": 43,
+          "name": "RightForeArm"
+        },
+        {
+          "index": 44,
+          "name": "RightHand"
+        },
+        {
+          "index": 45,
+          "name": "RightHandThumb1"
+        },
+        {
+          "index": 46,
+          "name": "RightHandThumb2"
+        },
+        {
+          "index": 47,
+          "name": "RightHandThumb3"
+        },
+        {
+          "index": 48,
+          "name": "RightHandThumb4"
+        },
+        {
+          "index": 49,
+          "name": "RightHandIndex1"
+        },
+        {
+          "index": 50,
+          "name": "RightHandIndex2"
+        },
+        {
+          "index": 51,
+          "name": "RightHandIndex3"
+        },
+        {
+          "index": 52,
+          "name": "RightHandIndex4"
+        },
+        {
+          "index": 53,
+          "name": "RightHandMiddle1"
+        },
+        {
+          "index": 54,
+          "name": "RightHandMiddle2"
+        },
+        {
+          "index": 55,
+          "name": "RightHandMiddle3"
+        },
+        {
+          "index": 56,
+          "name": "RightHandMiddle4"
+        },
+        {
+          "index": 57,
+          "name": "RightHandRing1"
+        },
+        {
+          "index": 58,
+          "name": "RightHandRing2"
+        },
+        {
+          "index": 59,
+          "name": "RightHandRing3"
+        },
+        {
+          "index": 60,
+          "name": "RightHandRing4"
+        },
+        {
+          "index": 61,
+          "name": "RightHandPinky1"
+        },
+        {
+          "index": 62,
+          "name": "RightHandPinky2"
+        },
+        {
+          "index": 63,
+          "name": "RightHandPinky3"
+        },
+        {
+          "index": 64,
+          "name": "RightHandPinky4"
+        },
+        {
+          "index": 65,
+          "name": "RightUpLeg"
+        },
+        {
+          "index": 66,
+          "name": "RightLeg"
+        },
+        {
+          "index": 67,
+          "name": "RightFoot"
+        },
+        {
+          "index": 68,
+          "name": "RightToeBase"
+        },
+        {
+          "index": 69,
+          "name": "RightToe_End"
+        },
+        {
+          "index": 70,
+          "name": "WeaponR"
+        },
+        {
+          "index": 71,
+          "name": "DumbbellL"
+        },
+        {
+          "index": 72,
+          "name": "DumbbellR"
+        },
+        {
+          "index": 73,
+          "name": "Kettlebell"
+        },
+        {
+          "index": 74,
+          "name": "Barbell"
+        }
+      ],
       "meshes": 1,
       "joints": 73,
       "triangles": 143258,
@@ -39,6 +340,4268 @@
         "Quick steps",
         "Situps",
         "Start bicycle sit up"
+      ],
+      "nodeParents": [
+        null,
+        null,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        15,
+        20,
+        21,
+        22,
+        15,
+        24,
+        25,
+        26,
+        15,
+        28,
+        29,
+        30,
+        15,
+        32,
+        33,
+        34,
+        2,
+        36,
+        37,
+        38,
+        39,
+        5,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        44,
+        49,
+        50,
+        51,
+        44,
+        53,
+        54,
+        55,
+        44,
+        57,
+        58,
+        59,
+        44,
+        61,
+        62,
+        63,
+        2,
+        65,
+        66,
+        67,
+        68,
+        44,
+        1,
+        1,
+        1,
+        1
+      ],
+      "jointNames": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "Neck",
+        "Head",
+        "HeadTop_End",
+        "Jaw",
+        "LeftEye",
+        "RightEye",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftHandThumb1",
+        "LeftHandThumb2",
+        "LeftHandThumb3",
+        "LeftHandThumb4",
+        "LeftHandIndex1",
+        "LeftHandIndex2",
+        "LeftHandIndex3",
+        "LeftHandIndex4",
+        "LeftHandMiddle1",
+        "LeftHandMiddle2",
+        "LeftHandMiddle3",
+        "LeftHandMiddle4",
+        "LeftHandRing1",
+        "LeftHandRing2",
+        "LeftHandRing3",
+        "LeftHandRing4",
+        "LeftHandPinky1",
+        "LeftHandPinky2",
+        "LeftHandPinky3",
+        "LeftHandPinky4",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "LeftToe_End",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandThumb4",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandIndex4",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandMiddle4",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandRing4",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3",
+        "RightHandPinky4",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase",
+        "RightToe_End",
+        "WeaponR",
+        "DumbbellL",
+        "DumbbellR",
+        "Kettlebell",
+        "Barbell"
+      ],
+      "animatedNodes": [
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellL",
+          "path": "translation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "rotation"
+        },
+        {
+          "name": "DumbbellR",
+          "path": "translation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "rotation"
+        },
+        {
+          "name": "Kettlebell",
+          "path": "translation"
+        },
+        {
+          "name": "Barbell",
+          "path": "rotation"
+        },
+        {
+          "name": "Barbell",
+          "path": "translation"
+        },
+        {
+          "name": "FisioAR_Atleta_Masculino",
+          "path": "weights"
+        }
       ],
       "nodeNames": [
         "FisioAR_Atleta_Masculino",
@@ -1153,7 +5716,292 @@
     {
       "file": "FisioAR_Atleta_Feminino.glb",
       "bytes": 13333600,
-      "nodes": 71,
+      "nodes": [
+        {
+          "index": 0,
+          "name": "FisioAR_Atleta_Feminino"
+        },
+        {
+          "index": 1,
+          "name": "Armature"
+        },
+        {
+          "index": 2,
+          "name": "Hips"
+        },
+        {
+          "index": 3,
+          "name": "Spine"
+        },
+        {
+          "index": 4,
+          "name": "Spine1"
+        },
+        {
+          "index": 5,
+          "name": "Spine2"
+        },
+        {
+          "index": 6,
+          "name": "Neck"
+        },
+        {
+          "index": 7,
+          "name": "Head"
+        },
+        {
+          "index": 8,
+          "name": "HeadTop_End"
+        },
+        {
+          "index": 9,
+          "name": "Jaw"
+        },
+        {
+          "index": 10,
+          "name": "LeftEye"
+        },
+        {
+          "index": 11,
+          "name": "RightEye"
+        },
+        {
+          "index": 12,
+          "name": "LeftShoulder"
+        },
+        {
+          "index": 13,
+          "name": "LeftArm"
+        },
+        {
+          "index": 14,
+          "name": "LeftForeArm"
+        },
+        {
+          "index": 15,
+          "name": "LeftHand"
+        },
+        {
+          "index": 16,
+          "name": "LeftHandThumb1"
+        },
+        {
+          "index": 17,
+          "name": "LeftHandThumb2"
+        },
+        {
+          "index": 18,
+          "name": "LeftHandThumb3"
+        },
+        {
+          "index": 19,
+          "name": "LeftHandThumb4"
+        },
+        {
+          "index": 20,
+          "name": "LeftHandIndex1"
+        },
+        {
+          "index": 21,
+          "name": "LeftHandIndex2"
+        },
+        {
+          "index": 22,
+          "name": "LeftHandIndex3"
+        },
+        {
+          "index": 23,
+          "name": "LeftHandIndex4"
+        },
+        {
+          "index": 24,
+          "name": "LeftHandMiddle1"
+        },
+        {
+          "index": 25,
+          "name": "LeftHandMiddle2"
+        },
+        {
+          "index": 26,
+          "name": "LeftHandMiddle3"
+        },
+        {
+          "index": 27,
+          "name": "LeftHandMiddle4"
+        },
+        {
+          "index": 28,
+          "name": "LeftHandRing1"
+        },
+        {
+          "index": 29,
+          "name": "LeftHandRing2"
+        },
+        {
+          "index": 30,
+          "name": "LeftHandRing3"
+        },
+        {
+          "index": 31,
+          "name": "LeftHandRing4"
+        },
+        {
+          "index": 32,
+          "name": "LeftHandPinky1"
+        },
+        {
+          "index": 33,
+          "name": "LeftHandPinky2"
+        },
+        {
+          "index": 34,
+          "name": "LeftHandPinky3"
+        },
+        {
+          "index": 35,
+          "name": "LeftHandPinky4"
+        },
+        {
+          "index": 36,
+          "name": "LeftUpLeg"
+        },
+        {
+          "index": 37,
+          "name": "LeftLeg"
+        },
+        {
+          "index": 38,
+          "name": "LeftFoot"
+        },
+        {
+          "index": 39,
+          "name": "LeftToeBase"
+        },
+        {
+          "index": 40,
+          "name": "LeftToe_End"
+        },
+        {
+          "index": 41,
+          "name": "RightShoulder"
+        },
+        {
+          "index": 42,
+          "name": "RightArm"
+        },
+        {
+          "index": 43,
+          "name": "RightForeArm"
+        },
+        {
+          "index": 44,
+          "name": "RightHand"
+        },
+        {
+          "index": 45,
+          "name": "RightHandThumb1"
+        },
+        {
+          "index": 46,
+          "name": "RightHandThumb2"
+        },
+        {
+          "index": 47,
+          "name": "RightHandThumb3"
+        },
+        {
+          "index": 48,
+          "name": "RightHandThumb4"
+        },
+        {
+          "index": 49,
+          "name": "RightHandIndex1"
+        },
+        {
+          "index": 50,
+          "name": "RightHandIndex2"
+        },
+        {
+          "index": 51,
+          "name": "RightHandIndex3"
+        },
+        {
+          "index": 52,
+          "name": "RightHandIndex4"
+        },
+        {
+          "index": 53,
+          "name": "RightHandMiddle1"
+        },
+        {
+          "index": 54,
+          "name": "RightHandMiddle2"
+        },
+        {
+          "index": 55,
+          "name": "RightHandMiddle3"
+        },
+        {
+          "index": 56,
+          "name": "RightHandMiddle4"
+        },
+        {
+          "index": 57,
+          "name": "RightHandRing1"
+        },
+        {
+          "index": 58,
+          "name": "RightHandRing2"
+        },
+        {
+          "index": 59,
+          "name": "RightHandRing3"
+        },
+        {
+          "index": 60,
+          "name": "RightHandRing4"
+        },
+        {
+          "index": 61,
+          "name": "RightHandPinky1"
+        },
+        {
+          "index": 62,
+          "name": "RightHandPinky2"
+        },
+        {
+          "index": 63,
+          "name": "RightHandPinky3"
+        },
+        {
+          "index": 64,
+          "name": "RightHandPinky4"
+        },
+        {
+          "index": 65,
+          "name": "RightUpLeg"
+        },
+        {
+          "index": 66,
+          "name": "RightLeg"
+        },
+        {
+          "index": 67,
+          "name": "RightFoot"
+        },
+        {
+          "index": 68,
+          "name": "RightToeBase"
+        },
+        {
+          "index": 69,
+          "name": "RightToe_End"
+        },
+        {
+          "index": 70,
+          "name": "WeaponR"
+        }
+      ],
       "meshes": 1,
       "joints": 69,
       "triangles": 125900,
@@ -1171,6 +6019,3844 @@
         "Quick steps",
         "Situps",
         "Start bicycle sit up"
+      ],
+      "nodeParents": [
+        null,
+        null,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        7,
+        7,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        15,
+        20,
+        21,
+        22,
+        15,
+        24,
+        25,
+        26,
+        15,
+        28,
+        29,
+        30,
+        15,
+        32,
+        33,
+        34,
+        2,
+        36,
+        37,
+        38,
+        39,
+        5,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        44,
+        49,
+        50,
+        51,
+        44,
+        53,
+        54,
+        55,
+        44,
+        57,
+        58,
+        59,
+        44,
+        61,
+        62,
+        63,
+        2,
+        65,
+        66,
+        67,
+        68,
+        44
+      ],
+      "jointNames": [
+        "Hips",
+        "Spine",
+        "Spine1",
+        "Spine2",
+        "Neck",
+        "Head",
+        "HeadTop_End",
+        "Jaw",
+        "LeftEye",
+        "RightEye",
+        "LeftShoulder",
+        "LeftArm",
+        "LeftForeArm",
+        "LeftHand",
+        "LeftHandThumb1",
+        "LeftHandThumb2",
+        "LeftHandThumb3",
+        "LeftHandThumb4",
+        "LeftHandIndex1",
+        "LeftHandIndex2",
+        "LeftHandIndex3",
+        "LeftHandIndex4",
+        "LeftHandMiddle1",
+        "LeftHandMiddle2",
+        "LeftHandMiddle3",
+        "LeftHandMiddle4",
+        "LeftHandRing1",
+        "LeftHandRing2",
+        "LeftHandRing3",
+        "LeftHandRing4",
+        "LeftHandPinky1",
+        "LeftHandPinky2",
+        "LeftHandPinky3",
+        "LeftHandPinky4",
+        "LeftUpLeg",
+        "LeftLeg",
+        "LeftFoot",
+        "LeftToeBase",
+        "LeftToe_End",
+        "RightShoulder",
+        "RightArm",
+        "RightForeArm",
+        "RightHand",
+        "RightHandThumb1",
+        "RightHandThumb2",
+        "RightHandThumb3",
+        "RightHandThumb4",
+        "RightHandIndex1",
+        "RightHandIndex2",
+        "RightHandIndex3",
+        "RightHandIndex4",
+        "RightHandMiddle1",
+        "RightHandMiddle2",
+        "RightHandMiddle3",
+        "RightHandMiddle4",
+        "RightHandRing1",
+        "RightHandRing2",
+        "RightHandRing3",
+        "RightHandRing4",
+        "RightHandPinky1",
+        "RightHandPinky2",
+        "RightHandPinky3",
+        "RightHandPinky4",
+        "RightUpLeg",
+        "RightLeg",
+        "RightFoot",
+        "RightToeBase",
+        "RightToe_End",
+        "WeaponR"
+      ],
+      "animatedNodes": [
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        },
+        {
+          "name": "Hips",
+          "path": "rotation"
+        },
+        {
+          "name": "Hips",
+          "path": "translation"
+        },
+        {
+          "name": "Spine",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine1",
+          "path": "rotation"
+        },
+        {
+          "name": "Spine2",
+          "path": "rotation"
+        },
+        {
+          "name": "Neck",
+          "path": "rotation"
+        },
+        {
+          "name": "Head",
+          "path": "rotation"
+        },
+        {
+          "name": "HeadTop_End",
+          "path": "rotation"
+        },
+        {
+          "name": "Jaw",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftEye",
+          "path": "rotation"
+        },
+        {
+          "name": "RightEye",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHand",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "LeftToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "RightShoulder",
+          "path": "rotation"
+        },
+        {
+          "name": "RightArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightForeArm",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHand",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandThumb4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandIndex4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandMiddle4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandRing4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky1",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky2",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky3",
+          "path": "rotation"
+        },
+        {
+          "name": "RightHandPinky4",
+          "path": "rotation"
+        },
+        {
+          "name": "RightUpLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightLeg",
+          "path": "rotation"
+        },
+        {
+          "name": "RightFoot",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToeBase",
+          "path": "rotation"
+        },
+        {
+          "name": "RightToe_End",
+          "path": "rotation"
+        },
+        {
+          "name": "WeaponR",
+          "path": "rotation"
+        },
+        {
+          "name": "FisioAR_Atleta_Feminino",
+          "path": "weights"
+        }
       ],
       "nodeNames": [
         "FisioAR_Atleta_Feminino",
@@ -2181,16 +10867,16 @@
       "id": "back-squat",
       "file": "back-squat.glb",
       "mobileFile": "back-squat-mobile.glb",
-      "mobileBytes": 2320492,
-      "mobileTriangles": 51523,
+      "mobileBytes": 1140868,
+      "mobileTriangles": 27604,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 684922,
+      "mobileImageBytes": 151942,
       "thumbnail": "assets/exercises/back-squat.webp",
-      "thumbnailBytes": 42906,
+      "thumbnailBytes": 31872,
       "avatar": "male",
-      "bytes": 25063848,
+      "bytes": 25229240,
       "meshes": 8,
-      "joints": 73,
+      "joints": 74,
       "triangles": 144574,
       "animations": [
         "Back squat"
@@ -2200,14 +10886,14 @@
       "id": "bicycle-crunch",
       "file": "bicycle-crunch.glb",
       "mobileFile": "bicycle-crunch-mobile.glb",
-      "mobileBytes": 1845480,
-      "mobileTriangles": 44193,
+      "mobileBytes": 879980,
+      "mobileTriangles": 23101,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 737142,
+      "mobileImageBytes": 231720,
       "thumbnail": "assets/exercises/bicycle-crunch.webp",
-      "thumbnailBytes": 43734,
+      "thumbnailBytes": 31994,
       "avatar": "female",
-      "bytes": 19061536,
+      "bytes": 18994320,
       "meshes": 1,
       "joints": 69,
       "triangles": 125900,
@@ -2219,14 +10905,14 @@
       "id": "burpee",
       "file": "burpee.glb",
       "mobileFile": "burpee-mobile.glb",
-      "mobileBytes": 2258472,
-      "mobileTriangles": 50395,
+      "mobileBytes": 1072804,
+      "mobileTriangles": 26476,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 684922,
+      "mobileImageBytes": 151942,
       "thumbnail": "assets/exercises/burpee.webp",
-      "thumbnailBytes": 29236,
+      "thumbnailBytes": 32434,
       "avatar": "male",
-      "bytes": 24922908,
+      "bytes": 25082208,
       "meshes": 1,
       "joints": 73,
       "triangles": 143258,
@@ -2238,14 +10924,14 @@
       "id": "jumping-jacks",
       "file": "jumping-jacks.glb",
       "mobileFile": "jumping-jacks-mobile.glb",
-      "mobileBytes": 1858864,
-      "mobileTriangles": 44193,
+      "mobileBytes": 893376,
+      "mobileTriangles": 23101,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 737142,
+      "mobileImageBytes": 231720,
       "thumbnail": "assets/exercises/jumping-jacks.webp",
-      "thumbnailBytes": 33640,
+      "thumbnailBytes": 26852,
       "avatar": "female",
-      "bytes": 19073236,
+      "bytes": 19006032,
       "meshes": 1,
       "joints": 69,
       "triangles": 125900,
@@ -2257,16 +10943,16 @@
       "id": "kettlebell-swing",
       "file": "kettlebell-swing.glb",
       "mobileFile": "kettlebell-swing-mobile.glb",
-      "mobileBytes": 2337960,
-      "mobileTriangles": 53543,
+      "mobileBytes": 1154660,
+      "mobileTriangles": 29624,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 684922,
+      "mobileImageBytes": 151942,
       "thumbnail": "assets/exercises/kettlebell-swing.webp",
-      "thumbnailBytes": 31470,
+      "thumbnailBytes": 32622,
       "avatar": "male",
-      "bytes": 25100936,
+      "bytes": 25262800,
       "meshes": 5,
-      "joints": 73,
+      "joints": 74,
       "triangles": 146594,
       "animations": [
         "Kettlebell swing"
@@ -2276,16 +10962,16 @@
       "id": "overhead-squat",
       "file": "overhead-squat.glb",
       "mobileFile": "overhead-squat-mobile.glb",
-      "mobileBytes": 1875884,
-      "mobileTriangles": 45321,
+      "mobileBytes": 913040,
+      "mobileTriangles": 24229,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 737142,
+      "mobileImageBytes": 231720,
       "thumbnail": "assets/exercises/overhead-squat.webp",
-      "thumbnailBytes": 38250,
+      "thumbnailBytes": 28888,
       "avatar": "female",
-      "bytes": 19153908,
+      "bytes": 19089440,
       "meshes": 8,
-      "joints": 69,
+      "joints": 70,
       "triangles": 127216,
       "animations": [
         "Overhead squat"
@@ -2295,14 +10981,14 @@
       "id": "pike-walk",
       "file": "pike-walk.glb",
       "mobileFile": "pike-walk-mobile.glb",
-      "mobileBytes": 2299460,
-      "mobileTriangles": 50395,
+      "mobileBytes": 1114424,
+      "mobileTriangles": 26476,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 684922,
+      "mobileImageBytes": 151942,
       "thumbnail": "assets/exercises/pike-walk.webp",
-      "thumbnailBytes": 43890,
+      "thumbnailBytes": 31114,
       "avatar": "male",
-      "bytes": 24999508,
+      "bytes": 25159632,
       "meshes": 1,
       "joints": 73,
       "triangles": 143258,
@@ -2314,14 +11000,14 @@
       "id": "pistol",
       "file": "pistol.glb",
       "mobileFile": "pistol-mobile.glb",
-      "mobileBytes": 1922424,
-      "mobileTriangles": 44193,
+      "mobileBytes": 956936,
+      "mobileTriangles": 23101,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 737142,
+      "mobileImageBytes": 231720,
       "thumbnail": "assets/exercises/pistol.webp",
-      "thumbnailBytes": 35854,
+      "thumbnailBytes": 26614,
       "avatar": "female",
-      "bytes": 19147904,
+      "bytes": 19080700,
       "meshes": 1,
       "joints": 69,
       "triangles": 125900,
@@ -2333,14 +11019,14 @@
       "id": "plank",
       "file": "plank.glb",
       "mobileFile": "plank-mobile.glb",
-      "mobileBytes": 2214888,
-      "mobileTriangles": 50395,
+      "mobileBytes": 1029320,
+      "mobileTriangles": 26476,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 684922,
+      "mobileImageBytes": 151942,
       "thumbnail": "assets/exercises/plank.webp",
-      "thumbnailBytes": 40912,
+      "thumbnailBytes": 28954,
       "avatar": "male",
-      "bytes": 24880492,
+      "bytes": 25039916,
       "meshes": 1,
       "joints": 73,
       "triangles": 143258,
@@ -2352,14 +11038,14 @@
       "id": "push-up",
       "file": "push-up.glb",
       "mobileFile": "push-up-mobile.glb",
-      "mobileBytes": 1849768,
-      "mobileTriangles": 44193,
+      "mobileBytes": 884272,
+      "mobileTriangles": 23101,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 737142,
+      "mobileImageBytes": 231720,
       "thumbnail": "assets/exercises/push-up.webp",
-      "thumbnailBytes": 42902,
+      "thumbnailBytes": 32240,
       "avatar": "female",
-      "bytes": 19065120,
+      "bytes": 18997900,
       "meshes": 1,
       "joints": 69,
       "triangles": 125900,
@@ -2371,14 +11057,14 @@
       "id": "quick-steps",
       "file": "quick-steps.glb",
       "mobileFile": "quick-steps-mobile.glb",
-      "mobileBytes": 2373360,
-      "mobileTriangles": 50395,
+      "mobileBytes": 1187696,
+      "mobileTriangles": 26476,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 684922,
+      "mobileImageBytes": 151942,
       "thumbnail": "assets/exercises/quick-steps.webp",
-      "thumbnailBytes": 35616,
+      "thumbnailBytes": 34580,
       "avatar": "male",
-      "bytes": 25023568,
+      "bytes": 25182860,
       "meshes": 1,
       "joints": 73,
       "triangles": 143258,
@@ -2390,14 +11076,14 @@
       "id": "situps",
       "file": "situps.glb",
       "mobileFile": "situps-mobile.glb",
-      "mobileBytes": 1883284,
-      "mobileTriangles": 44193,
+      "mobileBytes": 918424,
+      "mobileTriangles": 23101,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 737142,
+      "mobileImageBytes": 231720,
       "thumbnail": "assets/exercises/situps.webp",
-      "thumbnailBytes": 39816,
+      "thumbnailBytes": 30056,
       "avatar": "female",
-      "bytes": 19105040,
+      "bytes": 19038652,
       "meshes": 1,
       "joints": 69,
       "triangles": 125900,
@@ -2409,14 +11095,14 @@
       "id": "start-bicycle-situp",
       "file": "start-bicycle-situp.glb",
       "mobileFile": "start-bicycle-situp-mobile.glb",
-      "mobileBytes": 1956272,
-      "mobileTriangles": 44193,
+      "mobileBytes": 990772,
+      "mobileTriangles": 23101,
       "mobileMorphTargets": 0,
-      "mobileImageBytes": 737142,
+      "mobileImageBytes": 231720,
       "thumbnail": "assets/exercises/start-bicycle-situp.webp",
-      "thumbnailBytes": 40132,
+      "thumbnailBytes": 30212,
       "avatar": "female",
-      "bytes": 19197512,
+      "bytes": 19130296,
       "meshes": 1,
       "joints": 69,
       "triangles": 125900,
