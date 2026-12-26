@@ -99,8 +99,9 @@
     .exercise-card:hover{transform:translateY(-5px);border-color:rgba(57,215,208,.32);box-shadow:0 20px 40px rgba(0,0,0,.24)}
     .card-visual{height:158px;position:relative;background:#020508;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.07)}
     .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 72%,rgba(0,0,0,.55))}
-    .card-visual model-viewer{position:absolute;inset:0;width:100%;height:100%;background:#020508;--poster-color:#020508;opacity:0;transition:opacity .2s}
-    .card-visual model-viewer.is-loaded{opacity:1}
+    .card-visual .card-preview-host{position:absolute;inset:0;z-index:0}
+    .card-visual .card-preview-host model-viewer{position:absolute;inset:0;width:100%;height:100%;background:#020508;--poster-color:#020508;opacity:0;transition:opacity .2s}
+    .card-visual .card-preview-host model-viewer.is-loaded{opacity:1}
     .card-preview-state{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(ellipse at 50% 55%,rgba(57,215,208,.09),transparent 55%),#020508;color:#86a2b7;pointer-events:none}
     .card-preview-state[hidden]{display:none}
     .card-preview-state span{font-size:28px;color:var(--cyan);opacity:.8}
@@ -546,13 +547,15 @@
     saveHistory();
   }
 
-  function releaseCardPreview(model) {
-    if (!model) return;
-    try { model.pause(); } catch (_) {}
-    model.removeAttribute("src");
-    model.removeAttribute("autoplay");
-    model.classList.remove("is-loaded");
-    const state = model.parentElement?.querySelector("[data-preview-state]");
+  function releaseCardPreview(host) {
+    if (!host) return;
+    const model = host.querySelector("model-viewer");
+    if (model) {
+      try { model.pause(); } catch (_) {}
+      model.removeAttribute("src");
+      model.remove();
+    }
+    const state = host.parentElement?.querySelector("[data-preview-state]");
     if (state) {
       state.hidden = false;
       state.classList.remove("is-loading");
@@ -567,26 +570,40 @@
       cardPreviewObserver = null;
     }
     cardPreviewCandidates.clear();
-    document.querySelectorAll(".card-preview-model").forEach(releaseCardPreview);
+    document.querySelectorAll(".card-preview-host").forEach(releaseCardPreview);
   }
 
-  function activateCardPreview(model) {
-    const source = model?.dataset.modelSrc;
-    if (!source || model.getAttribute("src") === source) return;
-    const state = model.parentElement?.querySelector("[data-preview-state]");
+  function activateCardPreview(host) {
+    if (!host || host.querySelector("model-viewer")) return;
+    const source = host.dataset.modelSrc;
+    if (!source) return;
+
+    const state = host.parentElement?.querySelector("[data-preview-state]");
     if (state) {
       state.hidden = false;
       state.classList.add("is-loading");
       const small = state.querySelector("small");
       if (small) small.textContent = "Carregando modelo 3D…";
     }
+
+    const model = document.createElement("model-viewer");
+    model.setAttribute("alt",host.dataset.modelAlt || "Modelo humano 3D do exercício");
+    model.setAttribute("camera-controls","");
+    model.setAttribute("touch-action","pan-y");
+    model.setAttribute("shadow-intensity","0.7");
+    model.setAttribute("exposure","1");
+    model.setAttribute("loading","eager");
+    model.setAttribute("reveal","manual");
+    model.setAttribute("interaction-prompt","none");
+    if (host.dataset.animation) model.setAttribute("animation-name",host.dataset.animation);
+
     model.addEventListener("load", () => {
       model.classList.add("is-loaded");
-      const previewState = model.parentElement?.querySelector("[data-preview-state]");
+      const previewState = host.parentElement?.querySelector("[data-preview-state]");
       if (previewState) previewState.hidden = true;
     }, { once:true });
     model.addEventListener("error", () => {
-      const previewState = model.parentElement?.querySelector("[data-preview-state]");
+      const previewState = host.parentElement?.querySelector("[data-preview-state]");
       if (previewState) {
         previewState.hidden = false;
         previewState.classList.remove("is-loading");
@@ -594,6 +611,8 @@
         if (small) small.textContent = "Não foi possível carregar a prévia";
       }
     }, { once:true });
+
+    host.appendChild(model);
     model.setAttribute("autoplay","");
     model.src = source;
   }
@@ -604,21 +623,21 @@
     const selected = [...cardPreviewCandidates.entries()]
       .sort((a,b) => b[1].ratio - a[1].ratio || Math.abs(a[1].top) - Math.abs(b[1].top))
       .slice(0,maxActive)
-      .map(([model]) => model);
+      .map(([host]) => host);
     const selectedSet = new Set(selected);
-    document.querySelectorAll(".card-preview-model").forEach((model) => {
-      if (selectedSet.has(model)) activateCardPreview(model);
-      else if (model.hasAttribute("src")) releaseCardPreview(model);
+    document.querySelectorAll(".card-preview-host").forEach((host) => {
+      if (selectedSet.has(host)) activateCardPreview(host);
+      else if (host.querySelector("model-viewer")) releaseCardPreview(host);
     });
   }
 
   function setupCardPreviews() {
     suspendCardPreviews();
     if (!modelsReady || currentSection !== "catalog") return;
-    const viewers = [...document.querySelectorAll(".card-preview-model")];
-    if (!viewers.length) return;
+    const hosts = [...document.querySelectorAll(".card-preview-host")];
+    if (!hosts.length) return;
     if (!("IntersectionObserver" in window)) {
-      activateCardPreview(viewers[0]);
+      activateCardPreview(hosts[0]);
       return;
     }
     cardPreviewObserver = new IntersectionObserver((entries) => {
@@ -634,7 +653,7 @@
       });
       scheduleCardPreviews();
     }, { root:null, rootMargin:"0px", threshold:[0.05,0.2,0.45,0.7,0.95] });
-    viewers.forEach((viewer) => cardPreviewObserver.observe(viewer));
+    hosts.forEach((host) => cardPreviewObserver.observe(host));
   }
 
   function updateHeroPreview() {
@@ -657,7 +676,7 @@
     const favorite = favorites.has(exercise.id);
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
-        '<model-viewer class="card-preview-model" data-model-src="' + escapeHTML(modelsReady ? exercise.model : "") + '" alt="Pessoa humana realista em 3D executando: ' + escapeHTML(exercise.pt) + '" camera-controls touch-action="pan-y" shadow-intensity="0.7" exposure="1" animation-name="' + escapeHTML(exercise.animation || "Armature|mixamo.com|Layer0") + '" loading="lazy" reveal="manual" interaction-prompt="none"></model-viewer>' +
+        '<div class="card-preview-host" data-model-src="' + escapeHTML(modelsReady ? exercise.model : "") + '" data-model-alt="Pessoa humana realista em 3D executando: ' + escapeHTML(exercise.pt) + '" data-animation="' + escapeHTML(exercise.animation || "Armature|mixamo.com|Layer0") + '"></div>' +
         '<div class="card-preview-state" data-preview-state><span>✳</span><small>Prévia 3D sob demanda</small></div>' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
