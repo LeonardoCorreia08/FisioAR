@@ -22,7 +22,7 @@ jobs:
     name: Retarget exercise animations to realistic humans
     runs-on: ubuntu-latest
     env:
-      ARA3D_VERSION: 0.9.0
+      ARA3D_VERSION: 0.34.0
       ARA3D_CACHE: ${{ github.workspace }}/.ara3d-cache
 
     steps:
