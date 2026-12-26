@@ -222,7 +222,7 @@
         </div>
       </div>
       <div class="hero-demo" aria-label="Modelo humano 3D animado de agachamento">
-        <model-viewer src="model/BackSquat.glb" alt="Pessoa em modelo 3D realizando agachamento com barra" camera-controls auto-rotate rotation-per-second="10deg" shadow-intensity="0.8" exposure="1" autoplay animation-name="Armature|mixamo.com|Layer0" loading="eager" interaction-prompt="none"></model-viewer>
+        <model-viewer id="heroHumanModel" src="model/BackSquat.glb" alt="Atleta humano realista em 3D executando agachamento com barra" camera-controls auto-rotate rotation-per-second="10deg" shadow-intensity="0.8" exposure="1" autoplay animation-name="Armature|mixamo.com|Layer0" loading="eager" interaction-prompt="none"></model-viewer>
         <span>MODELO 3D · MOVIMENTO ANIMADO</span>
       </div>
     </section>
@@ -771,6 +771,10 @@
         exercise.model = model;
         exercise.animation = animation;
       });
+      const heroModel = $("#heroHumanModel");
+      heroModel.src = "models/realistic/" + male.file;
+      heroModel.setAttribute("animation-name",male.animations.find((name) => normalizeAnimationName(name) === normalizeAnimationName("Back squat")));
+      heroModel.alt = "Atleta humano realista em 3D executando agachamento com barra";
       $("#modelStatusText").textContent = "2 humanos 3D · 13 movimentos";
       renderCatalog();
       return true;
