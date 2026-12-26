@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-26T03:51:46.942Z",
+  "generatedAt": "2026-12-26T04:20:48.806Z",
   "generator": "Ara 3D Gen",
   "license": "MakeHuman CC0 character data; Ara 3D Gen MIT tooling; motion-capture terms documented upstream",
+  "arCompatibility": "One GLB per exercise with a single looping animation for Google Scene Viewer.",
   "models": [
     {
       "file": "FisioAR_Atleta_Masculino.glb",
@@ -44,6 +45,151 @@
         "Push up",
         "Quick steps",
         "Situps",
+        "Start bicycle sit up"
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "back-squat",
+      "file": "back-squat.glb",
+      "avatar": "male",
+      "bytes": 13508952,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Back squat"
+      ]
+    },
+    {
+      "id": "bicycle-crunch",
+      "file": "bicycle-crunch.glb",
+      "avatar": "female",
+      "bytes": 11432268,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Bicycle crunch"
+      ]
+    },
+    {
+      "id": "burpee",
+      "file": "burpee.glb",
+      "avatar": "male",
+      "bytes": 13402136,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Burpee"
+      ]
+    },
+    {
+      "id": "jumping-jacks",
+      "file": "jumping-jacks.glb",
+      "avatar": "female",
+      "bytes": 11429752,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Jumping jacks"
+      ]
+    },
+    {
+      "id": "kettlebell-swing",
+      "file": "kettlebell-swing.glb",
+      "avatar": "male",
+      "bytes": 13358096,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Kettlebell swing"
+      ]
+    },
+    {
+      "id": "overhead-squat",
+      "file": "overhead-squat.glb",
+      "avatar": "female",
+      "bytes": 11459900,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Overhead squat"
+      ]
+    },
+    {
+      "id": "pike-walk",
+      "file": "pike-walk.glb",
+      "avatar": "male",
+      "bytes": 13527792,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Pike walk"
+      ]
+    },
+    {
+      "id": "pistol",
+      "file": "pistol.glb",
+      "avatar": "female",
+      "bytes": 11541672,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Pistol"
+      ]
+    },
+    {
+      "id": "plank",
+      "file": "plank.glb",
+      "avatar": "male",
+      "bytes": 13395836,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Plank"
+      ]
+    },
+    {
+      "id": "push-up",
+      "file": "push-up.glb",
+      "avatar": "female",
+      "bytes": 11447332,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Push up"
+      ]
+    },
+    {
+      "id": "quick-steps",
+      "file": "quick-steps.glb",
+      "avatar": "male",
+      "bytes": 13559212,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Quick steps"
+      ]
+    },
+    {
+      "id": "situps",
+      "file": "situps.glb",
+      "avatar": "female",
+      "bytes": 11475016,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Situps"
+      ]
+    },
+    {
+      "id": "start-bicycle-situp",
+      "file": "start-bicycle-situp.glb",
+      "avatar": "female",
+      "bytes": 11622068,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
         "Start bicycle sit up"
       ]
     }
