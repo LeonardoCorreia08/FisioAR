@@ -171,8 +171,8 @@ def render_one(exercise_id, animation_name, frame_fraction):
     camera.location = target + Vector((dimensions.x * 0.30 + 2.4, -8.8, dimensions.z * 0.22 + 2.0))
     aim(camera, target)
     camera_data.type = "ORTHO"
-    camera_data.ortho_scale = max(dimensions.x * 1.45, dimensions.z * 1.75,
-                                  dimensions.y * 1.55, 2.8)
+    camera_data.ortho_scale = max(dimensions.x * 1.12, dimensions.z * 1.42,
+                                  dimensions.y * 1.24, 2.45)
     scene.camera = camera
 
     add_area_light("Large soft key", target + Vector((-3.5, -4.0, 6.0)), target, 1450, 5.0, (0.84, 0.92, 1.0))
@@ -197,8 +197,8 @@ def render_one(exercise_id, animation_name, frame_fraction):
             scene.eevee.taa_render_samples = 8
         if hasattr(scene.eevee, "taa_samples"):
             scene.eevee.taa_samples = 8
-    scene.render.resolution_x = 960
-    scene.render.resolution_y = 720
+    scene.render.resolution_x = 1280
+    scene.render.resolution_y = 960
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.image_settings.color_mode = "RGB"
