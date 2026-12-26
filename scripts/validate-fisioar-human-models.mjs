@@ -210,13 +210,16 @@ if (mobileHero.bytes > 900_000 || mobileHero.bytes >= hero.bytes * 0.45 ||
 }
 
 const iosManifestPath = join(iosExerciseDir, "manifest.json");
-if (!existsSync(iosManifestPath)) {
-  throw new Error("O manifesto dos USDZ animados para iOS não foi gerado.");
-}
-const iosManifest = JSON.parse(readFileSync(iosManifestPath, "utf8"));
-const iosAssets = new Map((iosManifest.models ?? []).map((item) => [item.id, item]));
-if (iosAssets.size !== expectedExercises.length) {
+const iosManifestExists = existsSync(iosManifestPath);
+const iosManifest = iosManifestExists
+  ? JSON.parse(readFileSync(iosManifestPath, "utf8"))
+  : null;
+const iosAssets = new Map((iosManifest?.models ?? []).map((item) => [item.id, item]));
+if (iosManifestExists && iosAssets.size !== expectedExercises.length) {
   throw new Error(`Esperados ${expectedExercises.length} modelos USDZ; encontrados ${iosAssets.size}.`);
+}
+if (!iosManifestExists) {
+  console.warn("USDZ animado indisponível nesta compilação; a validação GLB/WebXR continuará normalmente e o Quick Look permanecerá desativado.");
 }
 
 // The catalog uses one optimized WebP still per exercise, rendered from the
@@ -269,18 +272,20 @@ const exerciseModels = expectedExercises.map((exercise) => {
     throw new Error(`${mobileFile}: otimização móvel insuficiente (${mobileDetails.bytes} bytes / ${mobileDetails.triangles} triângulos).`);
   }
 
-  const iosAsset = iosAssets.get(exercise.id);
-  if (!iosAsset?.file || !iosAsset.file.toLowerCase().endsWith(".usdz")) {
-    throw new Error(`${exercise.id}: arquivo USDZ animado para iOS ausente.`);
-  }
-  const iosPath = join(iosExerciseDir, iosAsset.file);
-  const iosBytesBuffer = readFileSync(iosPath);
-  const iosBytes = statSync(iosPath).size;
-  if (iosBytesBuffer[0] !== 0x50 || iosBytesBuffer[1] !== 0x4b || iosBytes !== iosAsset.bytes) {
-    throw new Error(`${iosAsset.file}: pacote USDZ inválido ou tamanho inconsistente.`);
-  }
-  if (!Number.isFinite(iosAsset.durationSeconds) || iosAsset.durationSeconds < 10) {
-    throw new Error(`${iosAsset.file}: Quick Look precisa de pelo menos 10 segundos de animação para mostrar os controles de reprodução.`);
+  const iosAsset = iosAssets.get(exercise.id) ?? null;
+  if (iosManifestExists) {
+    if (!iosAsset?.file || !iosAsset.file.toLowerCase().endsWith(".usdz")) {
+      throw new Error(`${exercise.id}: arquivo USDZ animado para iOS ausente.`);
+    }
+    const iosPath = join(iosExerciseDir, iosAsset.file);
+    const iosBytesBuffer = readFileSync(iosPath);
+    const iosBytes = statSync(iosPath).size;
+    if (iosBytesBuffer[0] !== 0x50 || iosBytesBuffer[1] !== 0x4b || iosBytes !== iosAsset.bytes) {
+      throw new Error(`${iosAsset.file}: pacote USDZ inválido ou tamanho inconsistente.`);
+    }
+    if (!Number.isFinite(iosAsset.durationSeconds) || iosAsset.durationSeconds < 10) {
+      throw new Error(`${iosAsset.file}: Quick Look precisa de pelo menos 10 segundos de animação para mostrar os controles de reprodução.`);
+    }
   }
 
   const thumbnail = `${exercise.id}.webp`;
@@ -299,9 +304,11 @@ const exerciseModels = expectedExercises.map((exercise) => {
     mobileMorphTargets: mobileDetails.morphTargets,
     mobileImageBytes: mobileDetails.imageBytes,
     heightMeters: Number(details.heightMeters.toFixed(3)),
-    iosFile: iosAsset.file,
-    iosBytes,
-    iosDurationSeconds: iosAsset.durationSeconds,
+    ...(iosAsset ? {
+      iosFile: iosAsset.file,
+      iosBytes: iosAsset.bytes,
+      iosDurationSeconds: iosAsset.durationSeconds
+    } : {}),
     thumbnail: `assets/exercises/${thumbnail}`,
     thumbnailBytes,
     avatar: exercise.avatar,
@@ -331,7 +338,9 @@ const manifest = {
     mobileImageBytes: mobileHero.imageBytes
   },
   models: baseModels,
-  catalog: "Static WebP thumbnails rendered from grounded exercise GLBs; mobile selects rig-preserving lightweight GLBs, iOS Quick Look uses animated USDZ assets, and desktop uses full GLBs.",
+  catalog: iosManifestExists
+    ? "Static WebP thumbnails rendered from grounded exercise GLBs; mobile selects rig-preserving lightweight GLBs, iOS Quick Look uses animated USDZ assets, and desktop uses full GLBs."
+    : "Static WebP thumbnails rendered from exercise GLBs; mobile selects rig-preserving lightweight GLBs, Android AR uses WebXR, iOS Quick Look remains disabled until animated USDZ assets are available, and desktop uses full GLBs.",
   exercises: exerciseModels
 };
 

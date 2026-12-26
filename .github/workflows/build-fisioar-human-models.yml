@@ -235,13 +235,15 @@ jobs:
           set -euo pipefail
           bash scripts/build-mobile-models.sh
 
-      - name: Install Blender USD exporter extension
+      - name: Detect Blender USD exporter
+        id: usd_exporter
+        continue-on-error: true
         run: |
           set -euo pipefail
-          blender --online-mode --command extension install --sync --enable bl_ext.blender_org.io_scene_usd
-          blender --online-mode --background --factory-startup --python-expr "import bpy; import addon_utils; print('USD modules:', [m.__name__ for m in addon_utils.modules() if 'usd' in m.__name__.lower()]); import bl_ext.blender_org.io_scene_usd"
+          blender --background --factory-startup --python-exit-code 1 --python-expr "import bpy, addon_utils; modules=[m.__name__ for m in addon_utils.modules() if 'usd' in m.__name__.lower()]; print('USD modules:', modules); [addon_utils.enable(name, default_set=True) for name in modules]; print('USD export available:', hasattr(bpy.ops.wm, 'usd_export')); assert hasattr(bpy.ops.wm, 'usd_export'), 'Blender USD exporter unavailable'"
 
       - name: Generate animated USDZ models for iOS AR Quick Look
+        if: steps.usd_exporter.outcome == 'success'
         run: |
           set -euo pipefail
           PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
