@@ -31,7 +31,7 @@ rm -f models/mobile-exercises/*.glb models/mobile-hero/*.glb
 
 # NodeIO is used once to strip unused facial morph targets. This removes
 # large expression payloads while preserving the skeletal exercise animation.
- npm install --prefix "$TMP_DIR/gltf-tools" --no-save "$CORE_PACKAGE" "$EXTENSIONS_PACKAGE"
+npm install --prefix "$TMP_DIR/gltf-tools" --no-save "$CORE_PACKAGE" "$EXTENSIONS_PACKAGE"
 cp scripts/strip-mobile-morph-targets.mjs "$TMP_DIR/gltf-tools/strip-mobile-morph-targets.mjs"
 
 build_mobile_glb() {
