@@ -163,11 +163,35 @@
     .icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:18px}
     .modal-content{display:flex;flex-direction:column;gap:0;overflow:auto;min-height:0}
     .model-column{padding:18px 22px 15px;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-    .model-stage{height:345px;min-height:260px;border-radius:15px;overflow:hidden;position:relative;background:#000;border:1px solid rgba(255,255,255,.09)}
-    .model-stage model-viewer{width:100%;height:100%;background:#000}
+    .model-stage{height:420px;min-height:280px;border-radius:17px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 78%,rgba(69,177,139,.27),transparent 54%),linear-gradient(145deg,#243c43 0%,#142a35 42%,#101d2b 100%);border:1px solid rgba(104,210,185,.3);box-shadow:inset 0 0 65px rgba(0,0,0,.24)}
+    .model-stage:before{content:"";position:absolute;inset:auto 0 0;height:27%;background:repeating-linear-gradient(0deg,rgba(205,228,215,.11) 0 1px,transparent 1px 34px),linear-gradient(180deg,transparent,rgba(8,17,23,.25));pointer-events:none;z-index:1}
+    .model-stage model-viewer{position:relative;z-index:0;width:100%;height:100%;background:transparent;--poster-color:transparent}
+    .model-stage .stage-label{z-index:3}
     .stage-label{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(5,15,26,.67);border:1px solid rgba(255,255,255,.12);font-size:9px;color:#bcd5e6;pointer-events:none}
     .model-actions{display:flex;gap:8px;flex-wrap:wrap}
     .model-actions .btn{flex:1}
+    .muscle-panel{margin-top:3px;padding:16px;border:1px solid rgba(255,112,128,.25);border-radius:17px;background:linear-gradient(145deg,rgba(20,35,48,.96),rgba(11,25,38,.96));box-shadow:0 14px 34px rgba(0,0,0,.18)}
+    .muscle-panel[hidden]{display:none}
+    .muscle-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+    .muscle-panel-heading h3{font:800 16px Manrope;margin:4px 0;color:#f2f8fb}
+    .muscle-panel-heading p{font-size:10px;color:var(--muted);margin:0}
+    .muscle-badge{padding:5px 8px;border-radius:99px;border:1px solid rgba(255,105,120,.25);background:rgba(255,105,120,.08);color:#ff9ca7;font-size:8px;font-weight:800;letter-spacing:.8px;white-space:nowrap}
+    .muscle-map-wrap{padding:10px 8px;border-radius:13px;background:linear-gradient(135deg,#172b35,#203e43 55%,#142a35);border:1px solid rgba(160,215,200,.14)}
+    .muscle-map{display:block;width:100%;max-height:320px}
+    .map-view-label{fill:#b9d4d7;font:800 9px "DM Sans",sans-serif;letter-spacing:1.6px}
+    .body-base{fill:url(#bodyTone);stroke:rgba(225,241,238,.6);stroke-width:1.3;stroke-linejoin:round}
+    .muscle-region{fill:#547078;stroke:rgba(226,242,236,.55);stroke-width:1;opacity:.68;transition:fill .25s,opacity .25s,filter .25s}
+    .muscle-region.is-active{fill:#ff6678;stroke:#ffd0d5;opacity:1;filter:drop-shadow(0 0 4px rgba(255,83,112,.65))}
+    .muscle-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:6px 0 0;color:#b5cbd0;font-size:9px}
+    .muscle-legend span{display:inline-flex;align-items:center;gap:6px}
+    .legend-dot{width:9px;height:9px;display:inline-block;border-radius:50%;background:#547078;border:1px solid rgba(255,255,255,.55)}
+    .legend-dot.active{background:#ff6678;border-color:#ffd0d5}
+    .muscle-chip-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+    .muscle-chip{padding:6px 9px;border-radius:99px;border:1px solid rgba(255,112,128,.22);background:rgba(255,112,128,.08);color:#ffd1d5;font-size:9px;font-weight:700}
+    .muscle-disclaimer{font-size:9px;color:var(--muted2);line-height:1.55;margin:11px 0 0}
+    .playback-status{margin:0;color:#9fe7d8;font-size:10px;font-weight:700;letter-spacing:.2px}
+    .model-actions #toggleMuscles{border-color:rgba(255,112,128,.28);background:rgba(255,112,128,.08);color:#ffd0d5}
+    .model-actions #toggleMuscles:hover{background:rgba(255,112,128,.16)}
     .model-hint{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
     .detail-column{padding:9px 22px 22px;overflow:visible}
     .detail-intro{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
@@ -301,16 +325,65 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo humano 3D animado do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" shadow-intensity="1" exposure="1" environment-image="neutral" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
+          <model-viewer id="detailModel" src="" alt="Modelo humano 3D animado do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
           <div class="stage-label" id="stageLabel">MODELO HUMANO 3D · MOVIMENTO ANIMADO</div>
         </div>
         <div class="model-actions">
           <button class="btn btn-primary" id="playModel">▶ Reproduzir movimento</button>
           <button class="btn" id="pauseModel">Ⅱ Pausar</button>
           <button class="btn" id="resetModel">↺ Reiniciar</button>
-          <button class="btn" id="openAR">◎ Abrir AR</button>
+          <button class="btn" id="toggleMuscles" aria-expanded="false" aria-controls="musclePanel">◎ Mostrar músculos</button>
+          <button class="btn" id="openAR">◈ Abrir AR</button>
         </div>
-        <p class="model-hint">Prévia 3D: arraste para girar o personagem. Na AR: aponte a câmera para o piso, toque para posicionar e faça um movimento circular com dois dedos para girar o atleta; arraste com um dedo para mudar a posição. A escala fica fixa em 100% (aprox. 1,78 m) e o exercício se repete em loop.</p>
+        <div class="muscle-panel" id="musclePanel" hidden>
+          <div class="muscle-panel-heading">
+            <div><span class="section-kicker">Anatomia funcional</span><h3>Músculos trabalhados</h3><p id="musclePanelSummary">Grupos musculares solicitados no exercício selecionado.</p></div>
+            <span class="muscle-badge">MAPA DIDÁTICO</span>
+          </div>
+          <div class="muscle-map-wrap">
+            <svg class="muscle-map" viewBox="0 0 390 310" role="img" aria-label="Mapa esquemático dos principais grupos musculares, vista anterior e posterior">
+              <defs>
+                <linearGradient id="bodyTone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb2b7"/><stop offset="1" stop-color="#526a73"/></linearGradient>
+              </defs>
+              <text x="94" y="17" text-anchor="middle" class="map-view-label">ANTERIOR</text>
+              <text x="294" y="17" text-anchor="middle" class="map-view-label">POSTERIOR</text>
+              <g class="body-figure" transform="translate(25 23)">
+                <circle class="body-base" cx="69" cy="22" r="14"/>
+                <path class="body-base" d="M58 39 L80 39 L85 52 Q102 54 108 72 L100 120 L91 134 L47 134 L38 120 L30 72 Q36 54 53 52Z"/>
+                <path class="body-base" d="M34 59 Q21 62 18 81 L8 129 Q7 137 14 139 Q21 140 24 131 L42 88 L46 70Z M104 59 Q117 62 120 81 L130 129 Q131 137 124 139 Q117 140 114 131 L96 88 L92 70Z"/>
+                <path class="body-base" d="M49 128 Q42 143 43 164 L39 215 Q38 224 47 226 Q55 226 57 217 L67 171 L72 143 L77 171 L87 217 Q89 226 97 226 Q106 224 105 215 L101 164 Q102 143 95 128Z"/>
+                <path class="body-base" d="M43 217 L39 258 Q38 267 46 268 L56 268 L59 258 L57 224Z M88 224 L85 258 L88 268 L98 268 Q106 267 105 258 L101 217Z"/>
+                <g class="muscle-region" data-muscle="shoulders"><path d="M38 60 Q39 48 53 53 Q58 61 49 73 L41 78Z M85 53 Q99 48 100 60 L97 78 L89 73 Q80 61 85 53Z"/></g>
+                <g class="muscle-region" data-muscle="chest"><path d="M51 66 Q60 57 69 66 Q69 81 58 85 L47 79Z M72 66 Q81 57 90 66 L94 79 L83 85 Q72 81 72 66Z"/></g>
+                <g class="muscle-region" data-muscle="arms"><path d="M25 75 Q31 62 39 68 L34 102 L25 126 L18 123Z M99 68 Q107 62 113 75 L120 123 L113 126 L104 102Z"/></g>
+                <g class="muscle-region" data-muscle="core"><path d="M57 87 L68 84 L68 126 L55 126Z M72 84 L83 87 L85 126 L72 126Z"/></g>
+                <g class="muscle-region" data-muscle="quadriceps"><path d="M48 137 Q60 132 67 146 L62 185 L53 211 Q45 215 43 202 L45 163Z M73 146 Q80 132 92 137 L95 163 L97 202 Q95 215 87 211 L78 185Z"/></g>
+                <g class="muscle-region" data-muscle="adductors"><path d="M67 146 Q70 139 73 146 L77 182 L69 199 L62 182Z"/></g>
+                <g class="muscle-region" data-muscle="calves"><path d="M43 218 Q50 214 57 222 L53 254 L45 260 L41 252Z M88 222 Q95 214 102 218 L104 252 L100 260 L92 254Z"/></g>
+                <g class="muscle-region" data-muscle="hip-flexors"><path d="M52 127 L67 133 L64 153 L52 151Z M72 133 L88 127 L88 151 L76 153Z"/></g>
+              </g>
+              <g class="body-figure" transform="translate(222 23)">
+                <circle class="body-base" cx="69" cy="22" r="14"/>
+                <path class="body-base" d="M58 39 L80 39 L85 52 Q102 54 108 72 L100 120 L91 134 L47 134 L38 120 L30 72 Q36 54 53 52Z"/>
+                <path class="body-base" d="M34 59 Q21 62 18 81 L8 129 Q7 137 14 139 Q21 140 24 131 L42 88 L46 70Z M104 59 Q117 62 120 81 L130 129 Q131 137 124 139 Q117 140 114 131 L96 88 L92 70Z"/>
+                <path class="body-base" d="M49 128 Q42 143 43 164 L39 215 Q38 224 47 226 Q55 226 57 217 L67 171 L72 143 L77 171 L87 217 Q89 226 97 226 Q106 224 105 215 L101 164 Q102 143 95 128Z"/>
+                <path class="body-base" d="M43 217 L39 258 Q38 267 46 268 L56 268 L59 258 L57 224Z M88 224 L85 258 L88 268 L98 268 Q106 267 105 258 L101 217Z"/>
+                <g class="muscle-region" data-muscle="shoulders"><path d="M38 60 Q39 48 53 53 Q58 61 49 73 L41 78Z M85 53 Q99 48 100 60 L97 78 L89 73 Q80 61 85 53Z"/></g>
+                <g class="muscle-region" data-muscle="back"><path d="M53 57 Q69 49 85 57 L91 91 L80 111 L69 102 L58 111 L47 91Z"/></g>
+                <g class="muscle-region" data-muscle="arms"><path d="M25 75 Q31 62 39 68 L34 102 L25 126 L18 123Z M99 68 Q107 62 113 75 L120 123 L113 126 L104 102Z"/></g>
+                <g class="muscle-region" data-muscle="glutes"><path d="M48 119 Q57 112 68 120 L68 143 Q57 149 48 137Z M72 120 Q83 112 92 119 L92 137 Q83 149 72 143Z"/></g>
+                <g class="muscle-region" data-muscle="hamstrings"><path d="M48 145 Q59 140 67 151 L62 190 L53 211 Q45 215 43 202 L45 163Z M73 151 Q81 140 92 145 L95 163 L97 202 Q95 215 87 211 L78 190Z"/></g>
+                <g class="muscle-region" data-muscle="calves"><path d="M43 218 Q50 214 57 222 L53 254 L45 260 L41 252Z M88 222 Q95 214 102 218 L104 252 L100 260 L92 254Z"/></g>
+                <g class="muscle-region" data-muscle="core"><path d="M57 87 L68 84 L68 116 L57 119Z M72 84 L83 87 L81 119 L72 116Z"/></g>
+              </g>
+            </svg>
+            <div class="muscle-legend"><span><i class="legend-dot active"></i>Ativação principal</span><span><i class="legend-dot"></i>Demais regiões</span></div>
+          </div>
+          <div class="muscle-chip-list" id="muscleNames"></div>
+          <p class="muscle-disclaimer">Mapa educativo e esquemático dos principais grupos envolvidos. Não representa medição de ativação muscular nem substitui avaliação profissional.</p>
+        </div>
+        <p class="playback-status" id="playbackStatus" role="status" aria-live="polite">Preparando a animação do exercício…</p>
+        <p class="model-hint">Prévia 3D: arraste para girar o personagem. Na AR: aponte a câmera para o piso, toque para posicionar e faça um movimento circular com dois dedos para girar o atleta; arraste com um dedo para mudar a posição. A escala fica fixa em 100% (aprox. 1,78 m) e o exercício se repete em loop. Ambiente 3D: academia Gym 01, Poly Haven (CC0).</p>
       </div>
       <div class="detail-column">
         <div class="detail-intro" id="detailTags"></div>
@@ -522,6 +595,31 @@
     }).filter((entry) => entry.id) : [];
     localStorage.setItem("fisioar_history_v2", JSON.stringify(history));
   }
+  const MUSCLE_TARGETS = {
+    "back-squat":{groups:["core","glutes","quadriceps","adductors","hamstrings"],labels:["Quadríceps","Glúteos","Adutores","Posteriores da coxa","Estabilizadores do tronco"]},
+    "bicycle-crunch":{groups:["core","hip-flexors"],labels:["Reto abdominal","Oblíquos","Flexores do quadril"]},
+    "burpee":{groups:["shoulders","chest","arms","core","glutes","quadriceps"],labels:["Peitoral","Deltoides","Tríceps","Abdômen","Glúteos","Quadríceps"]},
+    "jumping-jacks":{groups:["shoulders","arms","glutes","quadriceps","calves"],labels:["Deltoides","Panturrilhas","Quadríceps","Glúteos","Estabilizadores do tronco"]},
+    "kettlebell-swing":{groups:["back","core","glutes","hamstrings"],labels:["Glúteos","Posteriores da coxa","Eretores da coluna","Abdômen"]},
+    "overhead-squat":{groups:["shoulders","core","glutes","quadriceps","adductors"],labels:["Deltoides","Estabilizadores escapulares","Abdômen","Glúteos","Quadríceps"]},
+    "pike-walk":{groups:["shoulders","arms","core","hamstrings"],labels:["Deltoides","Estabilizadores dos ombros","Abdômen","Posteriores da coxa"]},
+    "pistol":{groups:["core","glutes","quadriceps","calves"],labels:["Quadríceps","Glúteos","Panturrilhas","Estabilizadores do tronco"]},
+    "plank":{groups:["shoulders","core","glutes"],labels:["Transverso e reto abdominal","Oblíquos","Glúteos","Estabilizadores dos ombros"]},
+    "push-up":{groups:["shoulders","chest","arms","core"],labels:["Peitoral","Tríceps","Deltoide anterior","Estabilizadores do tronco"]},
+    "quick-steps":{groups:["core","glutes","quadriceps","calves"],labels:["Panturrilhas","Quadríceps","Flexores do quadril","Glúteos"]},
+    "situps":{groups:["core","hip-flexors"],labels:["Reto abdominal","Flexores do quadril"]},
+    "start-bicycle-situp":{groups:["core","hip-flexors"],labels:["Reto abdominal","Oblíquos","Flexores do quadril"]}
+  };
+
+  function renderMuscleMap(exercise) {
+    const target = MUSCLE_TARGETS[exercise.id] || {groups:["core"],labels:exercise.muscles.split(",").map(x=>x.trim())};
+    document.querySelectorAll("#musclePanel .muscle-region").forEach((region) => {
+      region.classList.toggle("is-active",target.groups.includes(region.dataset.muscle));
+    });
+    $("#muscleNames").innerHTML = target.labels.map((name) => '<span class="muscle-chip">' + escapeHTML(name) + '</span>').join("");
+    $("#musclePanelSummary").textContent = "Principais grupos musculares envolvidos em " + exercise.pt.toLowerCase() + ".";
+  }
+
   let currentExercise = null;
   let currentSection = "catalog";
   let modelsReady = false;
@@ -597,10 +695,18 @@
     model.setAttribute("interaction-prompt","none");
     if (host.dataset.animation) model.setAttribute("animation-name",host.dataset.animation);
 
-    model.addEventListener("load", () => {
+    model.setAttribute("skybox-image","https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr");
+    model.addEventListener("load", async () => {
       model.classList.add("is-loaded");
       const previewState = host.parentElement?.querySelector("[data-preview-state]");
       if (previewState) previewState.hidden = true;
+      try {
+        await model.updateComplete;
+        model.currentTime = 0;
+        if (model.availableAnimations && model.availableAnimations.length) model.play({repetitions:Infinity});
+      } catch (error) {
+        console.warn("Não foi possível iniciar a animação da prévia.",error);
+      }
     }, { once:true });
     model.addEventListener("error", () => {
       const previewState = host.parentElement?.querySelector("[data-preview-state]");
@@ -667,6 +773,17 @@
     }
     const source = heroModel.dataset.modelSrc;
     if (source && heroModel.getAttribute("src") !== source) {
+      heroModel.setAttribute("skybox-image","https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr");
+      heroModel.setAttribute("animation-name","Back squat");
+      heroModel.addEventListener("load", async () => {
+        try {
+          await heroModel.updateComplete;
+          heroModel.currentTime = 0;
+          if (heroModel.availableAnimations && heroModel.availableAnimations.length) heroModel.play({repetitions:Infinity});
+        } catch (error) {
+          console.warn("Não foi possível iniciar a animação do banner.",error);
+        }
+      }, { once:true });
       heroModel.setAttribute("autoplay","");
       heroModel.src = source;
     }
@@ -768,10 +885,33 @@
     $("#detailTitle").textContent = exercise.pt + " (" + exercise.name + ")";
     const model = $("#detailModel");
     model.pause();
-    model.src = exercise.model;
-    model.alt = "Pessoa humana realista em 3D executando " + exercise.pt;
+    model.removeAttribute("src");
+    model.setAttribute("skybox-image","https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr");
     model.setAttribute("animation-name",exercise.animation || "Armature|mixamo.com|Layer0");
+    model.alt = "Pessoa humana realista em 3D executando " + exercise.pt;
+    model.addEventListener("load", async () => {
+      try {
+        await model.updateComplete;
+        const selectedClip = exercise.animation || "Armature|mixamo.com|Layer0";
+        if (model.availableAnimations && model.availableAnimations.includes(selectedClip)) {
+          model.currentTime = 0;
+          model.play({repetitions:Infinity});
+          $("#playbackStatus").textContent = "Movimento em execução · repetição contínua";
+        } else {
+          $("#playbackStatus").textContent = "Animação do movimento não encontrada no modelo.";
+          console.error("Clipe ausente:",selectedClip,model.availableAnimations);
+        }
+      } catch (error) {
+        $("#playbackStatus").textContent = "Não foi possível iniciar o movimento.";
+        console.error("Falha ao iniciar animação:",error);
+      }
+    }, { once:true });
     model.setAttribute("autoplay","");
+    model.src = exercise.model;
+    renderMuscleMap(exercise);
+    $("#musclePanel").hidden = true;
+    $("#toggleMuscles").setAttribute("aria-expanded","false");
+    $("#toggleMuscles").textContent = "◎ Mostrar músculos";
     $("#detailTags").innerHTML = '<span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span>';
     const sectionOrder = ["Posição inicial","Execução passo a passo","Respiração e ritmo","Erros frequentes","Adaptação e progressão","Objetivo e musculatura"];
     const orderedSections = [...exercise.sections].sort((a,b) => sectionOrder.indexOf(a[0]) - sectionOrder.indexOf(b[0]));
@@ -850,13 +990,36 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && $("#detailOverlay").classList.contains("open")) closeDetails();
   });
-  $("#playModel").addEventListener("click", () => {
+  $("#playModel").addEventListener("click", async () => {
     const model = $("#detailModel");
-    if (model && model.availableAnimations && model.availableAnimations.length) model.play({repetitions:Infinity});
+    if (!model) return;
+    try {
+      await model.updateComplete;
+      if (model.availableAnimations && model.availableAnimations.length) {
+        model.currentTime = 0;
+        model.play({repetitions:Infinity});
+        $("#playbackStatus").textContent = "Movimento em execução · repetição contínua";
+      } else {
+        $("#playbackStatus").textContent = "Este arquivo não contém animação disponível.";
+      }
+    } catch (error) {
+      $("#playbackStatus").textContent = "Não foi possível iniciar o movimento.";
+    }
+  });
+  $("#toggleMuscles").addEventListener("click", () => {
+    const panel = $("#musclePanel");
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    $("#toggleMuscles").setAttribute("aria-expanded",String(opening));
+    $("#toggleMuscles").textContent = opening ? "◎ Ocultar músculos" : "◎ Mostrar músculos";
+    if (opening) panel.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
   $("#pauseModel").addEventListener("click", () => {
     const model = $("#detailModel");
-    if (model) model.pause();
+    if (model) {
+      model.pause();
+      $("#playbackStatus").textContent = "Movimento pausado.";
+    }
   });
   $("#resetModel").addEventListener("click", () => {
     const model = $("#detailModel");
@@ -866,6 +1029,7 @@
       model.pause();
       model.currentTime = 0;
       model.play({repetitions:Infinity});
+      $("#playbackStatus").textContent = "Movimento reiniciado · repetição contínua";
     }
   });
   $("#openAR").addEventListener("click", async () => {
