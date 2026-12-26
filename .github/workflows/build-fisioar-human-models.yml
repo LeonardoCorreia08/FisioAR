@@ -81,7 +81,11 @@ jobs:
             else
               rebuild=false
             fi
-            if [[ "$rebuild" == "true" ]] || grep -Eq '^(scripts/attach-exercise-equipment.py|\.github/workflows/build-fisioar-human-models.yml)
+            if [[ "$rebuild" == "true" ]] || grep -Eq '^(scripts/attach-exercise-equipment.py|\.github/workflows/build-fisioar-human-models.yml)$' <<< "$changed"; then
+              attach=true
+            else
+              attach=false
+            fi
             if [[ "$attach" == "true" ]] || grep -Eq '^scripts/render-exercise-thumbnails.py$' <<< "$changed"; then
               render=true
             else
