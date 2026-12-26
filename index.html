@@ -489,7 +489,15 @@
     catch (_) { return fallback; }
   };
   let favorites = new Set(safeRead("fisioar_favs", []));
-  let history = safeRead("fisioar_history_v2", []);
+  let history = safeRead("fisioar_history_v2", null);
+  if (!Array.isArray(history)) {
+    const previousHistory = safeRead("fisioar_history", []);
+    history = Array.isArray(previousHistory) ? previousHistory.map((entry) => {
+      const parsedDate = entry && entry.timestamp ? new Date(entry.timestamp) : new Date();
+      return { id: entry && entry.id, viewedAt: Number.isNaN(parsedDate.getTime()) ? new Date().toISOString() : parsedDate.toISOString() };
+    }).filter((entry) => entry.id) : [];
+    localStorage.setItem("fisioar_history_v2", JSON.stringify(history));
+  }
   let currentExercise = null;
   let currentSection = "catalog";
 
