@@ -207,7 +207,7 @@
   <main class="main">
     <header class="topbar">
       <div class="breadcrumb">FisioAR <span style="color:#55718a">/</span> <b id="breadcrumbCurrent">Biblioteca de movimentos</b></div>
-      <div class="top-actions"><div class="status-pill"><span class="status-dot"></span> Modelos 3D disponíveis</div></div>
+      <div class="top-actions"><div class="status-pill"><span class="status-dot"></span><span id="modelStatusText">Modelos 3D disponíveis</span></div></div>
     </header>
 
     <section class="hero" id="hero">
@@ -540,10 +540,10 @@
     const favorite = favorites.has(exercise.id);
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
-        '<model-viewer src="' + escapeHTML(exercise.model) + '" alt="Modelo humano 3D animado: ' + escapeHTML(exercise.pt) + '" camera-controls auto-rotate rotation-per-second="16deg" shadow-intensity="0.7" exposure="1" autoplay animation-name="Armature|mixamo.com|Layer0" loading="lazy" reveal="auto" interaction-prompt="none"></model-viewer>' +
+        '<model-viewer src="' + escapeHTML(exercise.model) + '" alt="Pessoa humana realista em 3D executando: ' + escapeHTML(exercise.pt) + '" camera-controls auto-rotate rotation-per-second="16deg" shadow-intensity="0.7" exposure="1" autoplay animation-name="' + escapeHTML(exercise.animation || "Armature|mixamo.com|Layer0") + '" loading="lazy" reveal="auto" interaction-prompt="none"></model-viewer>' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
-        '<span class="visual-hint">MODELO 3D · ANIMADO</span>' +
+        '<span class="visual-hint">PESSOA HUMANA 3D · ANIMADA</span>' +
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-tags"><span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span></div>' +
@@ -622,8 +622,8 @@
     const model = $("#detailModel");
     model.pause();
     model.src = exercise.model;
-    model.alt = "Modelo humano 3D animado do exercício " + exercise.pt;
-    model.setAttribute("animation-name","Armature|mixamo.com|Layer0");
+    model.alt = "Pessoa humana realista em 3D executando " + exercise.pt;
+    model.setAttribute("animation-name",exercise.animation || "Armature|mixamo.com|Layer0");
     model.setAttribute("autoplay","");
     $("#detailTags").innerHTML = '<span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span>';
     const sectionOrder = ["Posição inicial","Execução passo a passo","Respiração e ritmo","Erros frequentes","Adaptação e progressão","Objetivo e musculatura"];
@@ -736,9 +736,51 @@
     renderProgress();
   });
 
+  function normalizeAnimationName(value) {
+    return String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  }
+
+  async function loadRealisticHumanModels() {
+    try {
+      const response = await fetch("models/realistic/manifest.json",{cache:"no-cache"});
+      if (!response.ok) throw new Error("Manifesto de modelos humanos indisponível.");
+      const manifest = await response.json();
+      const available = manifest.models || [];
+      const male = available.find((item) => /masculino/i.test(item.file || ""));
+      const female = available.find((item) => /feminino/i.test(item.file || ""));
+      if (!male || !female) throw new Error("Os modelos humano masculino e feminino não foram encontrados.");
+
+      const femaleExercises = new Set(["bicycle-crunch","jumping-jacks","overhead-squat","pistol","push-up","situps","start-bicycle-situp"]);
+      const assignments = EXERCISES.map((exercise) => {
+        const character = femaleExercises.has(exercise.id) ? female : male;
+        const expectedName = normalizeAnimationName(exercise.name);
+        const animation = (character.animations || []).find((name) => normalizeAnimationName(name) === expectedName);
+        if (!animation) throw new Error("Animação não encontrada para " + exercise.name + ".");
+        return {
+          exercise,
+          model: "models/realistic/" + character.file,
+          animation
+        };
+      });
+
+      assignments.forEach(({exercise,model,animation}) => {
+        exercise.model = model;
+        exercise.animation = animation;
+      });
+      $("#modelStatusText").textContent = "2 humanos 3D · 13 movimentos";
+      renderCatalog();
+      return true;
+    } catch (error) {
+      console.warn("FisioAR: mantendo modelos 3D anteriores como fallback.",error);
+      $("#modelStatusText").textContent = "Modelos 3D disponíveis";
+      return false;
+    }
+  }
+
   $("#heroExerciseCount").textContent = EXERCISES.length;
   renderCatalog();
   renderProgress();
+  loadRealisticHumanModels();
 </script>
 </body>
 </html>
