@@ -185,7 +185,8 @@ def render_one(exercise_id, animation_name, frame_fraction):
     world.node_tree.nodes["Background"].inputs["Strength"].default_value = 0.45
     scene.world = world
 
-    engine = "BLENDER_EEVEE_NEXT" if bpy.app.version >= (4, 2, 0) else "BLENDER_EEVEE"
+    available_engines = scene.render.bl_rna.properties["engine"].enum_items.keys()
+    engine = next((name for name in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT", "CYCLES") if name in available_engines), "BLENDER_WORKBENCH")
     scene.render.engine = engine
     if hasattr(scene, "eevee"):
         scene.eevee.use_gtao = True
