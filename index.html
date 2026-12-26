@@ -293,7 +293,7 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo humano 3D animado do exercício" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
+          <model-viewer id="detailModel" src="" alt="Modelo humano 3D animado do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" shadow-intensity="1" exposure="1" environment-image="neutral" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
           <div class="stage-label" id="stageLabel">MODELO HUMANO 3D · MOVIMENTO ANIMADO</div>
         </div>
         <div class="model-actions">
@@ -302,7 +302,7 @@
           <button class="btn" id="resetModel">↺ Reiniciar</button>
           <button class="btn" id="openAR">◎ Abrir AR</button>
         </div>
-        <p class="model-hint">O modelo ajuda a observar a sequência geral do movimento. Ele não representa avaliação individual nem garante execução correta.</p>
+        <p class="model-hint">Gire o personagem arrastando o dedo ou mouse. Na realidade aumentada, o modelo é colocado no piso em escala real (100%); use o gesto de rotação do visualizador para orientar a pessoa no ambiente. A animação do exercício deve repetir em loop.</p>
       </div>
       <div class="detail-column">
         <div class="detail-intro" id="detailTags"></div>
@@ -745,25 +745,17 @@
       const response = await fetch("models/realistic/manifest.json",{cache:"no-cache"});
       if (!response.ok) throw new Error("Manifesto de modelos humanos indisponível.");
       const manifest = await response.json();
-      const available = manifest.models || [];
-      const male = available.find((item) => /masculino/i.test(item.file || ""));
-      const female = available.find((item) => /feminino/i.test(item.file || ""));
-      if (!male || !female) throw new Error("Os modelos humano masculino e feminino não foram encontrados.");
-
-      const femaleExercises = new Set(["bicycle-crunch","jumping-jacks","overhead-squat","pistol","push-up","situps","start-bicycle-situp"]);
-      const animationAliases = {
-        "pistol":"Pistol",
-        "start-bicycle-situp":"Start bicycle sit up"
-      };
+      const assets = new Map((manifest.exercises || []).map((item) => [item.id,item]));
       const assignments = EXERCISES.map((exercise) => {
-        const character = femaleExercises.has(exercise.id) ? female : male;
-        const expectedName = normalizeAnimationName(animationAliases[exercise.id] || exercise.name);
-        const animation = (character.animations || []).find((name) => normalizeAnimationName(name) === expectedName);
-        if (!animation) throw new Error("Animação não encontrada para " + exercise.name + ".");
+        const asset = assets.get(exercise.id);
+        if (!asset || !asset.file) throw new Error("Modelo 3D não encontrado para " + exercise.name + ".");
+        if (!Array.isArray(asset.animations) || asset.animations.length !== 1) {
+          throw new Error(exercise.name + " precisa ter exatamente uma animação para funcionar no AR.");
+        }
         return {
           exercise,
-          model: "models/realistic/" + character.file,
-          animation
+          model: "models/exercises/" + asset.file,
+          animation: asset.animations[0]
         };
       });
 
@@ -771,11 +763,15 @@
         exercise.model = model;
         exercise.animation = animation;
       });
+      const heroExercise = (manifest.exercises || []).find((item) => item.id === "back-squat");
+      if (!heroExercise || (heroExercise.animations || []).length !== 1) {
+        throw new Error("O GLB do agachamento não possui um único clipe para AR.");
+      }
       const heroModel = $("#heroHumanModel");
-      heroModel.src = "models/realistic/" + male.file;
-      heroModel.setAttribute("animation-name",male.animations.find((name) => normalizeAnimationName(name) === normalizeAnimationName("Back squat")));
+      heroModel.src = "models/exercises/" + heroExercise.file;
+      heroModel.setAttribute("animation-name",heroExercise.animations[0]);
       heroModel.alt = "Atleta humano realista em 3D executando agachamento com barra";
-      $("#modelStatusText").textContent = "2 humanos 3D · 13 movimentos";
+      $("#modelStatusText").textContent = "13 modelos humanos 3D · AR animada";
       renderCatalog();
       return true;
     } catch (error) {
