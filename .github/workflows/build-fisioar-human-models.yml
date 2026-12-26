@@ -1,0 +1,72 @@
+name: Build FisioAR realistic human models
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "characters/fisioar-athlete-*.json"
+      - "model/*.glb"
+      - "scripts/validate-fisioar-human-models.mjs"
+      - ".github/workflows/build-fisioar-human-models.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fisioar-human-models
+  cancel-in-progress: false
+
+jobs:
+  build-human-models:
+    name: Retarget exercise animations to realistic humans
+    runs-on: ubuntu-latest
+    env:
+      ARA3D_VERSION: 0.9.0
+      ARA3D_CACHE: ${{ github.workspace }}/.ara3d-cache
+
+    steps:
+      - name: Checkout FisioAR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Cache Ara 3D character data
+        uses: actions/cache@v4
+        with:
+          path: .ara3d-cache
+          key: ara3d-data-${{ env.ARA3D_VERSION }}
+
+      - name: Build male and female humans with all exercise motions
+        run: |
+          set -euo pipefail
+          rm -rf models/realistic
+          mkdir -p models/realistic
+          npx -y "ara3d@${ARA3D_VERSION}" retarget model/ \
+            --params characters/fisioar-athlete-male.json \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail high \
+            --name fisioar-exercises \
+            --out models/realistic
+
+      - name: Validate rig, animations and write manifest
+        run: node scripts/validate-fisioar-human-models.mjs
+
+      - name: Commit generated GLB models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/realistic
+          if git diff --cached --quiet; then
+            echo "No generated model changes."
+            exit 0
+          fi
+          git commit -m "Generate realistic FisioAR exercise characters"
+          git push
