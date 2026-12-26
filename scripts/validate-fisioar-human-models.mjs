@@ -68,7 +68,13 @@ function readGlb(filePath) {
     triangles,
     animations: (document.animations ?? []).map((animation) => animation.name ?? "Sem nome"),
     nodeNames: (document.nodes ?? []).map((node) => node.name ?? "").filter(Boolean),
-    extensionsUsed: document.extensionsUsed ?? []
+    extensionsUsed: document.extensionsUsed ?? [],
+    morphTargets: (document.meshes ?? []).reduce((sum, mesh) =>
+      sum + (mesh.primitives ?? []).reduce((count, primitive) => count + (primitive.targets?.length ?? 0), 0), 0),
+    imageBytes: (document.images ?? []).reduce((sum, image) =>
+      sum + (image.bufferView === undefined ? 0 : (document.bufferViews?.[image.bufferView]?.byteLength ?? 0)), 0),
+    animationTargetPaths: (document.animations ?? []).flatMap((animation) =>
+      (animation.channels ?? []).map((channel) => channel.target?.path ?? ""))
   };
 }
 
@@ -109,7 +115,13 @@ if (mobileHero.joints < 50) throw new Error(`Hero mobile: rig insuficiente (${mo
 if (mobileHero.animations.length !== 1 || normalize(mobileHero.animations[0]) !== normalize("Jumping jacks")) {
   throw new Error(`Hero mobile precisa manter somente o polichinelo; encontrados: ${mobileHero.animations.join(", ")}`);
 }
-if (mobileHero.bytes >= hero.bytes || mobileHero.triangles >= hero.triangles * 0.85) {
+if (mobileHero.morphTargets !== 0) {
+  throw new Error(`Hero mobile ainda contém ${mobileHero.morphTargets} morph targets faciais.`);
+}
+if (mobileHero.animationTargetPaths.some((path) => path === "weights")) {
+  throw new Error("Hero mobile ainda carrega animação facial por morph target.");
+}
+if (mobileHero.bytes >= hero.bytes * 0.70 || mobileHero.triangles >= hero.triangles * 0.85) {
   throw new Error(`Hero mobile não foi otimizado o suficiente: ${mobileHero.bytes} bytes, ${mobileHero.triangles} triângulos; base ${hero.bytes} bytes, ${hero.triangles} triângulos.`);
 }
 
@@ -134,8 +146,17 @@ const exerciseModels = expectedExercises.map((exercise) => {
   if (mobileDetails.animations.length !== 1 || normalize(mobileDetails.animations[0]) !== normalize(exercise.animation)) {
     throw new Error(`${mobileFile}: animação não preservada. Encontradas: ${mobileDetails.animations.join(", ")}`);
   }
-  if (mobileDetails.bytes >= details.bytes || mobileDetails.triangles >= details.triangles * 0.80) {
+  if (mobileDetails.morphTargets !== 0) {
+    throw new Error(`${mobileFile}: contém ${mobileDetails.morphTargets} morph targets faciais desnecessários.`);
+  }
+  if (mobileDetails.animationTargetPaths.some((path) => path === "weights")) {
+    throw new Error(`${mobileFile}: animação facial por morph target não foi removida.`);
+  }
+  if (mobileDetails.bytes >= details.bytes * 0.70 || mobileDetails.triangles >= details.triangles * 0.80) {
     throw new Error(`${mobileFile}: redução insuficiente. Mobile ${mobileDetails.bytes} bytes / ${mobileDetails.triangles} triângulos; completo ${details.bytes} bytes / ${details.triangles} triângulos.`);
+  }
+  if (mobileDetails.imageBytes > 1200000) {
+    throw new Error(`${mobileFile}: texturas móveis continuam grandes (${mobileDetails.imageBytes} bytes).`);
   }
 
   const expectedEquipment = exercise.id === "back-squat" || exercise.id === "overhead-squat"
@@ -163,6 +184,8 @@ const exerciseModels = expectedExercises.map((exercise) => {
     mobileFile,
     mobileBytes: mobileDetails.bytes,
     mobileTriangles: mobileDetails.triangles,
+    mobileMorphTargets: mobileDetails.morphTargets,
+    mobileImageBytes: mobileDetails.imageBytes,
     thumbnail: `assets/exercises/${thumbnail}`,
     thumbnailBytes,
     avatar: exercise.avatar,
@@ -187,7 +210,9 @@ const manifest = {
     animations: hero.animations,
     mobileFile: mobileHeroFile,
     mobileBytes: mobileHero.bytes,
-    mobileTriangles: mobileHero.triangles
+    mobileTriangles: mobileHero.triangles,
+    mobileMorphTargets: mobileHero.morphTargets,
+    mobileImageBytes: mobileHero.imageBytes
   },
   models: baseModels,
   catalog: "Static WebP thumbnails rendered from the grounded, equipment-bearing exercise GLBs; detail/AR selects a rig-preserving low-poly GLB on mobile and the full GLB on desktop.",
