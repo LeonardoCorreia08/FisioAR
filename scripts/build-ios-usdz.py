@@ -32,11 +32,60 @@ def normalize(value):
     return re.sub(r"[^a-z0-9]", "", str(value).lower())
 
 
-def duplicate_action_for_quicklook(action, scene):
-    if not hasattr(action, "fcurves") or not action.fcurves:
-        raise RuntimeError("A ação não contém curvas de animação compatíveis com USDZ.")
+def action_fcurves_for_armature(action, armature):
+    # Blender 5 removed Action.fcurves. Curves now live in a channelbag
+    # associated with the Action Slot used by the animated armature.
+    legacy_curves = getattr(action, "fcurves", None)
+    if legacy_curves is not None:
+        curves = list(legacy_curves)
+        if curves:
+            return curves
 
-    start, end = action.frame_range
+    animation_data = armature.animation_data
+    action_slot = getattr(animation_data, "action_slot", None)
+    for layer in action.layers:
+        for strip in layer.strips:
+            if action_slot is not None:
+                try:
+                    channelbag = strip.channelbag(action_slot)
+                except (TypeError, ValueError, RuntimeError):
+                    channelbag = None
+                if channelbag is not None and len(channelbag.fcurves):
+                    return list(channelbag.fcurves)
+
+            # Some importers assign an Action before assigning its Slot.
+            # Select the first populated channelbag and bind that Slot to the rig.
+            for slot in action.slots:
+                try:
+                    channelbag = strip.channelbag(slot)
+                except (TypeError, ValueError, RuntimeError):
+                    channelbag = None
+                if channelbag is not None and len(channelbag.fcurves):
+                    if action_slot is None:
+                        animation_data.action_slot = slot
+                    return list(channelbag.fcurves)
+
+    return []
+
+
+def duplicate_action_for_quicklook(action, armature, scene):
+    curves = action_fcurves_for_armature(action, armature)
+    if not curves:
+        slots = [getattr(slot, "identifier", str(slot)) for slot in getattr(action, "slots", [])]
+        raise RuntimeError(
+            "A ação não contém curvas no Action Slot do rig. Slots encontrados: "
+            + ", ".join(slots)
+        )
+
+    keyframes = [
+        float(point.co.x)
+        for curve in curves
+        for point in curve.keyframe_points
+    ]
+    if not keyframes:
+        raise RuntimeError("A ação não possui quadros-chave para exportação USDZ.")
+
+    start, end = min(keyframes), max(keyframes)
     one_cycle_frames = float(end - start)
     one_cycle_seconds = one_cycle_frames / float(scene.render.fps)
     if one_cycle_seconds <= 0.05:
@@ -44,7 +93,7 @@ def duplicate_action_for_quicklook(action, scene):
 
     cycles = max(1, int(math.ceil(TARGET_DURATION_SECONDS / one_cycle_seconds)))
     original_curves = []
-    for curve in action.fcurves:
+    for curve in curves:
         points = []
         for point in curve.keyframe_points:
             points.append({
@@ -129,7 +178,7 @@ def export_usdz(input_path, output_path, exercise_id):
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.scale_length = 1.0
 
-    animation = duplicate_action_for_quicklook(action, scene)
+    animation = duplicate_action_for_quicklook(action, armature, scene)
     if animation["durationSeconds"] < 10.0:
         raise RuntimeError(exercise_id + ": animação USDZ ficou abaixo de 10 segundos.")
 
