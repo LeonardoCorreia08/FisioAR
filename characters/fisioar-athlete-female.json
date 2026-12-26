@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ara3dgen.com/schemas/character.v1.json",
+  "kind": "ara-character",
+  "version": 1,
+  "preset": "Athletic woman",
+  "newFace": 20261227,
+  "params": {
+    "name": "FisioAR_Atleta_Feminino",
+    "ageYears": 29,
+    "muscle": 0.58,
+    "weight": 0.48,
+    "skin": "auto",
+    "outfit": "female_sportsuit01",
+    "shoes": "sneakers",
+    "accessories": ["sport_socks"],
+    "detail": "high",
+    "rig": "game",
+    "restPose": "A",
+    "animations": true,
+    "weapon": "none",
+    "carry": "none",
+    "vehicle": "none"
+  }
+}
