@@ -1,0 +1,228 @@
+import bpy
+import math
+import os
+import re
+from mathutils import Vector
+
+ROOT = os.path.abspath(".")
+MODEL_DIR = os.path.join(ROOT, "models", "exercises")
+
+SPECS = {
+    "back-squat": {"animation": "Back squat", "fraction": 0.68, "equipment": "barbell"},
+    "overhead-squat": {"animation": "Overhead squat", "fraction": 0.62, "equipment": "overhead-barbell"},
+    "kettlebell-swing": {"animation": "Kettlebell swing", "fraction": 0.46, "equipment": "kettlebell"},
+}
+GROUND_HEIGHT = 0.012
+
+def normalize(value):
+    return re.sub(r"[^a-z0-9]", "", str(value).lower())
+
+def make_material(name, color, metallic=0.0, roughness=0.45):
+    existing = bpy.data.materials.get(name)
+    if existing:
+        return existing
+    mat = bpy.data.materials.new(name)
+    mat.diffuse_color = (*color, 1.0)
+    mat.use_nodes = True
+    bsdf = mat.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (*color, 1.0)
+    bsdf.inputs["Metallic"].default_value = metallic
+    bsdf.inputs["Roughness"].default_value = roughness
+    return mat
+
+def evaluated_min_z(meshes):
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    values = []
+    for obj in meshes:
+        evaluated = obj.evaluated_get(depsgraph)
+        evaluated_mesh = evaluated.to_mesh()
+        try:
+            matrix = evaluated.matrix_world
+            values.extend((matrix @ vertex.co).z for vertex in evaluated_mesh.vertices)
+        finally:
+            evaluated.to_mesh_clear()
+    if not values:
+        raise RuntimeError("Não foi possível calcular o contato do modelo com o piso.")
+    return min(values)
+
+def world_bone_point(armature, bone_name, end="head"):
+    bone = armature.pose.bones.get(bone_name)
+    if bone is None:
+        raise RuntimeError("Osso ausente no rig: " + bone_name)
+    point = bone.tail if end == "tail" else bone.head
+    return armature.matrix_world @ point
+
+def parent_to_bone(obj, armature, bone_name):
+    pose_bone = armature.pose.bones.get(bone_name)
+    if pose_bone is None:
+        raise RuntimeError("Não foi possível vincular o equipamento ao osso " + bone_name)
+    world = obj.matrix_world.copy()
+    parent_world = armature.matrix_world @ pose_bone.matrix
+    obj.parent = armature
+    obj.parent_type = "BONE"
+    obj.parent_bone = bone_name
+    obj.matrix_parent_inverse = parent_world.inverted()
+    obj.matrix_world = world
+    obj["FisioAR_AttachedEquipment"] = True
+    bpy.context.view_layer.update()
+
+def make_cylinder(name, center, radius, depth, material, axis):
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=radius, depth=depth, location=center)
+    obj = bpy.context.object
+    obj.name = name
+    obj.rotation_mode = "QUATERNION"
+    obj.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(axis.normalized())
+    obj.data.materials.append(material)
+    return obj
+
+def make_barbell(armature, parent_bone, center, axis):
+    chrome = make_material("FisioAR Barbell Chrome", (0.56, 0.64, 0.70), 0.96, 0.22)
+    rubber = make_material("FisioAR Bumper Plate Rubber", (0.025, 0.035, 0.045), 0.12, 0.65)
+    hub = make_material("FisioAR Bumper Plate Hub", (0.36, 0.43, 0.48), 0.92, 0.24)
+
+    length = max(2.05, axis.length + 1.35)
+    props = []
+    props.append(make_cylinder("FisioAR_Equipment_Barbell_Shaft", center, 0.014, length, chrome, axis))
+    for side, suffix in ((-1, "Left"), (1, "Right")):
+        plate_center = center + axis.normalized() * (side * length * 0.39)
+        props.append(make_cylinder("FisioAR_Equipment_Barbell_Plate_" + suffix, plate_center, 0.185, 0.13, rubber, axis))
+        props.append(make_cylinder("FisioAR_Equipment_Barbell_Hub_" + suffix, plate_center, 0.064, 0.145, hub, axis))
+        collar_center = center + axis.normalized() * (side * length * 0.30)
+        props.append(make_cylinder("FisioAR_Equipment_Barbell_Collar_" + suffix, collar_center, 0.046, 0.06, chrome, axis))
+
+    for obj in props:
+        parent_to_bone(obj, armature, parent_bone)
+    return len(props)
+
+def make_kettlebell(armature, parent_bone, grip_center):
+    iron = make_material("FisioAR Kettlebell Iron", (0.025, 0.055, 0.065), 0.82, 0.28)
+    chrome = make_material("FisioAR Kettlebell Handle", (0.48, 0.56, 0.60), 0.94, 0.23)
+    ball_center = grip_center + Vector((0.0, -0.025, -0.17))
+
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=40, ring_count=24, radius=0.145, location=ball_center)
+    weight = bpy.context.object
+    weight.name = "FisioAR_Equipment_Kettlebell_Weight"
+    weight.data.materials.append(iron)
+    parent_to_bone(weight, armature, parent_bone)
+
+    bpy.ops.mesh.primitive_torus_add(
+        major_segments=40, minor_segments=14, major_radius=0.085, minor_radius=0.022,
+        location=grip_center + Vector((0.0, -0.02, -0.012)),
+        rotation=(math.pi / 2, 0, 0)
+    )
+    handle = bpy.context.object
+    handle.name = "FisioAR_Equipment_Kettlebell_Handle"
+    handle.data.materials.append(chrome)
+    parent_to_bone(handle, armature, parent_bone)
+
+    for side, suffix in ((-1, "Left"), (1, "Right")):
+        support = make_cylinder(
+            "FisioAR_Equipment_Kettlebell_Support_" + suffix,
+            ball_center + Vector((side * 0.066, 0.0, 0.105)),
+            0.018, 0.105, chrome, Vector((0.0, 0.0, 1.0))
+        )
+        parent_to_bone(support, armature, parent_bone)
+    return 4
+
+def process_model(exercise_id, spec):
+    path = os.path.join(MODEL_DIR, exercise_id + ".glb")
+    if not os.path.isfile(path):
+        raise RuntimeError("GLB ausente: " + path)
+
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=path)
+
+    imported_objects = list(bpy.context.scene.objects)
+    meshes = [obj for obj in imported_objects if obj.type == "MESH"]
+    armatures = [obj for obj in imported_objects if obj.type == "ARMATURE"]
+    if not meshes or not armatures:
+        raise RuntimeError(exercise_id + ": GLB sem malha humana ou armature.")
+    armature = armatures[0]
+    actions = list(bpy.data.actions)
+    action = next((item for item in actions if normalize(item.name) == normalize(spec["animation"])), None)
+    if action is None and actions:
+        action = actions[0]
+    if action is None:
+        raise RuntimeError(exercise_id + ": ação de animação não encontrada.")
+
+    armature.animation_data_create()
+    armature.animation_data.action = action
+    scene = bpy.context.scene
+    start, end = action.frame_range
+
+    # Ground the entire imported hierarchy in WORLD Z at its initial support pose.
+    scene.frame_set(int(round(start)))
+    bpy.context.view_layer.update()
+    min_z = evaluated_min_z(meshes)
+    marker = armature.get("FisioAR_Grounding")
+    if marker != "world-z-v1" and abs(min_z - GROUND_HEIGHT) > 0.004:
+        delta = GROUND_HEIGHT - min_z
+        roots = [obj for obj in imported_objects if obj.parent is None]
+        for root in roots:
+            world = root.matrix_world.copy()
+            world.translation.z += delta
+            root.matrix_world = world
+        bpy.context.view_layer.update()
+    armature["FisioAR_Grounding"] = "world-z-v1"
+    grounded_min = evaluated_min_z(meshes)
+    print("GROUND", exercise_id, "min_z", round(grounded_min, 5), "target", GROUND_HEIGHT)
+
+    # Place props at the actual animated hand/shoulder joints, then parent
+    # each prop to a rig bone so it follows the movement in the GLB and AR.
+    frame = int(round(start + (end - start) * spec["fraction"]))
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+
+    existing_names = {obj.name for obj in scene.objects}
+    props_added = 0
+    if spec["equipment"] == "barbell":
+        if "FisioAR_Equipment_Barbell_Shaft" not in existing_names:
+            left = world_bone_point(armature, "LeftShoulder", "head")
+            right = world_bone_point(armature, "RightShoulder", "head")
+            axis = right - left
+            center = (left + right) * 0.5 + Vector((0.0, 0.075, 0.055))
+            parent_bone = "Spine2" if armature.pose.bones.get("Spine2") else "Spine1"
+            props_added = make_barbell(armature, parent_bone, center, axis)
+
+    elif spec["equipment"] == "overhead-barbell":
+        if "FisioAR_Equipment_Barbell_Shaft" not in existing_names:
+            left = world_bone_point(armature, "LeftHand", "head")
+            right = world_bone_point(armature, "RightHand", "head")
+            axis = right - left
+            center = (left + right) * 0.5 + Vector((0.0, 0.0, 0.015))
+            props_added = make_barbell(armature, "LeftHand", center, axis)
+
+    elif spec["equipment"] == "kettlebell":
+        if "FisioAR_Equipment_Kettlebell_Weight" not in existing_names:
+            left = world_bone_point(armature, "LeftHand", "head")
+            right = world_bone_point(armature, "RightHand", "head")
+            grip = (left + right) * 0.5
+            props_added = make_kettlebell(armature, "RightHand", grip)
+
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+
+    temporary = path + ".tmp.glb"
+    if os.path.exists(temporary):
+        os.remove(temporary)
+    result = bpy.ops.export_scene.gltf(
+        filepath=temporary,
+        export_format="GLB",
+        export_animations=True,
+        export_skins=True,
+        export_apply=True,
+        export_extras=True,
+        export_image_format="AUTO",
+        export_nla_strips=False,
+        export_force_sampling=True
+    )
+    if "FINISHED" not in result or not os.path.isfile(temporary):
+        raise RuntimeError(exercise_id + ": falha ao exportar GLB com equipamento/grounding.")
+    os.replace(temporary, path)
+    size = os.path.getsize(path)
+    print("UPDATED", exercise_id, "bytes", size, "equipment_parts", props_added, "animation", action.name)
+
+for exercise_id, spec in SPECS.items():
+    process_model(exercise_id, spec)
+
+print("FisioAR: equipamentos anexados aos rigs e origem do piso corrigida.")
