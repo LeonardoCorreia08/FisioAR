@@ -83,6 +83,12 @@ function readGlb(filePath) {
     triangles,
     heightMeters,
     animations: (document.animations ?? []).map((animation) => animation.name ?? "Sem nome"),
+    equipmentAnchorMovementMeters: Math.max(
+      0,
+      ...(document.nodes ?? []).map((node) =>
+        Number(node.extras?.FisioAR_EquipmentAnchorMovementMeters ?? 0)
+      )
+    ),
     nodes: (document.nodes ?? []).map((node, index) => ({ index, name: node.name ?? "" })),
     nodeParents: (() => {
       const parents = Array(document.nodes?.length ?? 0).fill(null);
@@ -133,17 +139,9 @@ function validateAnimatedEquipment(model, label, expectedNodeName) {
       throw new Error(`${label}: articulação do equipamento sem canal animado de ${path}.`);
     }
   }
-  const translation = model.animatedNodes.find((channel) =>
-    channel.name === "FisioAR_EquipmentAnchor" &&
-    channel.path === "translation" &&
-    Array.isArray(channel.min) &&
-    Array.isArray(channel.max)
-  );
-  const movement = translation
-    ? Math.max(...translation.max.map((value, index) => value - translation.min[index]))
-    : 0;
-  if (movement < 0.05) {
-    throw new Error(`${label}: o equipamento não acompanha deslocamento real das mãos (variação ${movement.toFixed(3)} m).`);
+  const movement = model.equipmentAnchorMovementMeters;
+  if (!Number.isFinite(movement) || movement < 0.05) {
+    throw new Error(`${label}: o equipamento não acompanha deslocamento real das mãos (variação ${Number(movement || 0).toFixed(3)} m).`);
   }
   const equipmentNode = model.nodes.find((node) => node.name.includes(expectedNodeName));
   if (!equipmentNode) {

@@ -121,6 +121,7 @@ def clear_previous_equipment(armature, action):
                 if ANCHOR_BONE in curve.data_path:
                     curves.remove(curve)
 
+    armature.pop("FisioAR_EquipmentAnchorMovementMeters", None)
     if armature.data.bones.get(ANCHOR_BONE):
         if bpy.context.object and bpy.context.object.mode != "OBJECT":
             bpy.ops.object.mode_set(mode="OBJECT")
@@ -190,6 +191,7 @@ def create_equipment_anchor(armature, equipment, action, start, end, reference_f
         raise RuntimeError("Não foi possível criar a articulação animada do equipamento.")
     pose.rotation_mode = "QUATERNION"
 
+    sampled_centers = []
     for current_frame in range(int(math.floor(start)), int(math.ceil(end)) + 1):
         scene.frame_set(current_frame)
         bpy.context.view_layer.update()
@@ -197,6 +199,7 @@ def create_equipment_anchor(armature, equipment, action, start, end, reference_f
 
         armature_inverse = armature.matrix_world.inverted()
         local_center = armature_inverse @ current_center
+        sampled_centers.append((float(local_center.x), float(local_center.y), float(local_center.z)))
         local_axis = armature_inverse.to_3x3() @ current_axis
         if local_axis.length < 0.1:
             raise RuntimeError("O eixo do equipamento ficou inválido no quadro " + str(current_frame))
@@ -215,6 +218,21 @@ def create_equipment_anchor(armature, equipment, action, start, end, reference_f
             if ANCHOR_BONE in curve.data_path:
                 for point in curve.keyframe_points:
                     point.interpolation = "LINEAR"
+
+    if sampled_centers:
+        ranges = [
+            max(point[axis] for point in sampled_centers) -
+            min(point[axis] for point in sampled_centers)
+            for axis in range(3)
+        ]
+        movement_meters = max(ranges)
+        if movement_meters < 0.05:
+            raise RuntimeError(
+                "O equipamento não acompanhou deslocamento suficiente das mãos: "
+                + str(round(movement_meters, 4))
+                + " m."
+            )
+        armature["FisioAR_EquipmentAnchorMovementMeters"] = float(movement_meters)
 
     scene.frame_set(reference_frame)
     bpy.context.view_layer.update()
