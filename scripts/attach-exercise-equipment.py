@@ -214,6 +214,10 @@ def process_model(exercise_id, spec):
     scene.frame_set(frame)
     bpy.context.view_layer.update()
 
+    temporary = path + ".tmp.glb"
+    if os.path.exists(temporary):
+        os.remove(temporary)
+
     result = bpy.ops.export_scene.gltf(
         filepath=temporary,
         export_format="GLB",
