@@ -189,9 +189,14 @@ def render_one(exercise_id, animation_name, frame_fraction):
     engine = next((name for name in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT", "CYCLES") if name in available_engines), "BLENDER_WORKBENCH")
     scene.render.engine = engine
     if hasattr(scene, "eevee"):
-        scene.eevee.use_gtao = True
-        scene.eevee.gtao_distance = 3
-        scene.eevee.taa_render_samples = 32
+        if hasattr(scene.eevee, "use_gtao"):
+            scene.eevee.use_gtao = True
+        if hasattr(scene.eevee, "gtao_distance"):
+            scene.eevee.gtao_distance = 3
+        if hasattr(scene.eevee, "taa_render_samples"):
+            scene.eevee.taa_render_samples = 32
+        if hasattr(scene.eevee, "taa_samples"):
+            scene.eevee.taa_samples = 32
     scene.render.resolution_x = 960
     scene.render.resolution_y = 720
     scene.render.resolution_percentage = 100
