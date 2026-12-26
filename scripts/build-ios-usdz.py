@@ -149,8 +149,42 @@ def duplicate_action_for_quicklook(action, armature, scene):
     }
 
 
+def ensure_usd_exporter():
+    # Blender 5 ships some I/O operators as add-ons that must be enabled
+    # explicitly in background sessions before bpy.ops can resolve them.
+    import addon_utils
+
+    candidates = [
+        module.__name__
+        for module in addon_utils.modules()
+        if "usd" in module.__name__.lower()
+    ]
+    preferred = ["io_scene_usd", "bl_ext.blender_org.io_scene_usd"]
+    for module in preferred + candidates:
+        try:
+            addon_utils.enable(module, default_set=False, persistent=False)
+        except Exception:
+            continue
+        try:
+            bpy.ops.wm.usd_export.get_rna_type()
+            print("USD exporter enabled:", module)
+            return
+        except (KeyError, AttributeError, RuntimeError):
+            continue
+
+    available = ", ".join(sorted(set(candidates))) or "nenhum módulo USD encontrado"
+    raise RuntimeError(
+        "O exportador USD não foi registrado no Blender "
+        + bpy.app.version_string
+        + ". Módulos localizados: "
+        + available
+        + ". Verifique a instalação do pacote io_scene_usd."
+    )
+
+
 def export_usdz(input_path, output_path, exercise_id):
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    ensure_usd_exporter()
     bpy.ops.import_scene.gltf(filepath=input_path)
 
     armatures = [obj for obj in bpy.context.scene.objects if obj.type == "ARMATURE"]
