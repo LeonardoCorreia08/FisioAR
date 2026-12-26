@@ -63,6 +63,36 @@ def world_bone_point(armature, bone_name, end="head"):
     point = bone.tail if end == "tail" else bone.head
     return armature.matrix_world @ point
 
+def world_bone_center(armature, bone_name):
+    bone = armature.pose.bones.get(bone_name)
+    if bone is None:
+        raise RuntimeError("Osso ausente no rig: " + bone_name)
+    return armature.matrix_world @ ((bone.head + bone.tail) * 0.5)
+
+
+def action_curve_collections(action, armature):
+    legacy_curves = getattr(action, "fcurves", None)
+    if legacy_curves is not None:
+        yield legacy_curves
+        return
+
+    animation_data = armature.animation_data
+    action_slot = getattr(animation_data, "action_slot", None)
+    seen = set()
+    for layer in getattr(action, "layers", []):
+        for strip in layer.strips:
+            slots = [action_slot] if action_slot is not None else list(getattr(action, "slots", []))
+            for slot in slots:
+                if slot is None:
+                    continue
+                try:
+                    channelbag = strip.channelbag(slot)
+                except (TypeError, ValueError, RuntimeError):
+                    channelbag = None
+                if channelbag is not None and id(channelbag) not in seen:
+                    seen.add(id(channelbag))
+                    yield channelbag.fcurves
+
 def parent_to_bone(obj, armature, bone_name):
     pose_bone = armature.pose.bones.get(bone_name)
     if pose_bone is None:
@@ -85,10 +115,11 @@ def clear_previous_equipment(armature, action):
         if obj.name.startswith("FisioAR_Equipment_"):
             bpy.data.objects.remove(obj, do_unlink=True)
 
-    if action is not None and hasattr(action, "fcurves"):
-        for curve in list(action.fcurves):
-            if ANCHOR_BONE in curve.data_path:
-                action.fcurves.remove(curve)
+    if action is not None:
+        for curves in action_curve_collections(action, armature):
+            for curve in list(curves):
+                if ANCHOR_BONE in curve.data_path:
+                    curves.remove(curve)
 
     if armature.data.bones.get(ANCHOR_BONE):
         if bpy.context.object and bpy.context.object.mode != "OBJECT":
@@ -105,19 +136,12 @@ def clear_previous_equipment(armature, action):
 
 
 def equipment_pose(armature, equipment):
-    if equipment == "barbell":
-        left_shoulder = world_bone_point(armature, "LeftShoulder", "head")
-        right_shoulder = world_bone_point(armature, "RightShoulder", "head")
-        left_hand = world_bone_point(armature, "LeftHand", "head")
-        right_hand = world_bone_point(armature, "RightHand", "head")
-        center = (left_shoulder + right_shoulder) * 0.5 + Vector((0.0, 0.075, 0.025))
-        axis = right_hand - left_hand
-        if axis.length < 0.1:
-            axis = right_shoulder - left_shoulder
-
-    elif equipment in ("overhead-barbell", "kettlebell"):
-        left_hand = world_bone_point(armature, "LeftHand", "head")
-        right_hand = world_bone_point(armature, "RightHand", "head")
+    if equipment in ("barbell", "overhead-barbell", "kettlebell"):
+        # The equipment center is calculated from the palms, not the torso.
+        # Using each hand-bone midpoint keeps the shaft/handle inside the grip
+        # and makes it travel with both hands through the entire animation.
+        left_hand = world_bone_center(armature, "LeftHand")
+        right_hand = world_bone_center(armature, "RightHand")
         center = (left_hand + right_hand) * 0.5
         axis = right_hand - left_hand
         if equipment == "overhead-barbell":
@@ -186,8 +210,8 @@ def create_equipment_anchor(armature, equipment, action, start, end, reference_f
         pose.keyframe_insert(data_path="location", frame=current_frame, group=ANCHOR_BONE)
         pose.keyframe_insert(data_path="rotation_quaternion", frame=current_frame, group=ANCHOR_BONE)
 
-    if hasattr(action, "fcurves"):
-        for curve in action.fcurves:
+    for curves in action_curve_collections(action, armature):
+        for curve in curves:
             if ANCHOR_BONE in curve.data_path:
                 for point in curve.keyframe_points:
                     point.interpolation = "LINEAR"

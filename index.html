@@ -345,7 +345,7 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager">
+          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr quick-look" ar-placement="floor" loading="eager">
             <div class="ar-placement-hint" id="arPlacementHint">Aponte para o piso e mova o celular devagar para posicionar o atleta.</div>
             <div class="ar-playback-controls" id="arPlaybackControls" role="group" aria-label="Controles do exercício em realidade aumentada">
               <div class="ar-playback-heading"><strong id="arPlaybackTitle">Movimento em execução</strong><span>ESCALA REAL · 1:1</span></div>
@@ -1134,14 +1134,26 @@
   $("#arPlayModel").addEventListener("click", () => { void playExerciseModel(false); });
   $("#arPauseModel").addEventListener("click", pauseExerciseModel);
   $("#detailModel").addEventListener("ar-status", (event) => {
+    const model = $("#detailModel");
     const status = event.detail?.status;
     if (status === "session-started" || status === "object-placed") {
-      if ($("#detailModel").dataset.playbackState !== "paused") {
+      // AR WebXR can pause the model while switching renderers. Resume the
+      // already-selected clip without resetting its timeline or position.
+      if (model.dataset.playbackState !== "paused") {
         void playExerciseModel(false);
       }
+    } else if (status === "not-presenting") {
+      updateExercisePlaybackUI(!model.paused, "Prévia 3D pronta.");
     } else if (status === "failed") {
-      $("#playbackStatus").textContent = "Não foi possível iniciar o AR. Tente novamente ou use a visualização 3D.";
+      $("#playbackStatus").textContent = "Este dispositivo não iniciou o WebXR. A animação em AR exige WebXR; o visualizador nativo pode exibir o modelo sem o controle de movimento.";
     }
+  });
+  $("#detailModel").addEventListener("play", () => {
+    const model = $("#detailModel");
+    updateExercisePlaybackUI(false === model.paused, "Movimento em execução · repetição contínua");
+  });
+  $("#detailModel").addEventListener("pause", () => {
+    updateExercisePlaybackUI(false, "Movimento pausado.");
   });
   $("#toggleMuscles").addEventListener("click", () => {
     const panel = $("#musclePanel");
@@ -1170,12 +1182,18 @@
   });
   $("#openAR").addEventListener("click", async () => {
     const model = $("#detailModel");
-    if (!model || !model.activateAR) {
-      alert("A realidade aumentada não está disponível neste dispositivo ou navegador. Você ainda pode girar o modelo 3D nesta janela.");
+    if (!model || !model.activateAR || !model.canActivateAR) {
+      alert("Este navegador não oferece um modo de AR com animação. No Android, use Chrome com WebXR; no iPhone, use o Quick Look com o modelo USDZ animado.");
       return;
     }
-    try { await model.activateAR(); }
-    catch (_) { alert("Não foi possível iniciar a realidade aumentada. Verifique as permissões e a compatibilidade do dispositivo."); }
+    try {
+      // Keep activateAR() inside the direct click handler so WebXR/Quick Look
+      // retain the browser's user-gesture permission.
+      await model.activateAR();
+    } catch (error) {
+      console.error("Falha ao iniciar AR:", error);
+      alert("Não foi possível iniciar a realidade aumentada. Verifique as permissões e a compatibilidade do dispositivo.");
+    }
   });
   $("#clearHistory").addEventListener("click", () => {
     if (!history.length) return;
