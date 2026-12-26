@@ -121,6 +121,12 @@
   .btn.ghost:hover{background:rgba(13,148,136,.1)}
   .btn.fav{padding:.4rem;width:40px;height:40px}
 
+  .detail-section{background:var(--paper);border:var(--border);border-radius:10px;padding:1rem;display:grid;gap:.45rem}
+  .detail-section h3{margin:0;color:var(--brand-light);font-size:.92rem}
+  .detail-section p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
+  .exercise-safety{border-left:3px solid var(--warn);padding:.8rem 1rem;background:rgba(245,158,11,.08);border-radius:8px;color:#fcd34d;font-size:.85rem}
+  @media (max-width:820px){#detailsOverlay .sheet>div:nth-child(2){grid-template-columns:1fr !important}#detMV{min-height:260px !important}}
+
   /* ===== OVERLAYS ===== */
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:100;padding:1rem}
   .overlay.active{display:grid}
@@ -591,73 +597,110 @@
 
     const DETAILS = {
       'back-squat': [
-        { t: 'Técnica', d: 'Mantenha o peito ereto, joelhos alinhados com os pés. Desça até 90° e retorne.' },
-        { t: 'Benefícios', d: 'Fortalece pernas, glúteos e core. Melhora mobilidade de quadril.' },
-        { t: 'Precauções', d: 'Evite joelhos caindo para dentro. Consulte um fisioterapeuta se tiver dúvidas.' }
+        { t: 'Objetivo e musculatura', d: 'Fortalecimento de quadríceps e glúteos, com participação dos posteriores da coxa e da musculatura estabilizadora do tronco.' },
+        { t: 'Posição inicial', d: 'Pés aproximadamente na largura dos ombros, pontas discretamente para fora, tronco estável e peso distribuído por todo o pé. Se utilizar barra, posicione-a de forma segura na parte superior das costas.' },
+        { t: 'Execução em etapas', d: 'Leve quadris para trás e flexione os joelhos. Desça somente até a amplitude em que mantenha equilíbrio e controle. Empurre o chão para retornar, sem impulso.' },
+        { t: 'Respiração e ritmo', d: 'Inspire na descida e expire na subida, sem prender o ar. Mantenha ritmo controlado.' },
+        { t: 'Erros frequentes', d: 'Joelhos colapsando para dentro, calcanhares perdendo contato com o chão, tronco perdendo estabilidade e carga excessiva.' },
+        { t: 'Adaptações e segurança', d: 'Aprenda primeiro sem carga ou usando um banco como referência. Ajuste amplitude e resistência à mobilidade e à condição individual.' }
       ],
       'bicycle-crunch': [
-        { t: 'Técnica', d: 'Deitado, leve o cotovelo direito ao joelho esquerdo enquanto estende a perna direita.' },
-        { t: 'Benefícios', d: 'Trabalha reto abdominal e oblíquos. Melhora flexibilidade.' },
-        { t: 'Precauções', d: 'Não force o pescoço. Mantenha o movimento controlado.' }
+        { t: 'Objetivo e musculatura', d: 'Treina controle do tronco, reto abdominal e oblíquos, com participação dos flexores do quadril.' },
+        { t: 'Posição inicial', d: 'Deite-se de costas, eleve as pernas com joelhos flexionados e mantenha as mãos suavemente ao lado da cabeça, sem puxar o pescoço.' },
+        { t: 'Execução em etapas', d: 'Aproxime o ombro direito do joelho esquerdo enquanto estende a perna direita. Alterne os lados devagar, girando o tronco sem tracionar a cabeça.' },
+        { t: 'Respiração e ritmo', d: 'Expire ao aproximar ombro e joelho e inspire na troca. Priorize controle.' },
+        { t: 'Erros frequentes', d: 'Puxar a cabeça, fazer movimentos bruscos, perder o controle do tronco ou estender demais a perna.' },
+        { t: 'Adaptações e segurança', d: 'Reduza a amplitude ou mantenha os pés mais próximos do chão. Interrompa se houver dor no pescoço ou nas costas.' }
       ],
       'burpee': [
-        { t: 'Técnica', d: 'De pé, agache, coloque as mãos no chão, pule para trás, faça uma flexão, retorne.' },
-        { t: 'Benefícios', d: 'Exercício completo que trabalha força e resistência cardiovascular.' },
-        { t: 'Precauções', d: 'Não recomendado para iniciantes sem preparação. Adapte conforme necessário.' }
+        { t: 'Objetivo e musculatura', d: 'Movimento funcional de corpo inteiro que combina agachamento, apoio de braços e transição para prancha, exigindo força, coordenação e condicionamento.' },
+        { t: 'Posição inicial', d: 'Fique em pé, pés na largura do quadril, em superfície firme e com espaço livre ao redor.' },
+        { t: 'Execução em etapas', d: 'Agache, apoie as mãos no chão, leve os pés para trás até uma prancha estável, retorne os pés próximo das mãos e levante-se. O salto final é opcional.' },
+        { t: 'Respiração e ritmo', d: 'Respire continuamente e escolha uma cadência que permita manter a técnica.' },
+        { t: 'Erros frequentes', d: 'Deixar o quadril cair na prancha, aterrissar sem controle, apressar transições e fazer flexão sem força suficiente.' },
+        { t: 'Adaptações e segurança', d: 'Retire o salto e caminhe com um pé de cada vez. É um exercício de alta demanda, não uma escolha automática para reabilitação.' }
       ],
       'jumping-jacks': [
-        { t: 'Técnica', d: 'De pé, pule enquanto abre as pernas e levanta os braços acima da cabeça.' },
-        { t: 'Benefícios', d: 'Aquecimento eficaz, melhora resistência cardiovascular.' },
-        { t: 'Precauções', d: 'Evite se tiver problemas nas articulações. Faça em superfície macia.' }
+        { t: 'Objetivo e musculatura', d: 'Atividade rítmica de corpo inteiro para coordenação e condicionamento, com participação de panturrilhas, quadris e ombros.' },
+        { t: 'Posição inicial', d: 'Fique em pé, braços ao lado do corpo, joelhos levemente flexionados e pés paralelos.' },
+        { t: 'Execução em etapas', d: 'Afaste os pés lateralmente enquanto eleva os braços até uma posição confortável. Retorne com aterrissagem suave.' },
+        { t: 'Respiração e ritmo', d: 'Mantenha respiração regular e cadência confortável.' },
+        { t: 'Erros frequentes', d: 'Aterrissar com rigidez, deixar os joelhos entrarem para dentro ou acelerar além do controle.' },
+        { t: 'Adaptações e segurança', d: 'Faça sem saltar, alternando passos laterais. Use piso firme e amplitude confortável.' }
       ],
       'kettlebell-swing': [
-        { t: 'Técnica', d: 'Com pés afastados, balance o kettlebell entre as pernas e projete os quadris.' },
-        { t: 'Benefícios', d: 'Fortalece posterior da coxa, glúteos e costas. Melhora potência.' },
-        { t: 'Precauções', d: 'Mantenha as costas retas. Não use peso excessivo no início.' }
+        { t: 'Objetivo e musculatura', d: 'Treina potência e coordenação da extensão do quadril, com participação de glúteos, posteriores da coxa e estabilizadores do tronco.' },
+        { t: 'Posição inicial', d: 'Coloque o kettlebell à frente dos pés. Afaste os pés aproximadamente na largura dos ombros, flexione levemente os joelhos e mantenha a coluna estável.' },
+        { t: 'Execução em etapas', d: 'Leve o quadril para trás, passe o peso entre as pernas e estenda o quadril para impulsioná-lo à frente. Os braços guiam o peso.' },
+        { t: 'Respiração e ritmo', d: 'Expire na extensão do quadril e inspire na volta, sem prender a respiração.' },
+        { t: 'Erros frequentes', d: 'Transformar o gesto em agachamento, arredondar as costas, levantar o peso só com os braços ou usar carga excessiva.' },
+        { t: 'Adaptações e segurança', d: 'Aprenda primeiro a dobradiça do quadril sem carga. Use kettlebell somente após dominar o padrão e receber orientação adequada.' }
       ],
       'overhead-squat': [
-        { t: 'Técnica', d: 'Com barra elevada acima da cabeça, agache mantendo a barra estável.' },
-        { t: 'Benefícios', d: 'Trabalha mobilidade, estabilidade e força de pernas.' },
-        { t: 'Precauções', d: 'Requer mobilidade de ombro. Comece com peso leve.' }
+        { t: 'Objetivo e musculatura', d: 'Combina força de membros inferiores com mobilidade e estabilidade de ombros, coluna torácica, quadris e tornozelos.' },
+        { t: 'Posição inicial', d: 'Comece sem carga, com braços elevados em amplitude confortável, pés estáveis e abdômen ativo.' },
+        { t: 'Execução em etapas', d: 'Flexione quadris e joelhos enquanto mantém os braços elevados sem forçar a lombar. Desça somente até onde preserve equilíbrio e controle.' },
+        { t: 'Respiração e ritmo', d: 'Inspire ao descer e expire ao retornar. Faça repetições lentas.' },
+        { t: 'Erros frequentes', d: 'Compensar falta de mobilidade arqueando a lombar, perder alinhamento dos joelhos ou deixar os braços caírem.' },
+        { t: 'Adaptações e segurança', d: 'Pratique primeiro agachamento livre e mobilidade separada. Não use barra acima da cabeça sem mobilidade e supervisão adequadas.' }
       ],
       'pike-walk': [
-        { t: 'Técnica', d: 'Em posição de pico (V invertido), caminhe com as mãos para frente e para trás.' },
-        { t: 'Benefícios', d: 'Fortalece abdômen, ombros e estabilidade do core.' },
-        { t: 'Precauções', d: 'Mantenha o core contraído. Evite se tiver problemas de ombro.' }
+        { t: 'Objetivo e musculatura', d: 'Desafia estabilidade do tronco e mobilidade de ombros e cadeia posterior, exigindo coordenação.' },
+        { t: 'Posição inicial', d: 'Fique em pé, incline o tronco e apoie as mãos no chão à frente, flexionando os joelhos conforme necessário.' },
+        { t: 'Execução em etapas', d: 'Caminhe com as mãos para a frente até uma prancha controlada. Depois caminhe com os pés em direção às mãos, elevando o quadril.' },
+        { t: 'Respiração e ritmo', d: 'Respire naturalmente e faça passos curtos e controlados.' },
+        { t: 'Erros frequentes', d: 'Forçar amplitude, deixar a lombar colapsar, deslocar as mãos bruscamente ou prender a respiração.' },
+        { t: 'Adaptações e segurança', d: 'Reduza a distância e mantenha os joelhos flexionados. Use apoio elevado e estável para as mãos, se necessário.' }
       ],
       'pistol': [
-        { t: 'Técnica', d: 'De pé em uma perna, agache mantendo a outra perna estendida à frente.' },
-        { t: 'Benefícios', d: 'Trabalha força unilateral, equilíbrio e mobilidade de quadril.' },
-        { t: 'Precauções', d: 'Exercício avançado. Pratique com apoio antes de fazer sem ajuda.' }
+        { t: 'Objetivo e musculatura', d: 'Agachamento unilateral avançado que exige força de quadríceps e glúteos, equilíbrio e mobilidade de tornozelo e quadril.' },
+        { t: 'Posição inicial', d: 'Fique próximo a um apoio firme. Transfira o peso para uma perna e mantenha a outra elevada à frente.' },
+        { t: 'Execução em etapas', d: 'Flexione o joelho e o quadril da perna de apoio, levando o quadril para trás e para baixo. Use o apoio para controlar a descida e retorne sem impulso.' },
+        { t: 'Respiração e ritmo', d: 'Inspire na descida e expire ao subir. Evite quedas rápidas.' },
+        { t: 'Erros frequentes', d: 'Joelho desviando para dentro, perda de estabilidade do pé, descida sem controle e amplitude excessiva.' },
+        { t: 'Adaptações e segurança', d: 'Comece com sentar e levantar de um banco, agachamento dividido ou pistol assistido. Não é exercício inicial para quem não tem força e equilíbrio suficientes.' }
       ],
       'plank': [
-        { t: 'Técnica', d: 'Apoiado nos antebraços e ponta dos pés, mantenha o corpo em linha reta.' },
-        { t: 'Benefícios', d: 'Fortalece core, abdômen e estabilidade geral do corpo.' },
-        { t: 'Precauções', d: 'Não deixe as costas caírem. Respire constantemente.' }
+        { t: 'Objetivo e musculatura', d: 'Exercício isométrico de resistência do tronco, incluindo abdômen, oblíquos e estabilizadores do quadril e ombros.' },
+        { t: 'Posição inicial', d: 'Apoie antebraços e pontas dos pés, com cotovelos aproximadamente abaixo dos ombros. Mantenha cabeça, tronco e quadris alinhados.' },
+        { t: 'Execução em etapas', d: 'Ative suavemente abdômen e glúteos e sustente sem deixar o quadril cair ou subir demais. Termine antes de perder a postura.' },
+        { t: 'Respiração e ritmo', d: 'Respire normalmente durante toda a sustentação.' },
+        { t: 'Erros frequentes', d: 'Prender a respiração, deixar a lombar ceder, elevar demais o quadril ou sustentar além da capacidade técnica.' },
+        { t: 'Adaptações e segurança', d: 'Faça com joelhos apoiados ou antebraços sobre superfície elevada. Ajuste o tempo à qualidade da postura.' }
       ],
       'push-up': [
-        { t: 'Técnica', d: 'Com mãos no chão, abaixe o corpo até o peito tocar o chão e retorne.' },
-        { t: 'Benefícios', d: 'Fortalece peito, ombros, tríceps e core.' },
-        { t: 'Precauções', d: 'Mantenha o corpo reto. Adapte com joelhos se necessário.' }
+        { t: 'Objetivo e musculatura', d: 'Fortalece peitoral, tríceps e musculatura anterior dos ombros, com estabilização do tronco.' },
+        { t: 'Posição inicial', d: 'Apoie as mãos um pouco além da largura dos ombros. Estenda as pernas ou apoie os joelhos, mantendo o tronco alinhado.' },
+        { t: 'Execução em etapas', d: 'Flexione os cotovelos levando o peito em direção ao chão. Empurre o solo para retornar, sem perder o alinhamento.' },
+        { t: 'Respiração e ritmo', d: 'Inspire ao descer e expire ao empurrar.' },
+        { t: 'Erros frequentes', d: 'Quadril caindo, cotovelos excessivamente abertos, ombros elevados ou amplitude dolorosa.' },
+        { t: 'Adaptações e segurança', d: 'Comece com flexão na parede ou em bancada firme e elevada. Reduza a altura do apoio gradualmente conforme ganhar controle.' }
       ],
       'quick-steps': [
-        { t: 'Técnica', d: 'Fique de pé e faça passos rápidos no lugar, levantando os joelhos.' },
-        { t: 'Benefícios', d: 'Aquecimento eficaz, melhora resistência cardiovascular.' },
-        { t: 'Precauções', d: 'Mantenha a postura ereta. Faça em superfície macia.' }
+        { t: 'Objetivo e musculatura', d: 'Atividade de coordenação e condicionamento, com movimentos rápidos dos pés e participação de panturrilhas e quadris.' },
+        { t: 'Posição inicial', d: 'Fique em pé, pés na largura do quadril, joelhos levemente flexionados e espaço livre.' },
+        { t: 'Execução em etapas', d: 'Alterne passos curtos e rápidos no lugar, elevando os pés apenas o necessário. Mantenha o tronco estável.' },
+        { t: 'Respiração e ritmo', d: 'Respire continuamente. Comece leve e aumente gradualmente.' },
+        { t: 'Erros frequentes', d: 'Passos altos demais, aterrissagem pesada ou aceleração que comprometa o equilíbrio.' },
+        { t: 'Adaptações e segurança', d: 'Faça marcha estacionária lenta com apoio próximo. Use piso firme e interrompa diante de tontura ou instabilidade.' }
       ],
       'situps': [
-        { t: 'Técnica', d: 'Deitado com joelhos flexionados, levante o tronco até sentar.' },
-        { t: 'Benefícios', d: 'Fortalece reto abdominal e flexores de quadril.' },
-        { t: 'Precauções', d: 'Não force o pescoço. Mantenha o movimento controlado.' }
+        { t: 'Objetivo e musculatura', d: 'Movimento de flexão do tronco com participação do reto abdominal e dos flexores do quadril.' },
+        { t: 'Posição inicial', d: 'Deite-se de costas, flexione os joelhos e mantenha os pés apoiados. Posicione as mãos sobre o peito ou ao lado da cabeça sem tracionar o pescoço.' },
+        { t: 'Execução em etapas', d: 'Eleve o tronco de forma controlada até a amplitude confortável e retorne lentamente. Não é obrigatório chegar totalmente à posição sentada.' },
+        { t: 'Respiração e ritmo', d: 'Expire ao elevar o tronco e inspire ao retornar.' },
+        { t: 'Erros frequentes', d: 'Puxar o pescoço, usar balanço, prender a respiração ou insistir em amplitude que aumente sintomas lombares.' },
+        { t: 'Adaptações e segurança', d: 'Faça abdominal curto ou escolha outro exercício de estabilidade orientado, conforme a condição individual.' }
       ],
       'start-bicycle-situp': [
-        { t: 'Técnica', d: 'Combine abdominal com movimento de bicicleta para maior intensidade.' },
-        { t: 'Benefícios', d: 'Trabalha abdômen, oblíquos e flexibilidade.' },
-        { t: 'Precauções', d: 'Controle o movimento. Não force o pescoço.' }
+        { t: 'Objetivo e musculatura', d: 'Variação coordenada de flexão e rotação do tronco, com participação do reto abdominal, oblíquos e flexores do quadril.' },
+        { t: 'Posição inicial', d: 'Deite-se de costas, joelhos flexionados e mãos leves ao lado da cabeça. Mantenha o pescoço relaxado.' },
+        { t: 'Execução em etapas', d: 'Eleve levemente o tronco e aproxime um ombro do joelho oposto, alternando os lados. Estenda a perna contrária somente até manter controle.' },
+        { t: 'Respiração e ritmo', d: 'Expire durante a aproximação e inspire na alternância. Priorize coordenação.' },
+        { t: 'Erros frequentes', d: 'Puxar a cabeça, girar apenas os cotovelos, acelerar sem controle ou perder posição confortável da lombar.' },
+        { t: 'Adaptações e segurança', d: 'Faça apenas a alternância de pernas ou rotação curta do tronco. Reduza a amplitude se houver desconforto.' }
       ]
-    };
-
-    /* ===========================
+    };    /* ===========================
        UTILITÁRIOS
     =========================== */
     const qs = (s) => document.querySelector(s);
@@ -753,25 +796,21 @@
     renderCatalog();
 
     /* ===========================
-       FILTROS
+       FILTROS COMBINADOS
     =========================== */
-    qs('#q').addEventListener('input', e => {
-      const q = e.target.value.toLowerCase();
-      const filtered = CATALOG.filter(p => p.nome.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+    function applyFilters() {
+      const q = qs('#q').value.trim().toLocaleLowerCase('pt-BR');
+      const d = qs('#dificuldade').value;
+      const g = qs('#grupo').value;
+      const filtered = CATALOG.filter(p => {
+        const matchesText = !q || [p.nome, p.desc, p.grupo].some(v => v.toLocaleLowerCase('pt-BR').includes(q));
+        return matchesText && (!d || p.dificuldade === d) && (!g || p.grupo === g);
+      });
       renderCatalog(filtered);
-    });
-
-    qs('#dificuldade').addEventListener('change', e => {
-      const d = e.target.value;
-      const filtered = d ? CATALOG.filter(p => p.dificuldade === d) : CATALOG;
-      renderCatalog(filtered);
-    });
-
-    qs('#grupo').addEventListener('change', e => {
-      const g = e.target.value;
-      const filtered = g ? CATALOG.filter(p => p.grupo === g) : CATALOG;
-      renderCatalog(filtered);
-    });
+    }
+    qs('#q').addEventListener('input', applyFilters);
+    qs('#dificuldade').addEventListener('change', applyFilters);
+    qs('#grupo').addEventListener('change', applyFilters);
 
     /* ===========================
        VISUALIZADOR 3D
@@ -802,42 +841,20 @@
     function buildFAQ(secs) {
       const faqContainer = qs('#detFaq');
       faqContainer.innerHTML = '';
-      secs.forEach((s, i) => {
-        const item = document.createElement('div');
-        item.style.cssText = 'background:var(--paper);border:var(--border);border-radius:10px;overflow:hidden';
-        const id = 'faq-' + Math.random().toString(36).substr(2, 9);
-        item.innerHTML = `
-          <button style="width:100%;padding:.8rem 1rem;background:transparent;border:0;color:var(--text);text-align:left;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:space-between" class="faq-head" aria-expanded="${i===0?'true':'false'}">
-            <span>${s.t}</span>
-            <svg class="faq-chev" style="transition:transform .25s ease;width:18px;height:18px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-panel" style="max-height:0;overflow:hidden;transition:max-height .28s ease;padding:0 1rem;color:var(--muted);line-height:1.6">${s.d}</div>
-        `;
+      secs.forEach(s => {
+        const item = document.createElement('section');
+        item.className = 'detail-section';
+        const heading = document.createElement('h3');
+        heading.textContent = s.t;
+        const description = document.createElement('p');
+        description.textContent = s.d;
+        item.append(heading, description);
         faqContainer.appendChild(item);
-        
-        const head = item.querySelector('.faq-head');
-        const panel = item.querySelector('.faq-panel');
-        const chev = item.querySelector('.faq-chev');
-        
-        if(i === 0) {
-          item.classList.add('open');
-          panel.style.maxHeight = panel.scrollHeight + 'px';
-        }
-        
-        head.addEventListener('click', () => {
-          const isOpen = item.classList.contains('open');
-          qsa('#detFaq > div').forEach(it => {
-            it.classList.remove('open');
-            it.querySelector('.faq-panel').style.maxHeight = '0px';
-            it.querySelector('.faq-chev').style.transform = '';
-          });
-          if(!isOpen) {
-            item.classList.add('open');
-            panel.style.maxHeight = panel.scrollHeight + 'px';
-            chev.style.transform = 'rotate(180deg)';
-          }
-        });
       });
+      const safety = document.createElement('p');
+      safety.className = 'exercise-safety';
+      safety.textContent = 'Orientação educativa: seleção, amplitude, carga e dose devem ser individualizadas por profissional habilitado. Pare diante de dor aguda, tontura, falta de ar incomum ou piora importante dos sintomas.';
+      faqContainer.appendChild(safety);
     }
 
     function openDetails(id) {
