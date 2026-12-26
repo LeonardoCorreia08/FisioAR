@@ -50,7 +50,7 @@ build_mobile_glb() {
   # Keep the skeleton hierarchy intact: no flatten/join/instancing. Geometry is
   # simplified to 35%, textures are capped at 512px/JPEG for iOS and Android compatibility, and vertex/animation
   # attributes are quantized without requiring Draco or a runtime decoder.
-  npx --yes "$CLI_PACKAGE" optimize "$jpeg" "$output" \
+  npx --yes "$CLI_PACKAGE" optimize "$jpeg" "$optimized" \
     --simplify true \
     --simplify-ratio 0.35 \
     --simplify-error 0.015 \
