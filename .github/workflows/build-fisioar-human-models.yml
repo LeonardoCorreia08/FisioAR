@@ -7,6 +7,7 @@ on:
       - "characters/fisioar-athlete-*.json"
       - "model/*.glb"
       - "scripts/validate-fisioar-human-models.mjs"
+      - "scripts/render-exercise-thumbnails.py"
       - ".github/workflows/build-fisioar-human-models.yml"
   workflow_dispatch:
 
@@ -45,8 +46,8 @@ jobs:
       - name: Build base male and female human characters
         run: |
           set -euo pipefail
-          rm -rf models/realistic models/exercises .build-human
-          mkdir -p models/realistic models/exercises .build-human/base
+          rm -rf models/realistic models/exercises models/hero assets/exercises .build-human .rendered
+          mkdir -p models/realistic models/exercises models/hero assets/exercises .build-human/base
           npx -y "ara3d@${ARA3D_VERSION}" retarget model/ \
             --params characters/fisioar-athlete-male.json \
             --params characters/fisioar-athlete-female.json \
@@ -116,6 +117,42 @@ jobs:
           start-bicycle-situp|StartBicycleSitUp.glb|female|Start bicycle sit up
           EXERCISES
 
+      - name: Build a low-poly jumping-jacks hero model
+        run: |
+          set -euo pipefail
+          mkdir -p .build-human/hero models/hero
+          npx -y "ara3d@${ARA3D_VERSION}" retarget model/JumpingJacks.glb \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail low \
+            --name fisioar-polichinelo-lowpoly \
+            --out .build-human/hero
+          generated="$(find .build-human/hero -maxdepth 1 -type f -name '*.glb' -print -quit)"
+          if [[ -z "$generated" ]]; then
+            echo "O modelo low-poly do polichinelo não foi gerado." >&2
+            find .build-human/hero -maxdepth 2 -type f -print
+            exit 1
+          fi
+          cp "$generated" models/hero/fisioar-polichinelo-lowpoly.glb
+
+      - name: Install Blender and WebP encoder
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y blender webp
+
+      - name: Render lightweight static thumbnails from exercise movements
+        run: |
+          set -euo pipefail
+          mkdir -p .rendered/exercises assets/exercises
+          blender --background --factory-startup --python scripts/render-exercise-thumbnails.py
+          for image in .rendered/exercises/*.png; do
+            id="$(basename "$image" .png)"
+            cwebp -quiet -q 82 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
+          done
+          rm -rf .rendered
+          echo "Generated thumbnails:"
+          du -h assets/exercises/*.webp
+
       - name: Validate each model, animation, scale and write manifest
         run: node scripts/validate-fisioar-human-models.mjs
 
@@ -124,7 +161,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models/realistic models/exercises
+          git add models/realistic models/exercises models/hero assets/exercises
           if git diff --cached --quiet; then
             echo "No generated model changes."
             exit 0
