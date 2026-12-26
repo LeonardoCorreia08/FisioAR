@@ -94,27 +94,27 @@
     .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
     .chip{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);border-radius:99px;padding:7px 12px;font-size:10px;font-weight:700}
     .chip.active,.chip:hover{color:var(--cyan);border-color:rgba(57,215,208,.32);background:rgba(57,215,208,.08)}
-    .exercise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .exercise-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
     .exercise-card{position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,rgba(19,37,58,.98),rgba(12,25,41,.98));transition:transform .22s,border-color .22s,box-shadow .22s;display:flex;flex-direction:column}
     .exercise-card:hover{transform:translateY(-5px);border-color:rgba(57,215,208,.32);box-shadow:0 20px 40px rgba(0,0,0,.24)}
-    .card-visual{height:190px;position:relative;background:radial-gradient(ellipse at 50% 65%,rgba(57,215,208,.12),transparent 54%),linear-gradient(135deg,#0a1c2c,#172540 55%,#1d2444);overflow:hidden}
-    .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 64%,rgba(8,17,31,.52))}
-    .card-visual model-viewer{height:100%;width:100%;--poster-color:transparent;background:transparent}
-    .visual-hint{position:absolute;left:13px;bottom:10px;z-index:2;font-size:9px;letter-spacing:.5px;color:#b8d4e4;background:rgba(5,15,26,.58);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:5px 9px;pointer-events:none}
+    .card-visual{height:158px;position:relative;background:#020508;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.07)}
+    .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 72%,rgba(0,0,0,.55))}
+    .card-visual model-viewer{height:100%;width:100%;--poster-color:transparent;background:#020508}
+    .visual-hint{position:absolute;left:11px;bottom:9px;z-index:2;font-size:8px;letter-spacing:.9px;color:#f4c3c3;background:rgba(75,19,28,.75);border:1px solid rgba(255,115,125,.28);border-radius:99px;padding:4px 8px;pointer-events:none;text-transform:uppercase;font-weight:800}
     .card-number{position:absolute;left:14px;top:13px;z-index:2;color:rgba(229,246,255,.74);font:800 11px Manrope;letter-spacing:1.3px}
     .fav-btn{position:absolute;right:12px;top:12px;z-index:3;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(5,15,26,.56);color:#d3e2ef;display:grid;place-items:center;font-size:16px;backdrop-filter:blur(8px)}
     .fav-btn.active{color:#ff91b1;border-color:rgba(255,145,177,.35);background:rgba(139,38,78,.3)}
-    .card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .card-body{padding:13px;display:flex;flex-direction:column;gap:8px;flex:1}
     .card-tags{display:flex;gap:6px;flex-wrap:wrap}
     .tag{font-size:9px;text-transform:uppercase;letter-spacing:.8px;font-weight:800;border-radius:99px;padding:5px 8px;border:1px solid transparent}
     .tag.beginner{color:#c7f36b;background:rgba(199,243,107,.09);border-color:rgba(199,243,107,.2)}
     .tag.intermediate{color:#ffc47c;background:rgba(255,181,107,.09);border-color:rgba(255,181,107,.2)}
     .tag.advanced{color:#ff9baf;background:rgba(255,133,133,.09);border-color:rgba(255,133,133,.2)}
     .tag.group{color:#9edce8;background:rgba(57,215,208,.07);border-color:rgba(57,215,208,.15)}
-    .card-title{font:800 17px Manrope,sans-serif;letter-spacing:-.45px;margin:0}
-    .card-desc{margin:0;color:var(--muted);font-size:11px;line-height:1.65;min-height:37px}
-    .card-focus{display:flex;gap:6px;align-items:flex-start;color:#c5d6e5;font-size:10px;line-height:1.5}
-    .card-focus span{color:var(--cyan);font-size:13px;line-height:1}
+    .card-title{font:800 14px Manrope,sans-serif;letter-spacing:-.35px;margin:0}.card-subtitle{display:block;color:var(--muted2);font-size:9px;font-weight:600;letter-spacing:.35px;margin-top:-6px}
+    .card-desc{margin:0;color:var(--muted);font-size:10px;line-height:1.55;min-height:33px}
+    .card-focus{display:flex;gap:6px;align-items:flex-start;color:#e5b0b6;font-size:9px;line-height:1.45;padding-top:7px;border-top:1px solid rgba(255,255,255,.06)}
+    .card-focus span{color:#ff7b86;font-size:12px;line-height:1}
     .card-footer{display:flex;gap:8px;margin-top:auto;padding-top:5px}
     .btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:11px;padding:10px 13px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#dbeaf6;font-size:10px;font-weight:800;transition:.2s}
     .btn:hover{border-color:rgba(57,215,208,.4);background:rgba(57,215,208,.07)}
@@ -146,16 +146,20 @@
     .modal-head small{font-size:9px;letter-spacing:1.6px;color:var(--cyan);font-weight:800;text-transform:uppercase}
     .modal-head h2{font:800 19px Manrope;margin:3px 0 0}
     .icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:18px}
-    .modal-content{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:0;overflow:auto;min-height:0}
-    .model-column{padding:19px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
-    .model-stage{height:370px;min-height:260px;border-radius:17px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 65%,rgba(57,215,208,.15),transparent 58%),linear-gradient(135deg,#081a2b,#20264b)}
-    .model-stage model-viewer{width:100%;height:100%;background:transparent}
+    .modal-content{display:flex;flex-direction:column;gap:0;overflow:auto;min-height:0}
+    .model-column{padding:18px 22px 15px;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+    .model-stage{height:345px;min-height:260px;border-radius:15px;overflow:hidden;position:relative;background:#000;border:1px solid rgba(255,255,255,.09)}
+    .model-stage model-viewer{width:100%;height:100%;background:#000}
     .stage-label{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(5,15,26,.67);border:1px solid rgba(255,255,255,.12);font-size:9px;color:#bcd5e6;pointer-events:none}
     .model-actions{display:flex;gap:8px;flex-wrap:wrap}
     .model-actions .btn{flex:1}
     .model-hint{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
-    .detail-column{padding:20px;overflow:auto}
+    .detail-column{padding:9px 22px 22px;overflow:visible}
     .detail-intro{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+    .muscle-focus-panel{margin:7px 0 3px;padding:13px 15px;border:1px solid rgba(255,105,120,.22);border-radius:13px;background:linear-gradient(100deg,rgba(103,24,39,.2),rgba(23,26,42,.75));}
+    .muscle-focus-title{display:flex;align-items:center;gap:9px;color:#ffd1d5;font:800 11px Manrope;letter-spacing:.25px;text-transform:uppercase}
+    .muscle-focus-panel p{margin:6px 0 0;color:#e4abb2;font-size:11px;line-height:1.6}
+    .muscle-pulse{width:9px;height:9px;display:inline-block;border-radius:50%;background:#ff6876;box-shadow:0 0 0 4px rgba(255,104,118,.12),0 0 14px rgba(255,104,118,.6)}
     .detail-section{padding:14px 0;border-bottom:1px solid var(--line)}
     .detail-section:last-of-type{border-bottom:0}
     .detail-section h3{display:flex;align-items:center;gap:8px;font:800 12px Manrope;margin:0 0 6px;color:#e7f3fc}
@@ -163,10 +167,10 @@
     .detail-section p{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
     .safety-note{margin:14px 0 4px;padding:12px 13px;border:1px solid rgba(255,181,107,.18);border-radius:12px;background:rgba(255,181,107,.055);color:#e9c294;font-size:10px;line-height:1.7}
     .footer{margin-top:35px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted2);font-size:10px}
-    @media(max-width:1200px){.exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-orb{right:4%;opacity:.55}}
-    @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:0;padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand-mark{width:36px;height:36px}.brand-name{font-size:17px}.brand-sub,.nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:4px}.nav-btn{padding:9px 10px;font-size:0;gap:0}.nav-icon{font-size:17px}.main{padding:0 22px 30px}.topbar{height:57px}.hero{margin-top:20px}.hero-orb{right:3%;width:130px;height:130px;font-size:45px}}
-    @media(max-width:680px){.main{padding:0 14px 25px}.topbar{height:50px}.status-pill{font-size:0;padding:8px}.hero{padding:23px 21px;min-height:215px;border-radius:20px}.hero h1{font-size:29px;max-width:440px}.hero p{font-size:11px;max-width:390px}.hero-orb{opacity:.18;right:-20px;top:40px}.section-heading{align-items:flex-start;flex-direction:column;gap:5px}.filter-panel{grid-template-columns:1fr 1fr}.field.search{grid-column:1/-1}.clear-btn{grid-column:1/-1}.exercise-grid{grid-template-columns:1fr}.card-visual{height:215px}.stats-grid{grid-template-columns:1fr 1fr}.modal{max-height:94vh;border-radius:18px}.modal-content{grid-template-columns:1fr}.model-column{border-right:0;border-bottom:1px solid var(--line);padding:13px}.model-stage{height:245px;min-height:220px}.detail-column{padding:14px 17px}.footer{flex-direction:column}.list-item{align-items:flex-start;flex-direction:column}.list-actions{width:100%}.list-actions .btn{flex:1}}
-    @media(max-width:390px){.nav-btn{padding:8px}.brand-name{font-size:15px}.brand-mark{width:32px;height:32px}.hero h1{font-size:26px}.filter-panel{grid-template-columns:1fr}.field.search,.clear-btn{grid-column:auto}.stats-grid{gap:8px}.stat-card{padding:13px}.stat-value{font-size:26px}}
+    @media(max-width:1250px){.exercise-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-orb{right:4%;opacity:.55}}
+    @media(max-width:900px){.exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:0;padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand-mark{width:36px;height:36px}.brand-name{font-size:17px}.brand-sub,.nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:4px}.nav-btn{padding:9px 10px;font-size:0;gap:0}.nav-icon{font-size:17px}.main{padding:0 22px 30px}.topbar{height:57px}.hero{margin-top:20px}.hero-orb{right:3%;width:130px;height:130px;font-size:45px}}
+    @media(max-width:680px){.main{padding:0 14px 25px}.topbar{height:50px}.status-pill{font-size:0;padding:8px}.hero{padding:23px 21px;min-height:215px;border-radius:20px}.hero h1{font-size:29px;max-width:440px}.hero p{font-size:11px;max-width:390px}.hero-orb{opacity:.18;right:-20px;top:40px}.section-heading{align-items:flex-start;flex-direction:column;gap:5px}.filter-panel{grid-template-columns:1fr 1fr}.field.search{grid-column:1/-1}.clear-btn{grid-column:1/-1}.exercise-grid{grid-template-columns:1fr}.card-visual{height:185px}.stats-grid{grid-template-columns:1fr 1fr}.modal{max-height:94vh;border-radius:18px}.modal-content{grid-template-columns:1fr}.model-column{border-right:0;border-bottom:1px solid var(--line);padding:13px}.model-stage{height:245px;min-height:220px}.detail-column{padding:14px 17px}.footer{flex-direction:column}.list-item{align-items:flex-start;flex-direction:column}.list-actions{width:100%}.list-actions .btn{flex:1}}
+    @media(max-width:560px){.exercise-grid{grid-template-columns:1fr}.card-visual{height:210px}.modal-head{padding:14px 16px}.model-column{padding:12px}.model-stage{height:280px}.detail-column{padding:7px 16px 20px}}\n    @media(max-width:390px){.nav-btn{padding:8px}.brand-name{font-size:15px}.brand-mark{width:32px;height:32px}.hero h1{font-size:26px}.filter-panel{grid-template-columns:1fr}.field.search,.clear-btn{grid-column:auto}.stats-grid{gap:8px}.stat-card{padding:13px}.stat-value{font-size:26px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
 </head>
@@ -279,7 +283,7 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo tridimensional do exercício" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
+          <model-viewer id="detailModel" src="" alt="Modelo tridimensional do exercício" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
           <div class="stage-label">MODELO 3D · ARRASTE PARA GIRAR</div>
         </div>
         <div class="model-actions">
@@ -525,15 +529,16 @@
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
-        '<model-viewer src="' + escapeHTML(exercise.model) + '" alt="Modelo 3D: ' + escapeHTML(exercise.pt) + '" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="0.8" exposure="1" loading="lazy" reveal="auto" interaction-prompt="none"></model-viewer>' +
+        '<model-viewer src="' + escapeHTML(exercise.model) + '" alt="Modelo 3D: ' + escapeHTML(exercise.pt) + '" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="0.8" exposure="1" autoplay loading="lazy" reveal="auto" interaction-prompt="none"></model-viewer>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
-        '<span class="visual-hint">GIRE O MODELO 3D</span>' +
+        '<span class="visual-hint">MÚSCULOS EM FOCO</span>' +
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-tags"><span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span></div>' +
-        '<h3 class="card-title">' + escapeHTML(exercise.name) + '</h3>' +
+        '<h3 class="card-title">' + escapeHTML(exercise.pt) + '</h3>' +
+        '<span class="card-subtitle">' + escapeHTML(exercise.name) + '</span>' +
         '<p class="card-desc">' + escapeHTML(exercise.description) + '</p>' +
-        '<div class="card-focus"><span>✳</span><span>' + escapeHTML(exercise.muscles) + '</span></div>' +
+        '<div class="card-focus"><span>●</span><span>' + escapeHTML(exercise.muscles) + '</span></div>' +
         '<div class="card-footer"><button class="btn btn-primary" data-details="' + exercise.id + '">Ver orientação <span>→</span></button></div>' +
       '</div>' +
     '</article>';
@@ -601,14 +606,18 @@
     if (!exercise) return;
     currentExercise = exercise;
     recordView(exercise);
-    $("#detailTitle").textContent = exercise.name + " — " + exercise.pt;
+    $("#detailTitle").textContent = exercise.pt + " (" + exercise.name + ")";
     $("#detailModel").src = exercise.model;
     $("#detailModel").alt = "Modelo 3D do exercício " + exercise.pt;
     $("#detailTags").innerHTML = '<span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span>';
+    const sectionOrder = ["Posição inicial","Execução passo a passo","Respiração e ritmo","Erros frequentes","Adaptação e progressão","Objetivo e musculatura"];
+    const orderedSections = [...exercise.sections].sort((a,b) => sectionOrder.indexOf(a[0]) - sectionOrder.indexOf(b[0]));
     const icons = ["01","02","03","04","05","06"];
-    $("#detailSections").innerHTML = exercise.sections.map((section,index) =>
-      '<section class="detail-section"><h3><span>' + icons[index] + '</span>' + escapeHTML(section[0]) + '</h3><p>' + escapeHTML(section[1]) + '</p></section>'
-    ).join("");
+    $("#detailSections").innerHTML =
+      '<div class="muscle-focus-panel"><div class="muscle-focus-title"><span class="muscle-pulse"></span><b>Músculos em foco neste movimento</b></div><p>' + escapeHTML(exercise.muscles) + '</p></div>' +
+      orderedSections.map((section,index) =>
+        '<section class="detail-section"><h3><span>' + icons[index] + '</span>' + escapeHTML(section[0]) + '</h3><p>' + escapeHTML(section[1]) + '</p></section>'
+      ).join("");
     $("#detailSafety").textContent = "Orientação educativa: esta ficha não é uma prescrição individual. A seleção do exercício, a amplitude, a carga, o número de repetições e a progressão precisam considerar a avaliação, os sintomas e os objetivos da pessoa, com acompanhamento de profissional habilitado.";
     $("#detailOverlay").classList.add("open");
     document.body.style.overflow = "hidden";
