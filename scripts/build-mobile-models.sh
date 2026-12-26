@@ -5,6 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
 CLI_PACKAGE="@gltf-transform/cli@4.5.1"
+CORE_PACKAGE="@gltf-transform/core@4.5.1"
 EXERCISES=(
   back-squat
   bicycle-crunch
@@ -24,8 +25,13 @@ EXERCISES=(
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
-mkdir -p models/mobile-exercises models/mobile-hero
+mkdir -p models/mobile-exercises models/mobile-hero "$TMP_DIR/gltf-tools"
 rm -f models/mobile-exercises/*.glb models/mobile-hero/*.glb
+
+# NodeIO is used once to strip unused facial morph targets. This removes
+# large expression payloads while preserving the skeletal exercise animation.
+npm install --prefix "$TMP_DIR/gltf-tools" --no-save "$CORE_PACKAGE"
+cp scripts/strip-mobile-morph-targets.mjs "$TMP_DIR/gltf-tools/strip-mobile-morph-targets.mjs"
 
 build_mobile_glb() {
   local input="$1"
@@ -33,6 +39,8 @@ build_mobile_glb() {
   local name="$3"
   local resized="$TMP_DIR/${name}-512.glb"
   local jpeg="$TMP_DIR/${name}-jpeg.glb"
+  local optimized="$TMP_DIR/${name}-optimized.glb"
+  local morph_stripped="$TMP_DIR/${name}-morph-stripped.glb"
 
   echo "Mobile GLB: $name"
 
@@ -54,6 +62,11 @@ build_mobile_glb() {
     --instance false \
     --palette false \
     --weld true
+
+  # Remove facial expressions/blendshapes (not used in exercise motion), then
+  # prune their now-unused accessors and binary buffer views.
+  node "$TMP_DIR/gltf-tools/strip-mobile-morph-targets.mjs" "$optimized" "$morph_stripped"
+  npx --yes "$CLI_PACKAGE" prune "$morph_stripped" "$output"
 
   test -s "$output"
   echo "SIZE $(basename "$output") $(stat -c '%s' "$output") bytes"
