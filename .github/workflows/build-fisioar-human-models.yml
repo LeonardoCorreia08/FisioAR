@@ -183,7 +183,7 @@ jobs:
           PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
           for image in .rendered/exercises/*.png; do
             id="$(basename "$image" .png)"
-            cwebp -quiet -q 82 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
+            cwebp -quiet -q 88 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
           done
           rm -rf .rendered
           echo "Generated thumbnails:"
