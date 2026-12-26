@@ -194,9 +194,9 @@ def render_one(exercise_id, animation_name, frame_fraction):
         if hasattr(scene.eevee, "gtao_distance"):
             scene.eevee.gtao_distance = 3
         if hasattr(scene.eevee, "taa_render_samples"):
-            scene.eevee.taa_render_samples = 32
+            scene.eevee.taa_render_samples = 8
         if hasattr(scene.eevee, "taa_samples"):
-            scene.eevee.taa_samples = 32
+            scene.eevee.taa_samples = 8
     scene.render.resolution_x = 960
     scene.render.resolution_y = 720
     scene.render.resolution_percentage = 100
