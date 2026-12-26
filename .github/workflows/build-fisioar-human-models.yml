@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ARA3D_VERSION: 0.34.0
-      ARA3D_CACHE: \${{ github.workspace }}/.ara3d-cache
+      ARA3D_CACHE: ${{ github.workspace }}/.ara3d-cache
 
     steps:
       - name: Checkout FisioAR
@@ -50,7 +50,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .ara3d-cache
-          key: ara3d-data-\${{ env.ARA3D_VERSION }}
+          key: ara3d-data-${{ env.ARA3D_VERSION }}
 
       - name: Decide which generated assets need rebuilding
         id: model_mode
@@ -58,7 +58,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
-            rebuild="\${{ inputs.rebuild_full_models }}"
+            rebuild="${{ inputs.rebuild_full_models }}"
             if [[ "$rebuild" == "true" ]]; then
               attach=true
               render=true
@@ -68,13 +68,13 @@ jobs:
               render=false
               hero=false
             fi
-          elif [[ "\${{ github.event.before }}" =~ ^0+$ ]]; then
+          elif [[ "${{ github.event.before }}" =~ ^0+$ ]]; then
             rebuild=true
             attach=true
             render=true
             hero=true
           else
-            changed="$(git diff --name-only "\${{ github.event.before }}" "$GITHUB_SHA")"
+            changed="$(git diff --name-only "${{ github.event.before }}" "$GITHUB_SHA")"
             if grep -Eq '^(model/|characters/)' <<< "$changed"; then
               rebuild=true
             else
@@ -110,10 +110,10 @@ jobs:
           set -euo pipefail
           rm -rf models/mobile-exercises models/mobile-hero .build-human .rendered
           mkdir -p models/mobile-exercises models/mobile-hero .build-human/hero .rendered/exercises
-          if [[ "\${{ steps.model_mode.outputs.rebuild_hero }}" == "true" ]]; then
+          if [[ "${{ steps.model_mode.outputs.rebuild_hero }}" == "true" ]]; then
             rm -rf models/hero
           fi
-          if [[ "\${{ steps.model_mode.outputs.render_thumbnails }}" == "true" ]]; then
+          if [[ "${{ steps.model_mode.outputs.render_thumbnails }}" == "true" ]]; then
             rm -rf assets/exercises
           fi
           mkdir -p models/hero assets/exercises
