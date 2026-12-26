@@ -10,6 +10,7 @@ on:
       - "scripts/render-exercise-thumbnails.py"
       - "scripts/attach-exercise-equipment.py"
       - "scripts/build-mobile-models.sh"
+      - "scripts/strip-mobile-morph-targets.mjs"
       - ".github/workflows/build-fisioar-human-models.yml"
   workflow_dispatch:
     inputs:
