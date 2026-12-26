@@ -1,13 +1,17 @@
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve, basename } from "node:path";
 
 const characterDir = resolve("models/realistic");
 const exerciseDir = resolve("models/exercises");
 const heroDir = resolve("models/hero");
+const mobileExerciseDir = resolve("models/mobile-exercises");
+const mobileHeroDir = resolve("models/mobile-hero");
 const thumbnailDir = resolve("assets/exercises");
 mkdirSync(characterDir, { recursive: true });
 mkdirSync(exerciseDir, { recursive: true });
 mkdirSync(heroDir, { recursive: true });
+mkdirSync(mobileExerciseDir, { recursive: true });
+mkdirSync(mobileHeroDir, { recursive: true });
 mkdirSync(thumbnailDir, { recursive: true });
 
 const expectedExercises = [
@@ -62,7 +66,9 @@ function readGlb(filePath) {
     meshes: document.meshes?.length ?? 0,
     joints,
     triangles,
-    animations: (document.animations ?? []).map((animation) => animation.name ?? "Sem nome")
+    animations: (document.animations ?? []).map((animation) => animation.name ?? "Sem nome"),
+    nodeNames: (document.nodes ?? []).map((node) => node.name ?? "").filter(Boolean),
+    extensionsUsed: document.extensionsUsed ?? []
   };
 }
 
@@ -97,6 +103,16 @@ if (hero.bytes >= fullFemale.bytes) {
   throw new Error(`O hero low-poly (${hero.bytes} bytes) não ficou menor que o personagem completo (${fullFemale.bytes} bytes).`);
 }
 
+const mobileHeroFile = "fisioar-polichinelo-mobile.glb";
+const mobileHero = readGlb(join(mobileHeroDir, mobileHeroFile));
+if (mobileHero.joints < 50) throw new Error(`Hero mobile: rig insuficiente (${mobileHero.joints} ossos)`);
+if (mobileHero.animations.length !== 1 || normalize(mobileHero.animations[0]) !== normalize("Jumping jacks")) {
+  throw new Error(`Hero mobile precisa manter somente o polichinelo; encontrados: ${mobileHero.animations.join(", ")}`);
+}
+if (mobileHero.bytes >= hero.bytes || mobileHero.triangles >= hero.triangles * 0.85) {
+  throw new Error(`Hero mobile não foi otimizado o suficiente: ${mobileHero.bytes} bytes, ${mobileHero.triangles} triângulos; base ${hero.bytes} bytes, ${hero.triangles} triângulos.`);
+}
+
 // The catalog uses one optimized WebP still per exercise, rendered from the
 // corresponding animated human GLB. The full GLB is loaded only in exercise detail.
 const exerciseModels = expectedExercises.map((exercise) => {
@@ -111,6 +127,29 @@ const exerciseModels = expectedExercises.map((exercise) => {
     throw new Error(`${file}: clipe incorreto. Esperado "${exercise.animation}", encontrado "${details.animations[0]}"`);
   }
 
+  const mobileFile = `${exercise.id}-mobile.glb`;
+  const mobileDetails = readGlb(join(mobileExerciseDir, mobileFile));
+  if (mobileDetails.joints < 50) throw new Error(`${mobileFile}: rig insuficiente (${mobileDetails.joints} ossos)`);
+  if (mobileDetails.meshes < 1) throw new Error(`${mobileFile}: nenhuma malha foi exportada`);
+  if (mobileDetails.animations.length !== 1 || normalize(mobileDetails.animations[0]) !== normalize(exercise.animation)) {
+    throw new Error(`${mobileFile}: animação não preservada. Encontradas: ${mobileDetails.animations.join(", ")}`);
+  }
+  if (mobileDetails.bytes >= details.bytes || mobileDetails.triangles >= details.triangles * 0.80) {
+    throw new Error(`${mobileFile}: redução insuficiente. Mobile ${mobileDetails.bytes} bytes / ${mobileDetails.triangles} triângulos; completo ${details.bytes} bytes / ${details.triangles} triângulos.`);
+  }
+
+  const expectedEquipment = exercise.id === "back-squat" || exercise.id === "overhead-squat"
+    ? "FisioAR_Equipment_Barbell_Shaft"
+    : exercise.id === "kettlebell-swing"
+      ? "FisioAR_Equipment_Kettlebell_Weight"
+      : null;
+  if (expectedEquipment && !details.nodeNames.some((name) => name.includes(expectedEquipment))) {
+    throw new Error(`${file}: equipamento ${expectedEquipment} ausente do GLB animado.`);
+  }
+  if (expectedEquipment && !mobileDetails.nodeNames.some((name) => name.includes(expectedEquipment))) {
+    throw new Error(`${mobileFile}: equipamento ${expectedEquipment} ausente da versão móvel.`);
+  }
+
   const thumbnail = `${exercise.id}.webp`;
   const thumbnailPath = join(thumbnailDir, thumbnail);
   const thumbnailBytes = statSync(thumbnailPath).size;
@@ -121,6 +160,9 @@ const exerciseModels = expectedExercises.map((exercise) => {
   return {
     id: exercise.id,
     file,
+    mobileFile,
+    mobileBytes: mobileDetails.bytes,
+    mobileTriangles: mobileDetails.triangles,
     thumbnail: `assets/exercises/${thumbnail}`,
     thumbnailBytes,
     avatar: exercise.avatar,
@@ -142,10 +184,13 @@ const manifest = {
     meshes: hero.meshes,
     joints: hero.joints,
     triangles: hero.triangles,
-    animations: hero.animations
+    animations: hero.animations,
+    mobileFile: mobileHeroFile,
+    mobileBytes: mobileHero.bytes,
+    mobileTriangles: mobileHero.triangles
   },
   models: baseModels,
-  catalog: "Static WebP thumbnails rendered from the corresponding exercise movement; detail/AR still uses the full animated GLB.",
+  catalog: "Static WebP thumbnails rendered from the grounded, equipment-bearing exercise GLBs; detail/AR selects a rig-preserving low-poly GLB on mobile and the full GLB on desktop.",
   exercises: exerciseModels
 };
 
