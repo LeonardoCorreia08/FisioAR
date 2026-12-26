@@ -56,9 +56,9 @@ jobs:
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
             rebuild="${{ inputs.rebuild_full_models }}"
-          elif [[ "$GITHUB_EVENT_BEFORE" =~ ^0+$ ]]; then
+          elif [[ "${{ github.event.before }}" =~ ^0+$ ]]; then
             rebuild=true
-          elif git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" | grep -Eq '^(model/|characters/)'; then
+          elif git diff --name-only "${{ github.event.before }}" "$GITHUB_SHA" | grep -Eq '^(model/|characters/)'; then
             rebuild=true
           else
             rebuild=false
