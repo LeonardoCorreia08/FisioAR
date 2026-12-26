@@ -111,8 +111,6 @@
     .hero-demo>span{position:absolute;left:11px;bottom:10px;z-index:2;padding:5px 9px;border-radius:99px;background:rgba(4,15,24,.82);border:1px solid rgba(57,215,208,.25);font-size:8px;letter-spacing:.8px;color:#bdf8ee;font-weight:800;pointer-events:none}
     .brand-mark svg{display:block}
     .model-actions .active-mode{border-color:rgba(57,215,208,.55);background:rgba(57,215,208,.15);color:var(--cyan)}
-
-    .visual-hint{position:absolute;left:11px;bottom:9px;z-index:2;font-size:8px;letter-spacing:.9px;color:#bdf8ee;background:rgba(4,35,42,.82);border:1px solid rgba(57,215,208,.28);border-radius:99px;padding:4px 8px;pointer-events:none;text-transform:uppercase;font-weight:800}
     .card-number{position:absolute;left:14px;top:13px;z-index:2;color:rgba(229,246,255,.74);font:800 11px Manrope;letter-spacing:1.3px}
     .fav-btn{position:absolute;right:12px;top:12px;z-index:3;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(5,15,26,.56);color:#d3e2ef;display:grid;place-items:center;font-size:16px;backdrop-filter:blur(8px)}
     .fav-btn.active{color:#ff91b1;border-color:rgba(255,145,177,.35);background:rgba(139,38,78,.3)}
@@ -862,7 +860,7 @@
     const favorite = favorites.has(exercise.id);
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
-        '<img class="exercise-thumb" src="' + escapeHTML("assets/exercises/" + exercise.id + ".webp") + '" alt="Demonstração do exercício ' + escapeHTML(exercise.pt) + '" loading="lazy" decoding="async" width="960" height="720">' +
+        '<img class="exercise-thumb" src="' + escapeHTML("assets/exercises/" + exercise.id + ".webp") + '" alt="Demonstração do exercício ' + escapeHTML(exercise.pt) + '" loading="lazy" decoding="async" width="1280" height="720">' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
       '</div>' +
