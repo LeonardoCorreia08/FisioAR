@@ -751,9 +751,13 @@
       if (!male || !female) throw new Error("Os modelos humano masculino e feminino não foram encontrados.");
 
       const femaleExercises = new Set(["bicycle-crunch","jumping-jacks","overhead-squat","pistol","push-up","situps","start-bicycle-situp"]);
+      const animationAliases = {
+        "pistol":"Pistol",
+        "start-bicycle-situp":"Start bicycle sit up"
+      };
       const assignments = EXERCISES.map((exercise) => {
         const character = femaleExercises.has(exercise.id) ? female : male;
-        const expectedName = normalizeAnimationName(exercise.name);
+        const expectedName = normalizeAnimationName(animationAliases[exercise.id] || exercise.name);
         const animation = (character.animations || []).find((name) => normalizeAnimationName(name) === expectedName);
         if (!animation) throw new Error("Animação não encontrada para " + exercise.name + ".");
         return {
