@@ -161,6 +161,16 @@
     .model-stage{height:420px;min-height:280px;border-radius:17px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 78%,rgba(69,177,139,.27),transparent 54%),linear-gradient(145deg,#243c43 0%,#142a35 42%,#101d2b 100%);border:1px solid rgba(104,210,185,.3);box-shadow:inset 0 0 65px rgba(0,0,0,.24)}
     .model-stage:before{content:"";position:absolute;inset:auto 0 0;height:27%;background:repeating-linear-gradient(0deg,rgba(205,228,215,.11) 0 1px,transparent 1px 34px),linear-gradient(180deg,transparent,rgba(8,17,23,.25));pointer-events:none;z-index:1}
     .model-stage model-viewer{position:relative;z-index:0;width:100%;height:100%;background:transparent;--poster-color:transparent}
+    .model-stage model-viewer>.ar-playback-controls{display:none;position:absolute;z-index:6;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));padding:12px;border:1px solid rgba(100,232,219,.38);border-radius:16px;background:rgba(4,15,25,.92);box-shadow:0 10px 32px rgba(0,0,0,.38);backdrop-filter:blur(14px);flex-direction:column;gap:9px;pointer-events:auto}
+    .model-stage model-viewer[ar-status="session-started"]>.ar-playback-controls,.model-stage model-viewer[ar-status="object-placed"]>.ar-playback-controls{display:flex}
+    .ar-playback-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#e8f8fb;font-size:12px}
+    .ar-playback-heading span{font-size:9px;letter-spacing:.8px;color:#9ce8d7;font-weight:800}
+    .ar-playback-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .ar-control-btn{min-height:44px;border:1px solid rgba(169,207,220,.22);border-radius:11px;background:#10273a;color:#eefbff;font:800 13px "DM Sans",sans-serif;touch-action:manipulation}
+    .ar-control-play{border-color:transparent;background:linear-gradient(110deg,#39cfc8,#84e3c0);color:#06202a}
+    .ar-control-btn:active{transform:scale(.98)}
+    .ar-placement-hint{display:none;position:absolute;z-index:5;left:12px;right:12px;top:14px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:12px;background:rgba(4,15,25,.82);color:#effaff;font-size:11px;text-align:center;pointer-events:none}
+    .model-stage model-viewer[ar-status="session-started"]>.ar-placement-hint{display:block}
     .model-stage .stage-label{z-index:3}
     .stage-label{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(5,15,26,.67);border:1px solid rgba(255,255,255,.12);font-size:9px;color:#bcd5e6;pointer-events:none}
     .model-actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -335,7 +345,16 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo humano 3D animado do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
+          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager">
+            <div class="ar-placement-hint" id="arPlacementHint">Aponte para o piso e mova o celular devagar para posicionar o atleta.</div>
+            <div class="ar-playback-controls" id="arPlaybackControls" role="group" aria-label="Controles do exercício em realidade aumentada">
+              <div class="ar-playback-heading"><strong id="arPlaybackTitle">Movimento em execução</strong><span>ESCALA REAL · 1:1</span></div>
+              <div class="ar-playback-buttons">
+                <button type="button" class="ar-control-btn ar-control-play" id="arPlayModel" aria-label="Reproduzir movimento">▶ Play</button>
+                <button type="button" class="ar-control-btn" id="arPauseModel" aria-label="Pausar movimento">Ⅱ Pause</button>
+              </div>
+            </div>
+          </model-viewer>
           <div class="stage-label" id="stageLabel">MODELO HUMANO 3D · MOVIMENTO ANIMADO</div>
         </div>
         <div class="model-actions">
@@ -367,7 +386,7 @@
           <p class="anatomy-credit">Modelo anatômico: Z-Anatomy / BodyParts3D · licença CC BY-SA 4.0. <a href="assets/anatomy/NOTICE.txt" target="_blank" rel="noopener">Créditos e licença</a>. As áreas em rosa indicam os grupos principais associados ao exercício; ilustração educativa, não representa medição clínica de ativação.</p>
         </div>
         <p class="playback-status" id="playbackStatus" role="status" aria-live="polite">Preparando a animação do exercício…</p>
-        <p class="model-hint">Prévia 3D: arraste para girar o personagem. Na AR: aponte a câmera para o piso, toque para posicionar e faça um movimento circular com dois dedos para girar o atleta; arraste com um dedo para mudar a posição. A escala fica fixa em 100% (aprox. 1,78 m) e o exercício se repete em loop. Ambiente 3D: academia Gym 01, Poly Haven (CC0).</p>
+        <p class="model-hint" id="modelScaleHint">Prévia 3D: arraste para girar o personagem. Na AR, o atleta é colocado no piso em escala humana real (1:1). No WebXR, os botões Play e Pause aparecem sobre a câmera; no iPhone, o Quick Look recebe um USDZ animado e oferece os controles nativos de reprodução.</p>
       </div>
       <div class="detail-column">
         <div class="detail-intro" id="detailTags"></div>
@@ -947,6 +966,43 @@
     return compactScreen || touchDevice || Boolean(connection && connection.saveData);
   }
 
+  function updateExercisePlaybackUI(playing, message) {
+    const model = $("#detailModel");
+    if (model) model.dataset.playbackState = playing ? "playing" : "paused";
+    const label = $("#arPlaybackTitle");
+    if (label) label.textContent = playing ? "Movimento em execução" : "Movimento pausado";
+    const playButton = $("#arPlayModel");
+    const pauseButton = $("#arPauseModel");
+    if (playButton) playButton.setAttribute("aria-pressed", String(playing));
+    if (pauseButton) pauseButton.setAttribute("aria-pressed", String(!playing));
+    if (message) $("#playbackStatus").textContent = message;
+  }
+
+  async function playExerciseModel(restart = false) {
+    const model = $("#detailModel");
+    if (!model) return;
+    try {
+      await model.updateComplete;
+      if (!model.availableAnimations || !model.availableAnimations.length) {
+        $("#playbackStatus").textContent = "Este arquivo não contém animação disponível.";
+        return;
+      }
+      if (restart) model.currentTime = 0;
+      model.play({repetitions:Infinity});
+      updateExercisePlaybackUI(true, restart ? "Movimento reiniciado · repetição contínua" : "Movimento em execução · repetição contínua");
+    } catch (error) {
+      $("#playbackStatus").textContent = "Não foi possível iniciar o movimento.";
+      console.error("Falha ao reproduzir exercício:", error);
+    }
+  }
+
+  function pauseExerciseModel() {
+    const model = $("#detailModel");
+    if (!model) return;
+    model.pause();
+    updateExercisePlaybackUI(false, "Movimento pausado.");
+  }
+
   function openDetails(id) {
     const exercise = findExercise(id);
     if (!exercise) return;
@@ -955,9 +1011,17 @@
     
     $("#detailTitle").textContent = exercise.pt + " (" + exercise.name + ")";
     $("#stageLabel").textContent = exercise.pt;
+    const heightLabel = exercise.heightMeters
+      ? "Altura do avatar: " + exercise.heightMeters.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " m · escala AR 1:1."
+      : "Escala AR fixa em 1:1 · tamanho original do avatar.";
+    $("#modelScaleHint").textContent = heightLabel + " No WebXR, use Play/Pause sobre a câmera; no iPhone, o Quick Look oferece os controles nativos.";
+
     const model = $("#detailModel");
     model.pause();
     model.removeAttribute("src");
+    model.removeAttribute("ios-src");
+    if (exercise.iosModel) model.setAttribute("ios-src", exercise.iosModel);
+
     model.setAttribute("skybox-image",FISIOAR_GYM_HDR);
     model.setAttribute("animation-name",exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "");
     $("#playbackStatus").textContent = "Carregando modelo...";
@@ -971,9 +1035,7 @@
         await model.updateComplete;
         const selectedClip = exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "";
         if (model.availableAnimations && model.availableAnimations.includes(selectedClip)) {
-          model.currentTime = 0;
-          model.play({repetitions:Infinity});
-          $("#playbackStatus").textContent = "Movimento em execução · repetição contínua";
+          await playExerciseModel(true);
         } else {
           $("#playbackStatus").textContent = "Animação do movimento não encontrada no modelo.";
           console.error("Clipe ausente:",selectedClip,model.availableAnimations);
@@ -1068,20 +1130,17 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && $("#detailOverlay").classList.contains("open")) closeDetails();
   });
-  $("#playModel").addEventListener("click", async () => {
-    const model = $("#detailModel");
-    if (!model) return;
-    try {
-      await model.updateComplete;
-      if (model.availableAnimations && model.availableAnimations.length) {
-        model.currentTime = 0;
-        model.play({repetitions:Infinity});
-        $("#playbackStatus").textContent = "Movimento em execução · repetição contínua";
-      } else {
-        $("#playbackStatus").textContent = "Este arquivo não contém animação disponível.";
+  $("#playModel").addEventListener("click", () => { void playExerciseModel(false); });
+  $("#arPlayModel").addEventListener("click", () => { void playExerciseModel(false); });
+  $("#arPauseModel").addEventListener("click", pauseExerciseModel);
+  $("#detailModel").addEventListener("ar-status", (event) => {
+    const status = event.detail?.status;
+    if (status === "session-started" || status === "object-placed") {
+      if ($("#detailModel").dataset.playbackState !== "paused") {
+        void playExerciseModel(false);
       }
-    } catch (error) {
-      $("#playbackStatus").textContent = "Não foi possível iniciar o movimento.";
+    } else if (status === "failed") {
+      $("#playbackStatus").textContent = "Não foi possível iniciar o AR. Tente novamente ou use a visualização 3D.";
     }
   });
   $("#toggleMuscles").addEventListener("click", () => {
@@ -1100,22 +1159,13 @@
   $("#anatomyFront").addEventListener("click",() => anatomyViewerState?.setView("front"));
   $("#anatomyBack").addEventListener("click",() => anatomyViewerState?.setView("back"));
   $("#anatomyReset").addEventListener("click",() => anatomyViewerState?.setView("home"));
-  $("#pauseModel").addEventListener("click", () => {
-    const model = $("#detailModel");
-    if (model) {
-      model.pause();
-      $("#playbackStatus").textContent = "Movimento pausado.";
-    }
-  });
+  $("#pauseModel").addEventListener("click", pauseExerciseModel);
   $("#resetModel").addEventListener("click", () => {
     const model = $("#detailModel");
     if (!model) return;
     if (model.resetTurntable) model.resetTurntable();
     if (model.availableAnimations && model.availableAnimations.length) {
-      model.pause();
-      model.currentTime = 0;
-      model.play({repetitions:Infinity});
-      $("#playbackStatus").textContent = "Movimento reiniciado · repetição contínua";
+      void playExerciseModel(true);
     }
   });
   $("#openAR").addEventListener("click", async () => {
@@ -1157,13 +1207,17 @@
           exercise,
           model: "models/exercises/" + asset.file + "?v=" + modelRevision,
           mobileModel: asset.mobileFile ? "models/mobile-exercises/" + asset.mobileFile + "?v=" + modelRevision : null,
+          iosModel: asset.iosFile ? "models/ios-exercises/" + asset.iosFile + "?v=" + modelRevision : null,
+          heightMeters: Number(asset.heightMeters) || null,
           animation: asset.animations[0]
         };
       });
 
-      assignments.forEach(({exercise,model,mobileModel,animation}) => {
+      assignments.forEach(({exercise,model,mobileModel,iosModel,heightMeters,animation}) => {
         exercise.model = model;
         exercise.mobileModel = mobileModel;
+        exercise.iosModel = iosModel;
+        exercise.heightMeters = heightMeters;
         exercise.animation = animation;
       });
       const heroAsset = manifest.heroModel;

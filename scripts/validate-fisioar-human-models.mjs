@@ -1,16 +1,18 @@
-import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from "node:fs";
 import { join, resolve, basename } from "node:path";
 
 const characterDir = resolve("models/realistic");
 const exerciseDir = resolve("models/exercises");
 const heroDir = resolve("models/hero");
 const mobileExerciseDir = resolve("models/mobile-exercises");
+const iosExerciseDir = resolve("models/ios-exercises");
 const mobileHeroDir = resolve("models/mobile-hero");
 const thumbnailDir = resolve("assets/exercises");
 mkdirSync(characterDir, { recursive: true });
 mkdirSync(exerciseDir, { recursive: true });
 mkdirSync(heroDir, { recursive: true });
 mkdirSync(mobileExerciseDir, { recursive: true });
+mkdirSync(iosExerciseDir, { recursive: true });
 mkdirSync(mobileHeroDir, { recursive: true });
 mkdirSync(thumbnailDir, { recursive: true });
 
@@ -51,6 +53,19 @@ function readGlb(filePath) {
     bytes.subarray(20, 20 + jsonLength).toString("utf8").replace(/\0+$/, "").trim()
   );
   const joints = Math.max(0, ...(document.skins ?? []).map((skin) => skin.joints?.length ?? 0));
+  const skinnedMeshNodes = (document.nodes ?? []).filter((node) =>
+    node.skin !== undefined && node.mesh !== undefined
+  );
+  const humanPositionAccessors = skinnedMeshNodes.flatMap((node) =>
+    (document.meshes?.[node.mesh]?.primitives ?? [])
+      .map((primitive) => document.accessors?.[primitive.attributes?.POSITION])
+      .filter((accessor) => accessor?.componentType === 5126 && Array.isArray(accessor.min) && Array.isArray(accessor.max))
+  );
+  const heightMeters = humanPositionAccessors.length
+    ? Math.max(...humanPositionAccessors.map((accessor) => accessor.max[1])) -
+      Math.min(...humanPositionAccessors.map((accessor) => accessor.min[1]))
+    : null;
+
   const triangles = (document.meshes ?? []).reduce((sum, mesh) => {
     return sum + (mesh.primitives ?? []).reduce((inner, primitive) => {
       const indexCount = primitive.indices === undefined
@@ -66,6 +81,7 @@ function readGlb(filePath) {
     meshes: document.meshes?.length ?? 0,
     joints,
     triangles,
+    heightMeters,
     animations: (document.animations ?? []).map((animation) => animation.name ?? "Sem nome"),
     nodes: (document.nodes ?? []).map((node, index) => ({ index, name: node.name ?? "" })),
     nodeParents: (() => {
@@ -177,6 +193,16 @@ if (mobileHero.bytes > 900_000 || mobileHero.bytes >= hero.bytes * 0.45 ||
   throw new Error(`Hero mobile não foi otimizado o suficiente: ${mobileHero.bytes} bytes, ${mobileHero.triangles} triângulos; base ${hero.bytes} bytes, ${hero.triangles} triângulos.`);
 }
 
+const iosManifestPath = join(iosExerciseDir, "manifest.json");
+if (!existsSync(iosManifestPath)) {
+  throw new Error("O manifesto dos USDZ animados para iOS não foi gerado.");
+}
+const iosManifest = JSON.parse(readFileSync(iosManifestPath, "utf8"));
+const iosAssets = new Map((iosManifest.models ?? []).map((item) => [item.id, item]));
+if (iosAssets.size !== expectedExercises.length) {
+  throw new Error(`Esperados ${expectedExercises.length} modelos USDZ; encontrados ${iosAssets.size}.`);
+}
+
 // The catalog uses one optimized WebP still per exercise, rendered from the
 // corresponding animated human GLB. The full GLB is loaded only in exercise detail.
 const exerciseModels = expectedExercises.map((exercise) => {
@@ -184,6 +210,9 @@ const exerciseModels = expectedExercises.map((exercise) => {
   const details = readGlb(join(exerciseDir, file));
   if (details.joints < 50) throw new Error(`${file}: rig insuficiente (${details.joints} ossos)`);
   if (details.meshes < 1) throw new Error(`${file}: nenhuma malha foi exportada`);
+  if (!Number.isFinite(details.heightMeters) || details.heightMeters < 1.55 || details.heightMeters > 2.10) {
+    throw new Error(`${file}: altura incompatível com uma pessoa em escala real (${details.heightMeters} m).`);
+  }
   if (details.animations.length !== 1) {
     throw new Error(`${file}: esperado 1 clipe para AR; encontrados ${details.animations.length}`);
   }
@@ -224,6 +253,20 @@ const exerciseModels = expectedExercises.map((exercise) => {
     throw new Error(`${mobileFile}: otimização móvel insuficiente (${mobileDetails.bytes} bytes / ${mobileDetails.triangles} triângulos).`);
   }
 
+  const iosAsset = iosAssets.get(exercise.id);
+  if (!iosAsset?.file || !iosAsset.file.toLowerCase().endsWith(".usdz")) {
+    throw new Error(`${exercise.id}: arquivo USDZ animado para iOS ausente.`);
+  }
+  const iosPath = join(iosExerciseDir, iosAsset.file);
+  const iosBytesBuffer = readFileSync(iosPath);
+  const iosBytes = statSync(iosPath).size;
+  if (iosBytesBuffer[0] !== 0x50 || iosBytesBuffer[1] !== 0x4b || iosBytes !== iosAsset.bytes) {
+    throw new Error(`${iosAsset.file}: pacote USDZ inválido ou tamanho inconsistente.`);
+  }
+  if (!Number.isFinite(iosAsset.durationSeconds) || iosAsset.durationSeconds < 10) {
+    throw new Error(`${iosAsset.file}: Quick Look precisa de pelo menos 10 segundos de animação para mostrar os controles de reprodução.`);
+  }
+
   const thumbnail = `${exercise.id}.webp`;
   const thumbnailPath = join(thumbnailDir, thumbnail);
   const thumbnailBytes = statSync(thumbnailPath).size;
@@ -239,6 +282,10 @@ const exerciseModels = expectedExercises.map((exercise) => {
     mobileTriangles: mobileDetails.triangles,
     mobileMorphTargets: mobileDetails.morphTargets,
     mobileImageBytes: mobileDetails.imageBytes,
+    heightMeters: Number(details.heightMeters.toFixed(3)),
+    iosFile: iosAsset.file,
+    iosBytes,
+    iosDurationSeconds: iosAsset.durationSeconds,
     thumbnail: `assets/exercises/${thumbnail}`,
     thumbnailBytes,
     avatar: exercise.avatar,
@@ -268,7 +315,7 @@ const manifest = {
     mobileImageBytes: mobileHero.imageBytes
   },
   models: baseModels,
-  catalog: "Static WebP thumbnails rendered from the grounded, equipment-bearing exercise GLBs; detail/AR selects a rig-preserving low-poly GLB on mobile and the full GLB on desktop.",
+  catalog: "Static WebP thumbnails rendered from grounded exercise GLBs; mobile selects rig-preserving lightweight GLBs, iOS Quick Look uses animated USDZ assets, and desktop uses full GLBs.",
   exercises: exerciseModels
 };
 
