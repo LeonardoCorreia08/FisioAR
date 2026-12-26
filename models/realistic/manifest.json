@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-26T03:51:46.942Z",
+  "generator": "Ara 3D Gen",
+  "license": "MakeHuman CC0 character data; Ara 3D Gen MIT tooling; motion-capture terms documented upstream",
+  "models": [
+    {
+      "file": "FisioAR_Atleta_Masculino.glb",
+      "bytes": 15226792,
+      "nodes": 71,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Back squat",
+        "Bicycle crunch",
+        "Burpee",
+        "Jumping jacks",
+        "Kettlebell swing",
+        "Overhead squat",
+        "Pike walk",
+        "Pistol",
+        "Plank",
+        "Push up",
+        "Quick steps",
+        "Situps",
+        "Start bicycle sit up"
+      ]
+    },
+    {
+      "file": "FisioAR_Atleta_Feminino.glb",
+      "bytes": 13333600,
+      "nodes": 71,
+      "meshes": 1,
+      "joints": 69,
+      "animations": [
+        "Back squat",
+        "Bicycle crunch",
+        "Burpee",
+        "Jumping jacks",
+        "Kettlebell swing",
+        "Overhead squat",
+        "Pike walk",
+        "Pistol",
+        "Plank",
+        "Push up",
+        "Quick steps",
+        "Situps",
+        "Start bicycle sit up"
+      ]
+    }
+  ]
+}
