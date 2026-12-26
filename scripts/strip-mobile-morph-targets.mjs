@@ -24,7 +24,8 @@ for (const mesh of root.listMeshes()) {
 }
 
 for (const node of root.listNodes()) {
-  if (node.getWeights().length) node.setWeights([]);
+  const weights = node.getWeights();
+  if (weights && weights.length) node.setWeights([]);
 }
 
 for (const animation of root.listAnimations()) {
