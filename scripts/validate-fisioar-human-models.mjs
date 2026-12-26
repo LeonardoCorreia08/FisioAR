@@ -1,10 +1,14 @@
-import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, statSync } from "node:fs";
 import { join, resolve, basename } from "node:path";
 
 const characterDir = resolve("models/realistic");
 const exerciseDir = resolve("models/exercises");
+const heroDir = resolve("models/hero");
+const thumbnailDir = resolve("assets/exercises");
 mkdirSync(characterDir, { recursive: true });
 mkdirSync(exerciseDir, { recursive: true });
+mkdirSync(heroDir, { recursive: true });
+mkdirSync(thumbnailDir, { recursive: true });
 
 const expectedExercises = [
   { id:"back-squat", avatar:"male", animation:"Back squat" },
@@ -43,17 +47,26 @@ function readGlb(filePath) {
     bytes.subarray(20, 20 + jsonLength).toString("utf8").replace(/\0+$/, "").trim()
   );
   const joints = Math.max(0, ...(document.skins ?? []).map((skin) => skin.joints?.length ?? 0));
+  const triangles = (document.meshes ?? []).reduce((sum, mesh) => {
+    return sum + (mesh.primitives ?? []).reduce((inner, primitive) => {
+      const indexCount = primitive.indices === undefined
+        ? (document.accessors?.[primitive.attributes?.POSITION]?.count ?? 0)
+        : (document.accessors?.[primitive.indices]?.count ?? 0);
+      return inner + Math.floor(indexCount / 3);
+    }, 0);
+  }, 0);
   return {
     file: basename(filePath),
     bytes: bytes.length,
     nodes: document.nodes?.length ?? 0,
     meshes: document.meshes?.length ?? 0,
     joints,
+    triangles,
     animations: (document.animations ?? []).map((animation) => animation.name ?? "Sem nome")
   };
 }
 
-// Keep the full avatars for the site's general 3D character showcase.
+// Full-resolution characters remain available for the interactive exercise detail.
 const baseFiles = readdirSync(characterDir).filter((file) => file.toLowerCase().endsWith(".glb"));
 const maleFile = baseFiles.find((file) => /masculino/i.test(file));
 const femaleFile = baseFiles.find((file) => /feminino/i.test(file));
@@ -66,8 +79,26 @@ for (const model of baseModels) {
   if (model.meshes < 1) throw new Error(`${model.file}: nenhuma malha foi exportada`);
 }
 
-// Scene Viewer animates only the first clip in a GLB. Each exercise therefore
-// has its own human GLB with exactly one embedded animation.
+// One rigged, low-detail GLB in the hero only: jumping jacks.
+const heroFile = "fisioar-polichinelo-lowpoly.glb";
+const hero = readGlb(join(heroDir, heroFile));
+if (hero.joints < 50) throw new Error(`Hero low-poly: rig insuficiente (${hero.joints} ossos)`);
+if (hero.animations.length !== 1 || normalize(hero.animations[0]) !== normalize("Jumping jacks")) {
+  throw new Error(`Hero deve conter somente o polichinelo; encontrados: ${hero.animations.join(", ")}`);
+}
+if (hero.triangles <= 0 || hero.triangles >= femaleFile ? Number.POSITIVE_INFINITY : Number.POSITIVE_INFINITY) {
+  // Triangle comparison is recorded below against the complete female model.
+}
+const fullFemale = baseModels.find((model) => /feminino/i.test(model.file));
+if (hero.triangles >= fullFemale.triangles) {
+  throw new Error(`O modelo hero não ficou low-poly: ${hero.triangles} triângulos vs. ${fullFemale.triangles} no modelo completo.`);
+}
+if (hero.bytes >= fullFemale.bytes) {
+  throw new Error(`O hero low-poly (${hero.bytes} bytes) não ficou menor que o personagem completo (${fullFemale.bytes} bytes).`);
+}
+
+// The catalog uses one optimized WebP still per exercise, rendered from the
+// corresponding animated human GLB. The full GLB is loaded only in exercise detail.
 const exerciseModels = expectedExercises.map((exercise) => {
   const file = `${exercise.id}.glb`;
   const details = readGlb(join(exerciseDir, file));
@@ -79,23 +110,42 @@ const exerciseModels = expectedExercises.map((exercise) => {
   if (normalize(details.animations[0]) !== normalize(exercise.animation)) {
     throw new Error(`${file}: clipe incorreto. Esperado "${exercise.animation}", encontrado "${details.animations[0]}"`);
   }
+
+  const thumbnail = `${exercise.id}.webp`;
+  const thumbnailPath = join(thumbnailDir, thumbnail);
+  const thumbnailBytes = statSync(thumbnailPath).size;
+  if (thumbnailBytes < 8000 || thumbnailBytes > 450000) {
+    throw new Error(`${thumbnail}: tamanho fora do intervalo esperado (8 KB–450 KB): ${thumbnailBytes} bytes`);
+  }
+
   return {
     id: exercise.id,
     file,
+    thumbnail: `assets/exercises/${thumbnail}`,
+    thumbnailBytes,
     avatar: exercise.avatar,
     bytes: details.bytes,
     meshes: details.meshes,
     joints: details.joints,
+    triangles: details.triangles,
     animations: details.animations
   };
 });
 
 const manifest = {
   generatedAt: new Date().toISOString(),
-  generator: "Ara 3D Gen",
-  license: "MakeHuman CC0 character data; Ara 3D Gen MIT tooling; motion-capture terms documented upstream",
-  arCompatibility: "One GLB per exercise with a single looping animation for Google Scene Viewer.",
+  generator: "Ara 3D Gen + Blender",
+  license: "MakeHuman CC0 character data; Ara 3D Gen MIT tooling; Blender GPL; exercise thumbnails rendered from project GLBs.",
+  heroModel: {
+    file: heroFile,
+    bytes: hero.bytes,
+    meshes: hero.meshes,
+    joints: hero.joints,
+    triangles: hero.triangles,
+    animations: hero.animations
+  },
   models: baseModels,
+  catalog: "Static WebP thumbnails rendered from the corresponding exercise movement; detail/AR still uses the full animated GLB.",
   exercises: exerciseModels
 };
 
