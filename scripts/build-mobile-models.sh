@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+CLI_PACKAGE="@gltf-transform/cli@4.5.1"
+EXERCISES=(
+  back-squat
+  bicycle-crunch
+  burpee
+  jumping-jacks
+  kettlebell-swing
+  overhead-squat
+  pike-walk
+  pistol
+  plank
+  push-up
+  quick-steps
+  situps
+  start-bicycle-situp
+)
+
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+mkdir -p models/mobile-exercises models/mobile-hero
+rm -f models/mobile-exercises/*.glb models/mobile-hero/*.glb
+
+build_mobile_glb() {
+  local input="$1"
+  local output="$2"
+  local name="$3"
+  local resized="$TMP_DIR/${name}-512.glb"
+  local webp="$TMP_DIR/${name}-webp.glb"
+
+  echo "Mobile GLB: $name"
+
+  npx --yes "$CLI_PACKAGE" resize "$input" "$resized" --width 512 --height 512
+  npx --yes "$CLI_PACKAGE" webp "$resized" "$webp" --quality 80 --effort 6 --slots "*"
+
+  # Keep the skeleton hierarchy intact: no flatten/join/instancing. Geometry is
+  # simplified to 35%, textures are capped at 512px/WebP, and vertex/animation
+  # attributes are quantized without requiring Draco or a runtime decoder.
+  npx --yes "$CLI_PACKAGE" optimize "$webp" "$output" \
+    --simplify true \
+    --simplify-ratio 0.35 \
+    --simplify-error 0.015 \
+    --compress quantize \
+    --texture-compress false \
+    --texture-size 512 \
+    --flatten false \
+    --join false \
+    --instance false \
+    --palette false \
+    --weld true
+
+  test -s "$output"
+  echo "SIZE $(basename "$output") $(stat -c '%s' "$output") bytes"
+}
+
+for id in "${EXERCISES[@]}"; do
+  build_mobile_glb "models/exercises/${id}.glb" \
+    "models/mobile-exercises/${id}-mobile.glb" "$id"
+done
+
+build_mobile_glb "models/hero/fisioar-polichinelo-lowpoly.glb" \
+  "models/mobile-hero/fisioar-polichinelo-mobile.glb" "polichinelo"
+
+echo "Mobile GLB variants generated:"
+du -h models/mobile-exercises/*.glb models/mobile-hero/*.glb
