@@ -86,8 +86,8 @@ if (hero.joints < 50) throw new Error(`Hero low-poly: rig insuficiente (${hero.j
 if (hero.animations.length !== 1 || normalize(hero.animations[0]) !== normalize("Jumping jacks")) {
   throw new Error(`Hero deve conter somente o polichinelo; encontrados: ${hero.animations.join(", ")}`);
 }
-if (hero.triangles <= 0 || hero.triangles >= femaleFile ? Number.POSITIVE_INFINITY : Number.POSITIVE_INFINITY) {
-  // Triangle comparison is recorded below against the complete female model.
+if (hero.triangles <= 0) {
+  throw new Error("O modelo low-poly do polichinelo não possui triângulos válidos.");
 }
 const fullFemale = baseModels.find((model) => /feminino/i.test(model.file));
 if (hero.triangles >= fullFemale.triangles) {
