@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   build-human-models:
-    name: Retarget exercise animations to realistic humans
+    name: Build real human GLBs with one animation per exercise
     runs-on: ubuntu-latest
     env:
       ARA3D_VERSION: 0.34.0
@@ -42,20 +42,81 @@ jobs:
           path: .ara3d-cache
           key: ara3d-data-${{ env.ARA3D_VERSION }}
 
-      - name: Build male and female humans with all exercise motions
+      - name: Build base male and female human characters
         run: |
           set -euo pipefail
-          rm -rf models/realistic
-          mkdir -p models/realistic
+          rm -rf models/realistic models/exercises .build-human
+          mkdir -p models/realistic models/exercises .build-human/base
           npx -y "ara3d@${ARA3D_VERSION}" retarget model/ \
             --params characters/fisioar-athlete-male.json \
             --params characters/fisioar-athlete-female.json \
             --formats glb \
             --detail high \
-            --name fisioar-exercises \
+            --name fisioar-base-library \
             --out models/realistic
 
-      - name: Validate rig, animations and write manifest
+      - name: Generate one dedicated GLB for each exercise
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS='|' read -r exercise_id source_file avatar expected_animation; do
+            [[ -z "$exercise_id" ]] && continue
+
+            case "$avatar" in
+              male)
+                params="characters/fisioar-athlete-male.json"
+                character_label="Masculino"
+                ;;
+              female)
+                params="characters/fisioar-athlete-female.json"
+                character_label="Feminino"
+                ;;
+              *)
+                echo "Avatar desconhecido: $avatar" >&2
+                exit 1
+                ;;
+            esac
+
+            output_dir=".build-human/$exercise_id"
+            mkdir -p "$output_dir"
+
+            echo "Gerando $exercise_id com $avatar — $expected_animation"
+            npx -y "ara3d@${ARA3D_VERSION}" retarget "model/$source_file" \
+              --params "$params" \
+              --formats glb \
+              --detail high \
+              --name "fisioar-$exercise_id" \
+              --out "$output_dir"
+
+            generated="$output_dir/FisioAR_Atleta_$character_label.glb"
+            if [[ ! -f "$generated" ]]; then
+              generated="$(find "$output_dir" -maxdepth 1 -type f -name '*.glb' -print -quit)"
+            fi
+            if [[ -z "$generated" || ! -f "$generated" ]]; then
+              echo "GLB não foi gerado para $exercise_id" >&2
+              find "$output_dir" -maxdepth 2 -type f -print
+              exit 1
+            fi
+
+            cp "$generated" "models/exercises/$exercise_id.glb"
+          done <<'EXERCISES'
+          back-squat|BackSquat.glb|male|Back squat
+          bicycle-crunch|BicycleCrunch.glb|female|Bicycle crunch
+          burpee|Burpee.glb|male|Burpee
+          jumping-jacks|JumpingJacks.glb|female|Jumping jacks
+          kettlebell-swing|KettlebellSwing.glb|male|Kettlebell swing
+          overhead-squat|OverheadSquat.glb|female|Overhead squat
+          pike-walk|PikeWalk.glb|male|Pike walk
+          pistol|Pistol.glb|female|Pistol
+          plank|Plank.glb|male|Plank
+          push-up|PushUp.glb|female|Push up
+          quick-steps|QuickSteps.glb|male|Quick steps
+          situps|Situps.glb|female|Situps
+          start-bicycle-situp|StartBicycleSitUp.glb|female|Start bicycle sit up
+          EXERCISES
+
+      - name: Validate each model, animation, scale and write manifest
         run: node scripts/validate-fisioar-human-models.mjs
 
       - name: Commit generated GLB models
@@ -63,10 +124,10 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add models/realistic
+          git add models/realistic models/exercises
           if git diff --cached --quiet; then
             echo "No generated model changes."
             exit 0
           fi
-          git commit -m "Generate realistic FisioAR exercise characters"
+          git commit -m "Generate single-animation human GLBs for FisioAR exercises"
           git push
