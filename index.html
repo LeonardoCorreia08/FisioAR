@@ -954,12 +954,18 @@
     recordView(exercise);
     
     $("#detailTitle").textContent = exercise.pt + " (" + exercise.name + ")";
+    $("#stageLabel").textContent = exercise.pt;
     const model = $("#detailModel");
     model.pause();
     model.removeAttribute("src");
     model.setAttribute("skybox-image",FISIOAR_GYM_HDR);
     model.setAttribute("animation-name",exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "");
+    $("#playbackStatus").textContent = "Carregando modelo...";
     model.alt = "Pessoa humana realista em 3D executando " + exercise.pt;
+    model.addEventListener("error", () => {
+      $("#playbackStatus").textContent = "Não foi possível carregar o modelo deste exercício neste dispositivo.";
+      console.error("Falha ao carregar GLB:", model.src);
+    }, { once:true });
     model.addEventListener("load", async () => {
       try {
         await model.updateComplete;
@@ -1139,6 +1145,7 @@
       const response = await fetch("models/realistic/manifest.json",{cache:"no-cache"});
       if (!response.ok) throw new Error("Manifesto de modelos humanos indisponível.");
       const manifest = await response.json();
+      const modelRevision = encodeURIComponent(manifest.generatedAt || "1");
       const assets = new Map((manifest.exercises || []).map((item) => [item.id,item]));
       const assignments = EXERCISES.map((exercise) => {
         const asset = assets.get(exercise.id);
@@ -1148,8 +1155,8 @@
         }
         return {
           exercise,
-          model: "models/exercises/" + asset.file,
-          mobileModel: asset.mobileFile ? "models/mobile-exercises/" + asset.mobileFile : null,
+          model: "models/exercises/" + asset.file + "?v=" + modelRevision,
+          mobileModel: asset.mobileFile ? "models/mobile-exercises/" + asset.mobileFile + "?v=" + modelRevision : null,
           animation: asset.animations[0]
         };
       });
@@ -1165,8 +1172,8 @@
       }
       const heroModel = $("#heroHumanModel");
       heroModel.dataset.modelSrc = shouldUseMobileGLB() && heroAsset.mobileFile
-        ? "models/mobile-hero/" + heroAsset.mobileFile
-        : "models/hero/" + heroAsset.file;
+        ? "models/mobile-hero/" + heroAsset.mobileFile + "?v=" + modelRevision
+        : "models/hero/" + heroAsset.file + "?v=" + modelRevision;
       heroModel.setAttribute("animation-name",heroAsset.animations[0]);
       heroModel.alt = "Demonstração animada de polichinelo";
       modelsReady = true;

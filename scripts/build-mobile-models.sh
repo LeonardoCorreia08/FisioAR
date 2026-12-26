@@ -45,19 +45,19 @@ build_mobile_glb() {
 
   echo "Mobile GLB: $name"
 
-  npx --yes "$CLI_PACKAGE" resize "$input" "$resized" --width 512 --height 512
-  npx --yes "$CLI_PACKAGE" jpeg "$resized" "$jpeg" --quality 82 --formats "*" --slots "*"
+  npx --yes "$CLI_PACKAGE" resize "$input" "$resized" --width 256 --height 256
+  npx --yes "$CLI_PACKAGE" jpeg "$resized" "$jpeg" --quality 70 --formats "*" --slots "*"
 
   # Keep the skeleton hierarchy intact: no flatten/join/instancing. Geometry is
   # simplified to 35%, textures are capped at 512px/JPEG for iOS and Android compatibility, and vertex/animation
   # attributes are quantized without requiring Draco or a runtime decoder.
   npx --yes "$CLI_PACKAGE" optimize "$jpeg" "$optimized" \
     --simplify true \
-    --simplify-ratio 0.35 \
-    --simplify-error 0.015 \
+    --simplify-ratio 0.18 \
+    --simplify-error 0.025 \
     --compress quantize \
     --texture-compress false \
-    --texture-size 512 \
+    --texture-size 256 \
     --flatten false \
     --join false \
     --instance false \

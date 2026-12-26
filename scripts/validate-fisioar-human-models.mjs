@@ -67,6 +67,23 @@ function readGlb(filePath) {
     joints,
     triangles,
     animations: (document.animations ?? []).map((animation) => animation.name ?? "Sem nome"),
+    nodes: (document.nodes ?? []).map((node, index) => ({ index, name: node.name ?? "" })),
+    nodeParents: (() => {
+      const parents = Array(document.nodes?.length ?? 0).fill(null);
+      (document.nodes ?? []).forEach((node, parent) => {
+        (node.children ?? []).forEach((child) => { parents[child] = parent; });
+      });
+      return parents;
+    })(),
+    jointNames: (document.skins ?? []).flatMap((skin) =>
+      (skin.joints ?? []).map((index) => document.nodes?.[index]?.name ?? "")
+    ),
+    animatedNodes: (document.animations ?? []).flatMap((animation) =>
+      (animation.channels ?? []).map((channel) => ({
+        name: document.nodes?.[channel.target?.node]?.name ?? "",
+        path: channel.target?.path ?? ""
+      }))
+    ),
     nodeNames: (document.nodes ?? []).map((node) => node.name ?? "").filter(Boolean),
     extensionsUsed: document.extensionsUsed ?? [],
     morphTargets: (document.meshes ?? []).reduce((sum, mesh) =>
@@ -76,6 +93,40 @@ function readGlb(filePath) {
     animationTargetPaths: (document.animations ?? []).flatMap((animation) =>
       (animation.channels ?? []).map((channel) => channel.target?.path ?? ""))
   };
+}
+
+
+function validateAnimatedEquipment(model, label, expectedNodeName) {
+  const anchorIndex = model.nodes.find((node) => node.name === "FisioAR_EquipmentAnchor")?.index;
+  if (anchorIndex === undefined) {
+    throw new Error(`${label}: articulação dinâmica do equipamento ausente.`);
+  }
+  if (!model.jointNames.includes("FisioAR_EquipmentAnchor")) {
+    throw new Error(`${label}: articulação dinâmica não foi exportada como osso do rig.`);
+  }
+  for (const path of ["translation", "rotation"]) {
+    if (!model.animatedNodes.some((channel) =>
+      channel.name === "FisioAR_EquipmentAnchor" && channel.path === path
+    )) {
+      throw new Error(`${label}: articulação do equipamento sem canal animado de ${path}.`);
+    }
+  }
+  const equipmentNode = model.nodes.find((node) => node.name.includes(expectedNodeName));
+  if (!equipmentNode) {
+    throw new Error(`${label}: componente ${expectedNodeName} ausente.`);
+  }
+  let parent = model.nodeParents[equipmentNode.index];
+  let attachedToAnchor = false;
+  while (parent !== null && parent !== undefined) {
+    if (parent === anchorIndex) {
+      attachedToAnchor = true;
+      break;
+    }
+    parent = model.nodeParents[parent];
+  }
+  if (!attachedToAnchor) {
+    throw new Error(`${label}: ${expectedNodeName} não está ligado à articulação dinâmica.`);
+  }
 }
 
 // Full-resolution characters remain available for the interactive exercise detail.
@@ -121,7 +172,8 @@ if (mobileHero.morphTargets !== 0) {
 if (mobileHero.animationTargetPaths.some((path) => path === "weights")) {
   throw new Error("Hero mobile ainda carrega animação facial por morph target.");
 }
-if (mobileHero.bytes >= hero.bytes * 0.70 || mobileHero.triangles >= hero.triangles * 0.85) {
+if (mobileHero.bytes > 900_000 || mobileHero.bytes >= hero.bytes * 0.45 ||
+    mobileHero.triangles >= hero.triangles * 0.30) {
   throw new Error(`Hero mobile não foi otimizado o suficiente: ${mobileHero.bytes} bytes, ${mobileHero.triangles} triângulos; base ${hero.bytes} bytes, ${hero.triangles} triângulos.`);
 }
 
@@ -164,11 +216,12 @@ const exerciseModels = expectedExercises.map((exercise) => {
     : exercise.id === "kettlebell-swing"
       ? "FisioAR_Equipment_Kettlebell_Weight"
       : null;
-  if (expectedEquipment && !details.nodeNames.some((name) => name.includes(expectedEquipment))) {
-    throw new Error(`${file}: equipamento ${expectedEquipment} ausente do GLB animado.`);
+  if (expectedEquipment) {
+    validateAnimatedEquipment(details, file, expectedEquipment);
+    validateAnimatedEquipment(mobileDetails, mobileFile, expectedEquipment);
   }
-  if (expectedEquipment && !mobileDetails.nodeNames.some((name) => name.includes(expectedEquipment))) {
-    throw new Error(`${mobileFile}: equipamento ${expectedEquipment} ausente da versão móvel.`);
+  if (mobileDetails.bytes > 1_300_000 || mobileDetails.triangles > details.triangles * 0.30) {
+    throw new Error(`${mobileFile}: otimização móvel insuficiente (${mobileDetails.bytes} bytes / ${mobileDetails.triangles} triângulos).`);
   }
 
   const thumbnail = `${exercise.id}.webp`;

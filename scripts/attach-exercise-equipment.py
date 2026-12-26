@@ -22,7 +22,8 @@ SPECS = {
     "situps": {"animation": "Situps", "fraction": 0.58, "equipment": None},
     "start-bicycle-situp": {"animation": "Start bicycle sit up", "fraction": 0.40, "equipment": None},
 }
-GROUND_HEIGHT = 0.012
+GROUND_HEIGHT = 0.0
+ANCHOR_BONE = "FisioAR_EquipmentAnchor"
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]", "", str(value).lower())
@@ -75,6 +76,126 @@ def parent_to_bone(obj, armature, bone_name):
     obj.matrix_world = world
     obj["FisioAR_AttachedEquipment"] = True
     bpy.context.view_layer.update()
+
+
+def clear_previous_equipment(armature, action):
+    # Rebuilds must be repeatable: remove the previous generated parts and
+    # helper joint/curves before measuring the character or adding equipment.
+    for obj in list(bpy.context.scene.objects):
+        if obj.name.startswith("FisioAR_Equipment_"):
+            bpy.data.objects.remove(obj, do_unlink=True)
+
+    if action is not None and hasattr(action, "fcurves"):
+        for curve in list(action.fcurves):
+            if ANCHOR_BONE in curve.data_path:
+                action.fcurves.remove(curve)
+
+    if armature.data.bones.get(ANCHOR_BONE):
+        if bpy.context.object and bpy.context.object.mode != "OBJECT":
+            bpy.ops.object.mode_set(mode="OBJECT")
+        for selected in list(bpy.context.selected_objects):
+            selected.select_set(False)
+        armature.select_set(True)
+        bpy.context.view_layer.objects.active = armature
+        bpy.ops.object.mode_set(mode="EDIT")
+        old_bone = armature.data.edit_bones.get(ANCHOR_BONE)
+        if old_bone is not None:
+            armature.data.edit_bones.remove(old_bone)
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+
+def equipment_pose(armature, equipment):
+    if equipment == "barbell":
+        left_shoulder = world_bone_point(armature, "LeftShoulder", "head")
+        right_shoulder = world_bone_point(armature, "RightShoulder", "head")
+        left_hand = world_bone_point(armature, "LeftHand", "head")
+        right_hand = world_bone_point(armature, "RightHand", "head")
+        center = (left_shoulder + right_shoulder) * 0.5 + Vector((0.0, 0.075, 0.025))
+        axis = right_hand - left_hand
+        if axis.length < 0.1:
+            axis = right_shoulder - left_shoulder
+
+    elif equipment in ("overhead-barbell", "kettlebell"):
+        left_hand = world_bone_point(armature, "LeftHand", "head")
+        right_hand = world_bone_point(armature, "RightHand", "head")
+        center = (left_hand + right_hand) * 0.5
+        axis = right_hand - left_hand
+        if equipment == "overhead-barbell":
+            center += Vector((0.0, 0.0, 0.015))
+
+    else:
+        raise RuntimeError("Tipo de equipamento sem pose dinâmica: " + str(equipment))
+
+    if axis.length < 0.1:
+        raise RuntimeError("Não foi possível calcular a distância entre os pontos de apoio do equipamento.")
+    return center, axis
+
+
+def create_equipment_anchor(armature, equipment, action, start, end, reference_frame, scene):
+    # The helper joint is keyed in the same action as the human rig. Every
+    # frame it is positioned from both support points, not one torso bone.
+    scene.frame_set(reference_frame)
+    bpy.context.view_layer.update()
+    center, axis = equipment_pose(armature, equipment)
+
+    armature_inverse = armature.matrix_world.inverted()
+    center_local = armature_inverse @ center
+    axis_local = armature_inverse.to_3x3() @ axis
+    axis_local.normalize()
+
+    for selected in list(bpy.context.selected_objects):
+        selected.select_set(False)
+    armature.select_set(True)
+    bpy.context.view_layer.objects.active = armature
+    bpy.ops.object.mode_set(mode="EDIT")
+    edit_bones = armature.data.edit_bones
+    helper = edit_bones.new(ANCHOR_BONE)
+    helper.head = center_local
+    helper.tail = center_local + axis_local * 0.4
+    helper.use_deform = True
+    root_bone = edit_bones.get("Hips")
+    if root_bone is None:
+        root_bone = next((bone for bone in edit_bones if bone.parent is None and bone.name != ANCHOR_BONE), None)
+    if root_bone is not None:
+        helper.parent = root_bone
+        helper.use_connect = False
+    bpy.ops.object.mode_set(mode="OBJECT")
+
+    pose = armature.pose.bones.get(ANCHOR_BONE)
+    if pose is None:
+        raise RuntimeError("Não foi possível criar a articulação animada do equipamento.")
+    pose.rotation_mode = "QUATERNION"
+
+    for current_frame in range(int(math.floor(start)), int(math.ceil(end)) + 1):
+        scene.frame_set(current_frame)
+        bpy.context.view_layer.update()
+        current_center, current_axis = equipment_pose(armature, equipment)
+
+        armature_inverse = armature.matrix_world.inverted()
+        local_center = armature_inverse @ current_center
+        local_axis = armature_inverse.to_3x3() @ current_axis
+        if local_axis.length < 0.1:
+            raise RuntimeError("O eixo do equipamento ficou inválido no quadro " + str(current_frame))
+        local_axis.normalize()
+
+        rotation = Vector((0.0, 1.0, 0.0)).rotation_difference(local_axis)
+        target_matrix = rotation.to_matrix().to_4x4()
+        target_matrix.translation = local_center
+        pose.matrix = target_matrix
+        bpy.context.view_layer.update()
+        pose.keyframe_insert(data_path="location", frame=current_frame, group=ANCHOR_BONE)
+        pose.keyframe_insert(data_path="rotation_quaternion", frame=current_frame, group=ANCHOR_BONE)
+
+    if hasattr(action, "fcurves"):
+        for curve in action.fcurves:
+            if ANCHOR_BONE in curve.data_path:
+                for point in curve.keyframe_points:
+                    point.interpolation = "LINEAR"
+
+    scene.frame_set(reference_frame)
+    bpy.context.view_layer.update()
+    return equipment_pose(armature, equipment)
+
 
 def make_cylinder(name, center, radius, depth, material, axis):
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=radius, depth=depth, location=center)
@@ -155,6 +276,10 @@ def process_model(exercise_id, spec):
     if action is None:
         raise RuntimeError(exercise_id + ": ação de animação não encontrada.")
 
+    clear_previous_equipment(armature, action)
+    imported_objects = list(bpy.context.scene.objects)
+    meshes = [obj for obj in imported_objects if obj.type == "MESH"]
+
     armature.animation_data_create()
     armature.animation_data.action = action
     scene = bpy.context.scene
@@ -168,7 +293,7 @@ def process_model(exercise_id, spec):
     bpy.context.view_layer.update()
     min_z = evaluated_min_z(meshes)
     marker = armature.get("FisioAR_Grounding")
-    if marker != "world-z-v3" or abs(min_z - GROUND_HEIGHT) > 0.004:
+    if marker != "world-z-v4" or abs(min_z - GROUND_HEIGHT) > 0.004:
         delta = GROUND_HEIGHT - min_z
         roots = [obj for obj in imported_objects if obj.parent is None]
         for root in roots:
@@ -176,7 +301,10 @@ def process_model(exercise_id, spec):
             world.translation.z += delta
             root.matrix_world = world
         bpy.context.view_layer.update()
-    armature["FisioAR_Grounding"] = "world-z-v3"
+    corrected_min_z = evaluated_min_z(meshes)
+    if abs(corrected_min_z - GROUND_HEIGHT) > 0.003:
+        raise RuntimeError(exercise_id + ": contato com o piso fora da tolerância após o ajuste (" + str(round(corrected_min_z, 5)) + " m).")
+    armature["FisioAR_Grounding"] = "world-z-v4"
 
     # Place the attached equipment at the same animation phase used by the
     # catalog thumbnail. This keeps the bar on the shoulders/hands in both.
@@ -184,32 +312,15 @@ def process_model(exercise_id, spec):
     scene.frame_set(frame)
     bpy.context.view_layer.update()
 
-    # Remove previous generated accessories before placing them again.
-    for obj in list(scene.objects):
-        if obj.name.startswith("FisioAR_Equipment_"):
-            bpy.data.objects.remove(obj, do_unlink=True)
-
     props_added = 0
-    if spec["equipment"] == "barbell":
-        left = world_bone_point(armature, "LeftShoulder", "head")
-        right = world_bone_point(armature, "RightShoulder", "head")
-        axis = right - left
-        center = (left + right) * 0.5 + Vector((0.0, 0.075, 0.025))
-        parent_bone = "Spine2" if armature.pose.bones.get("Spine2") else "Spine1"
-        props_added = make_barbell(armature, parent_bone, center, axis)
-
-    elif spec["equipment"] == "overhead-barbell":
-        left = world_bone_point(armature, "LeftHand", "head")
-        right = world_bone_point(armature, "RightHand", "head")
-        axis = right - left
-        center = (left + right) * 0.5 + Vector((0.0, 0.0, 0.015))
-        props_added = make_barbell(armature, "LeftHand", center, axis)
-
-    elif spec["equipment"] == "kettlebell":
-        left = world_bone_point(armature, "LeftHand", "head")
-        right = world_bone_point(armature, "RightHand", "head")
-        grip = (left + right) * 0.5
-        props_added = make_kettlebell(armature, "RightHand", grip)
+    if spec["equipment"] is not None:
+        center, axis = create_equipment_anchor(
+            armature, spec["equipment"], action, start, end, frame, scene
+        )
+        if spec["equipment"] in ("barbell", "overhead-barbell"):
+            props_added = make_barbell(armature, ANCHOR_BONE, center, axis)
+        elif spec["equipment"] == "kettlebell":
+            props_added = make_kettlebell(armature, ANCHOR_BONE, center)
 
     scene.frame_set(frame)
     bpy.context.view_layer.update()
