@@ -100,8 +100,7 @@
     .card-visual{height:158px;position:relative;background:#020508;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.07)}
     .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 72%,rgba(0,0,0,.55))}
     .card-visual{background:linear-gradient(145deg,#263f43 0%,#1b3037 48%,#101d27 100%)}
-    .card-visual .card-model{position:absolute;inset:0;z-index:0;width:100%;height:100%;background:transparent;--poster-color:transparent}
-    .card-visual .card-model::part(default-progress-bar){background:var(--cyan);height:3px}
+    .card-visual .exercise-thumb{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;background:#142b31}
 
     .hero-content{position:relative;z-index:1;max-width:56%}
     .hero-demo{position:absolute;z-index:1;right:2.5%;top:9%;width:39%;height:82%;border:1px solid rgba(115,229,224,.24);border-radius:18px;overflow:hidden;background:#02070c;box-shadow:0 14px 35px rgba(0,0,0,.3)}
@@ -248,9 +247,9 @@
           <div class="hero-stat"><strong>AR</strong> compatível*</div>
         </div>
       </div>
-      <div class="hero-demo" aria-label="Modelo humano 3D animado de agachamento">
-        <model-viewer id="heroHumanModel" data-model-src="" alt="Atleta humano realista em 3D executando agachamento com barra" camera-controls auto-rotate rotation-per-second="10deg" shadow-intensity="0.8" exposure="1" animation-name="Armature|mixamo.com|Layer0" loading="lazy" interaction-prompt="none"></model-viewer>
-        <span>MODELO 3D · MOVIMENTO ANIMADO</span>
+      <div class="hero-demo" aria-label="Atleta humano low-poly realizando polichinelo em uma academia">
+        <model-viewer id="heroHumanModel" data-model-src="" alt="Atleta humano low-poly executando polichinelo" camera-controls auto-rotate rotation-per-second="10deg" shadow-intensity="0.8" exposure="1" animation-name="Jumping jacks" loading="lazy" interaction-prompt="none"></model-viewer>
+        <span>POLICHINELO · MODELO LOW-POLY 3D</span>
       </div>
     </section>
 
@@ -646,40 +645,10 @@
     saveHistory();
   }
 
-  function initializeCardModels() {
-    document.querySelectorAll("#exerciseGrid .card-model").forEach((model) => {
-      if (model.dataset.animationBound === "true") return;
-      model.dataset.animationBound = "true";
-      model.addEventListener("load", async () => {
-        try {
-          await model.updateComplete;
-          const requested = model.dataset.animation || model.getAttribute("animation-name") || "";
-          const available = model.availableAnimations || [];
-          const clip = available.includes(requested) ? requested : (available[0] || "");
-          if (clip) {
-            model.setAttribute("animation-name",clip);
-            model.currentTime = 0;
-            model.play({repetitions:Infinity});
-          }
-        } catch (error) {
-          console.error("Falha ao iniciar a animação do card.",error);
-        }
-      });
-      model.addEventListener("error", () => console.error("Falha ao carregar GLB do card:",model.src));
-      if (model.availableAnimations?.length) {
-        const requested=model.dataset.animation || model.getAttribute("animation-name") || "";
-        const clip=model.availableAnimations.includes(requested)?requested:model.availableAnimations[0];
-        model.setAttribute("animation-name",clip);
-        model.play({repetitions:Infinity});
-      }
-    });
-  }
-
   function updateHeroPreview() {
     const heroModel = $("#heroHumanModel");
     if (!heroModel || !modelsReady) return;
-    const isMobile = window.matchMedia("(max-width: 900px)").matches;
-    if (isMobile || $("#hero").style.display === "none") {
+    if ($("#hero").style.display === "none") {
       try { heroModel.pause(); } catch (_) {}
       heroModel.removeAttribute("src");
       return;
@@ -687,7 +656,7 @@
     const source = heroModel.dataset.modelSrc;
     if (source && heroModel.getAttribute("src") !== source) {
       heroModel.setAttribute("skybox-image","https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr");
-      heroModel.setAttribute("animation-name","Back squat");
+      heroModel.setAttribute("animation-name","Jumping jacks");
       heroModel.addEventListener("load", async () => {
         try {
           await heroModel.updateComplete;
@@ -706,10 +675,10 @@
     const favorite = favorites.has(exercise.id);
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
-        '<model-viewer class="card-model" src="' + escapeHTML("models/exercises/" + exercise.id + ".glb") + '" alt="Atleta humano 3D executando ' + escapeHTML(exercise.pt) + '" camera-controls touch-action="pan-y" shadow-intensity="1.1" exposure="1.12" skybox-image="' + FISIOAR_GYM_HDR + '" animation-name="' + escapeHTML(exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "") + '" autoplay loading="lazy" reveal="auto" interaction-prompt="none" data-animation="' + escapeHTML(exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "") + '"></model-viewer>' +
+        '<img class="exercise-thumb" src="' + escapeHTML("assets/exercises/" + exercise.id + ".webp") + '" alt="Demonstração do exercício ' + escapeHTML(exercise.pt) + '" loading="lazy" decoding="async" width="960" height="720">' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
-        '<span class="visual-hint">PESSOA HUMANA 3D · ANIMADA</span>' +
+        '<span class="visual-hint">DEMONSTRAÇÃO DO MOVIMENTO</span>' +
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-tags"><span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span></div>' +
@@ -736,7 +705,6 @@
       ? filtered.map(cardMarkup).join("")
       : '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>Nenhum exercício encontrado</h3><p>Tente outro termo ou limpe os filtros.</p></div>';
     document.querySelectorAll("#quickFilters .chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.group === group));
-    initializeCardModels();
   }
 
   function renderFavorites() {
@@ -988,14 +956,14 @@
         exercise.model = model;
         exercise.animation = animation;
       });
-      const heroExercise = (manifest.exercises || []).find((item) => item.id === "back-squat");
-      if (!heroExercise || (heroExercise.animations || []).length !== 1) {
-        throw new Error("O GLB do agachamento não possui um único clipe para AR.");
+      const heroAsset = manifest.heroModel;
+      if (!heroAsset || !heroAsset.file || !Array.isArray(heroAsset.animations) || heroAsset.animations.length !== 1) {
+        throw new Error("O GLB low-poly do polichinelo não foi encontrado ou está sem animação.");
       }
       const heroModel = $("#heroHumanModel");
-      heroModel.dataset.modelSrc = "models/exercises/" + heroExercise.file;
-      heroModel.setAttribute("animation-name",heroExercise.animations[0]);
-      heroModel.alt = "Atleta humano realista em 3D executando agachamento com barra";
+      heroModel.dataset.modelSrc = "models/hero/" + heroAsset.file;
+      heroModel.setAttribute("animation-name",heroAsset.animations[0]);
+      heroModel.alt = "Atleta humano low-poly executando polichinelo";
       modelsReady = true;
       $("#modelStatusText").textContent = "13 modelos humanos 3D · AR animada";
       renderCatalog();
