@@ -345,7 +345,7 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr quick-look" ar-placement="floor" loading="eager">
+          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr" ar-placement="floor" loading="eager">
             <div class="ar-placement-hint" id="arPlacementHint">Aponte para o piso e mova o celular devagar para posicionar o atleta.</div>
             <div class="ar-playback-controls" id="arPlaybackControls" role="group" aria-label="Controles do exercício em realidade aumentada">
               <div class="ar-playback-heading"><strong id="arPlaybackTitle">Movimento em execução</strong><span>ESCALA REAL · 1:1</span></div>
@@ -1014,13 +1014,23 @@
     const heightLabel = exercise.heightMeters
       ? "Altura do avatar: " + exercise.heightMeters.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " m · escala AR 1:1."
       : "Escala AR fixa em 1:1 · tamanho original do avatar.";
-    $("#modelScaleHint").textContent = heightLabel + " No WebXR, use Play/Pause sobre a câmera; no iPhone, o Quick Look oferece os controles nativos.";
+    const arPlaybackHint = exercise.iosModel
+      ? "No WebXR, use Play/Pause sobre a câmera; no iPhone, o Quick Look possui controles nativos de animação."
+      : "No WebXR, use Play/Pause sobre a câmera. O AR animado do iPhone será liberado quando o USDZ com animação estiver disponível.";
+    $("#modelScaleHint").textContent = heightLabel + " " + arPlaybackHint;
 
     const model = $("#detailModel");
     model.pause();
     model.removeAttribute("src");
     model.removeAttribute("ios-src");
-    if (exercise.iosModel) model.setAttribute("ios-src", exercise.iosModel);
+    if (exercise.iosModel) {
+      model.setAttribute("ios-src", exercise.iosModel);
+      model.setAttribute("ar-modes","webxr quick-look");
+    } else {
+      // Never allow Quick Look to silently create a static USDZ: the generated
+      // USDZ conversion in model-viewer does not preserve skeletal animation.
+      model.setAttribute("ar-modes","webxr");
+    }
 
     model.setAttribute("skybox-image",FISIOAR_GYM_HDR);
     model.setAttribute("animation-name",exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "");
@@ -1182,8 +1192,14 @@
   });
   $("#openAR").addEventListener("click", async () => {
     const model = $("#detailModel");
+    const isIOSQuickLook = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOSQuickLook && !currentExercise?.iosModel) {
+      alert("O modelo USDZ com animação deste exercício ainda não foi publicado. O Quick Look automático deixaria o personagem parado; use um dispositivo Android com Chrome/WebXR ou aguarde a exportação animada para iPhone.");
+      return;
+    }
     if (!model || !model.activateAR || !model.canActivateAR) {
-      alert("Este navegador não oferece um modo de AR com animação. No Android, use Chrome com WebXR; no iPhone, use o Quick Look com o modelo USDZ animado.");
+      alert("Este navegador não oferece WebXR para AR animada. No Android, use Chrome com WebXR; no iPhone, o exercício precisa ter o USDZ animado publicado.");
       return;
     }
     try {

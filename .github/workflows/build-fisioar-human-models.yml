@@ -238,7 +238,7 @@ jobs:
       - name: Install Blender USD exporter extension
         run: |
           set -euo pipefail
-          blender --online-mode --command extension install --sync --enable io_scene_usd
+          blender --online-mode --command extension install --sync --enable bl_ext.blender_org.io_scene_usd
           blender --online-mode --background --factory-startup --python-expr "import bpy; import addon_utils; print('USD modules:', [m.__name__ for m in addon_utils.modules() if 'usd' in m.__name__.lower()]); import bl_ext.blender_org.io_scene_usd"
 
       - name: Generate animated USDZ models for iOS AR Quick Look
