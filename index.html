@@ -99,7 +99,18 @@
     .exercise-card:hover{transform:translateY(-5px);border-color:rgba(57,215,208,.32);box-shadow:0 20px 40px rgba(0,0,0,.24)}
     .card-visual{height:158px;position:relative;background:#020508;overflow:hidden;border-bottom:1px solid rgba(255,255,255,.07)}
     .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 72%,rgba(0,0,0,.55))}
-    .card-visual model-viewer{height:100%;width:100%;--poster-color:transparent;background:#020508}
+    .card-visual .exercise-photo{position:absolute;inset:0;background-image:url('assets/fisioar-exercise-photos.webp');background-size:400% 400%;background-repeat:no-repeat;transform:scale(1.01)}
+    .card-visual .exercise-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10),transparent 48%,rgba(0,0,0,.28))}
+    .hero-content{position:relative;z-index:1;max-width:56%}
+    .hero-demo{position:absolute;z-index:1;right:2.5%;top:13%;width:40%;height:76%;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .hero-demo-panel{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(115,229,224,.24);border-radius:17px;background:#02070c;box-shadow:0 14px 35px rgba(0,0,0,.25)}
+    .hero-demo-panel>span{position:absolute;left:9px;bottom:8px;z-index:3;padding:5px 8px;border-radius:99px;background:rgba(4,15,24,.82);border:1px solid rgba(255,255,255,.13);font-size:8px;letter-spacing:.8px;color:#bdf8ee;font-weight:800}
+    .hero-person{background-image:url('assets/fisioar-exercise-photos.webp');background-size:400% 400%;background-position:0% 0%;background-repeat:no-repeat}
+    .hero-anatomy model-viewer{width:100%;height:100%;background:#000}
+    .brand-mark svg{display:block}
+    .detail-photo{position:absolute;inset:0;background-image:url('assets/fisioar-exercise-photos.webp');background-size:400% 400%;background-repeat:no-repeat;z-index:2}
+    .model-actions .active-mode{border-color:rgba(57,215,208,.55);background:rgba(57,215,208,.15);color:var(--cyan)}
+
     .visual-hint{position:absolute;left:11px;bottom:9px;z-index:2;font-size:8px;letter-spacing:.9px;color:#f4c3c3;background:rgba(75,19,28,.75);border:1px solid rgba(255,115,125,.28);border-radius:99px;padding:4px 8px;pointer-events:none;text-transform:uppercase;font-weight:800}
     .card-number{position:absolute;left:14px;top:13px;z-index:2;color:rgba(229,246,255,.74);font:800 11px Manrope;letter-spacing:1.3px}
     .fav-btn{position:absolute;right:12px;top:12px;z-index:3;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(5,15,26,.56);color:#d3e2ef;display:grid;place-items:center;font-size:16px;backdrop-filter:blur(8px)}
@@ -168,8 +179,8 @@
     .safety-note{margin:14px 0 4px;padding:12px 13px;border:1px solid rgba(255,181,107,.18);border-radius:12px;background:rgba(255,181,107,.055);color:#e9c294;font-size:10px;line-height:1.7}
     .footer{margin-top:35px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted2);font-size:10px}
     @media(max-width:1250px){.exercise-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-orb{right:4%;opacity:.55}}
-    @media(max-width:900px){.exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:0;padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand-mark{width:36px;height:36px}.brand-name{font-size:17px}.brand-sub,.nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:4px}.nav-btn{padding:9px 10px;font-size:0;gap:0}.nav-icon{font-size:17px}.main{padding:0 22px 30px}.topbar{height:57px}.hero{margin-top:20px}.hero-orb{right:3%;width:130px;height:130px;font-size:45px}}
-    @media(max-width:680px){.main{padding:0 14px 25px}.topbar{height:50px}.status-pill{font-size:0;padding:8px}.hero{padding:23px 21px;min-height:215px;border-radius:20px}.hero h1{font-size:29px;max-width:440px}.hero p{font-size:11px;max-width:390px}.hero-orb{opacity:.18;right:-20px;top:40px}.section-heading{align-items:flex-start;flex-direction:column;gap:5px}.filter-panel{grid-template-columns:1fr 1fr}.field.search{grid-column:1/-1}.clear-btn{grid-column:1/-1}.exercise-grid{grid-template-columns:1fr}.card-visual{height:185px}.stats-grid{grid-template-columns:1fr 1fr}.modal{max-height:94vh;border-radius:18px}.modal-content{grid-template-columns:1fr}.model-column{border-right:0;border-bottom:1px solid var(--line);padding:13px}.model-stage{height:245px;min-height:220px}.detail-column{padding:14px 17px}.footer{flex-direction:column}.list-item{align-items:flex-start;flex-direction:column}.list-actions{width:100%}.list-actions .btn{flex:1}}
+    @media(max-width:900px){.hero-demo{display:none}.hero-content{max-width:100%}.exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:0;padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand-mark{width:36px;height:36px}.brand-name{font-size:17px}.brand-sub,.nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:4px}.nav-btn{padding:9px 10px;font-size:0;gap:0}.nav-icon{font-size:17px}.main{padding:0 22px 30px}.topbar{height:57px}.hero{margin-top:20px}.hero-orb{right:3%;width:130px;height:130px;font-size:45px}}
+    @media(max-width:680px){.hero-demo{display:none}.hero-content{max-width:100%}.main{padding:0 14px 25px}.topbar{height:50px}.status-pill{font-size:0;padding:8px}.hero{padding:23px 21px;min-height:215px;border-radius:20px}.hero h1{font-size:29px;max-width:440px}.hero p{font-size:11px;max-width:390px}.hero-orb{opacity:.18;right:-20px;top:40px}.section-heading{align-items:flex-start;flex-direction:column;gap:5px}.filter-panel{grid-template-columns:1fr 1fr}.field.search{grid-column:1/-1}.clear-btn{grid-column:1/-1}.exercise-grid{grid-template-columns:1fr}.card-visual{height:185px}.stats-grid{grid-template-columns:1fr 1fr}.modal{max-height:94vh;border-radius:18px}.modal-content{grid-template-columns:1fr}.model-column{border-right:0;border-bottom:1px solid var(--line);padding:13px}.model-stage{height:245px;min-height:220px}.detail-column{padding:14px 17px}.footer{flex-direction:column}.list-item{align-items:flex-start;flex-direction:column}.list-actions{width:100%}.list-actions .btn{flex:1}}
     @media(max-width:560px){.exercise-grid{grid-template-columns:1fr}.card-visual{height:210px}.modal-head{padding:14px 16px}.model-column{padding:12px}.model-stage{height:280px}.detail-column{padding:7px 16px 20px}}\n    @media(max-width:390px){.nav-btn{padding:8px}.brand-name{font-size:15px}.brand-mark{width:32px;height:32px}.hero h1{font-size:26px}.filter-panel{grid-template-columns:1fr}.field.search,.clear-btn{grid-column:auto}.stats-grid{gap:8px}.stat-card{padding:13px}.stat-value{font-size:26px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   </style>
@@ -178,7 +189,7 @@
 <div class="app">
   <aside class="sidebar">
     <a class="brand" href="#" aria-label="FisioAR início">
-      <div class="brand-mark">✳</div>
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="31" cy="8" r="4" fill="#06202a"/><path d="M27 15l-8 7 8 5 7-5M19 22l-8 10M27 27l-6 10M28 28l11 8M19 22l-2 11" stroke="#06202a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 38c5-2 8-5 10-9M7 44c8-2 13-6 17-12" stroke="#06202a" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <div><div class="brand-name">Fisio<span>AR</span></div><div class="brand-sub">Movimento inteligente</div></div>
     </a>
     <div>
@@ -214,7 +225,10 @@
           <div class="hero-stat"><strong>AR</strong> compatível*</div>
         </div>
       </div>
-      <div class="hero-orb" aria-hidden="true">✳</div>
+      <div class="hero-demo" aria-label="Demonstração humana e anatomia do agachamento">
+        <div class="hero-demo-panel hero-person"><span>DEMONSTRAÇÃO REAL</span></div>
+        <div class="hero-demo-panel hero-anatomy"><model-viewer src="model/BackSquat.glb" alt="Modelo anatômico 3D de agachamento com barra" camera-controls auto-rotate rotation-per-second="14deg" shadow-intensity="0.8" exposure="1" interaction-prompt="none"></model-viewer><span>ANATOMIA 3D</span></div>
+      </div>
     </section>
 
     <section class="section active" id="catalog">
@@ -283,12 +297,15 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo tridimensional do exercício" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
-          <div class="stage-label">MODELO 3D · ARRASTE PARA GIRAR</div>
+          <model-viewer id="detailModel" src="" alt="Modelo anatômico tridimensional do exercício" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" autoplay ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
+          <div id="detailPhoto" class="detail-photo" role="img" aria-label="Demonstração real do exercício" hidden></div>
+          <div class="stage-label" id="stageLabel">ANATOMIA 3D · MÚSCULOS EM DESTAQUE</div>
         </div>
         <div class="model-actions">
-          <button class="btn btn-primary" id="openAR">◎ Visualizar em AR</button>
-          <button class="btn" id="resetModel">↺ Redefinir visão</button>
+          <button class="btn btn-primary active-mode" id="showAnatomy">✳ Anatomia 3D</button>
+          <button class="btn" id="showPhoto">◉ Pessoa real</button>
+          <button class="btn" id="openAR">◎ Abrir AR</button>
+          <button class="btn" id="resetModel">↺ Resetar</button>
         </div>
         <p class="model-hint">O modelo ajuda a observar a sequência geral do movimento. Ele não representa avaliação individual nem garante execução correta.</p>
       </div>
@@ -487,6 +504,17 @@
     }
   ];
 
+  const PHOTO_POSITIONS = {
+    "back-squat":[0,0], "bicycle-crunch":[1,0], "burpee":[2,0], "jumping-jacks":[3,0],
+    "kettlebell-swing":[0,1], "overhead-squat":[1,1], "pike-walk":[2,1], "pistol":[3,1],
+    "plank":[0,2], "push-up":[1,2], "quick-steps":[2,2], "situps":[3,2],
+    "start-bicycle-situp":[0,3]
+  };
+  function photoBackgroundPosition(id) {
+    const [column,row] = PHOTO_POSITIONS[id] || [0,0];
+    return (column / 3 * 100) + "% " + (row / 3 * 100) + "%";
+  }
+
   const $ = (selector) => document.querySelector(selector);
   const safeRead = (key, fallback) => {
     try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
@@ -528,10 +556,10 @@
     const favorite = favorites.has(exercise.id);
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
+        '<div class="exercise-photo" role="img" aria-label="Demonstração humana: ' + escapeHTML(exercise.pt) + '" style="background-position:' + photoBackgroundPosition(exercise.id) + '"></div>' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
-        '<model-viewer src="' + escapeHTML(exercise.model) + '" alt="Modelo 3D: ' + escapeHTML(exercise.pt) + '" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="0.8" exposure="1" autoplay loading="lazy" reveal="auto" interaction-prompt="none"></model-viewer>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
-        '<span class="visual-hint">MÚSCULOS EM FOCO</span>' +
+        '<span class="visual-hint">PESSOA REAL · DEMONSTRAÇÃO</span>' +
       '</div>' +
       '<div class="card-body">' +
         '<div class="card-tags"><span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span></div>' +
@@ -608,7 +636,11 @@
     recordView(exercise);
     $("#detailTitle").textContent = exercise.pt + " (" + exercise.name + ")";
     $("#detailModel").src = exercise.model;
-    $("#detailModel").alt = "Modelo 3D do exercício " + exercise.pt;
+    $("#detailModel").alt = "Modelo anatômico 3D do exercício " + exercise.pt;
+    const [photoColumn,photoRow] = PHOTO_POSITIONS[exercise.id] || [0,0];
+    $("#detailPhoto").style.backgroundPosition = (photoColumn / 3 * 100) + "% " + (photoRow / 3 * 100) + "%";
+    $("#detailPhoto").setAttribute("aria-label","Demonstração real do movimento: " + exercise.pt);
+    setDetailMode("anatomy");
     $("#detailTags").innerHTML = '<span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span>';
     const sectionOrder = ["Posição inicial","Execução passo a passo","Respiração e ritmo","Erros frequentes","Adaptação e progressão","Objetivo e musculatura"];
     const orderedSections = [...exercise.sections].sort((a,b) => sectionOrder.indexOf(a[0]) - sectionOrder.indexOf(b[0]));
@@ -683,11 +715,27 @@
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && $("#detailOverlay").classList.contains("open")) closeDetails();
   });
+  function setDetailMode(mode) {
+    const model = $("#detailModel");
+    const photo = $("#detailPhoto");
+    const anatomyButton = $("#showAnatomy");
+    const photoButton = $("#showPhoto");
+    const isAnatomy = mode === "anatomy";
+    model.style.display = isAnatomy ? "block" : "none";
+    photo.hidden = isAnatomy;
+    photo.style.display = isAnatomy ? "none" : "block";
+    $("#stageLabel").textContent = isAnatomy ? "ANATOMIA 3D · MÚSCULOS EM DESTAQUE" : "PESSOA REAL · REFERÊNCIA DE EXECUÇÃO";
+    anatomyButton.classList.toggle("active-mode",isAnatomy);
+    photoButton.classList.toggle("active-mode",!isAnatomy);
+  }
+  $("#showAnatomy").addEventListener("click",() => setDetailMode("anatomy"));
+  $("#showPhoto").addEventListener("click",() => setDetailMode("photo"));
   $("#resetModel").addEventListener("click", () => {
     const model = $("#detailModel");
     if (model && model.resetTurntable) model.resetTurntable();
   });
   $("#openAR").addEventListener("click", async () => {
+    setDetailMode("anatomy");
     const model = $("#detailModel");
     if (!model || !model.activateAR) {
       alert("A realidade aumentada não está disponível neste dispositivo ou navegador. Você ainda pode girar o modelo 3D nesta janela.");
