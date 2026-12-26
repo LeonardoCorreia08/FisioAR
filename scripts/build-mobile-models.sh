@@ -32,17 +32,17 @@ build_mobile_glb() {
   local output="$2"
   local name="$3"
   local resized="$TMP_DIR/${name}-512.glb"
-  local webp="$TMP_DIR/${name}-webp.glb"
+  local jpeg="$TMP_DIR/${name}-jpeg.glb"
 
   echo "Mobile GLB: $name"
 
   npx --yes "$CLI_PACKAGE" resize "$input" "$resized" --width 512 --height 512
-  npx --yes "$CLI_PACKAGE" webp "$resized" "$webp" --quality 80 --effort 6 --slots "*"
+  npx --yes "$CLI_PACKAGE" jpeg "$resized" "$jpeg" --quality 82 --formats "*" --slots "*"
 
   # Keep the skeleton hierarchy intact: no flatten/join/instancing. Geometry is
-  # simplified to 35%, textures are capped at 512px/WebP, and vertex/animation
+  # simplified to 35%, textures are capped at 512px/JPEG for iOS and Android compatibility, and vertex/animation
   # attributes are quantized without requiring Draco or a runtime decoder.
-  npx --yes "$CLI_PACKAGE" optimize "$webp" "$output" \
+  npx --yes "$CLI_PACKAGE" optimize "$jpeg" "$output" \
     --simplify true \
     --simplify-ratio 0.35 \
     --simplify-error 0.015 \
