@@ -1,1131 +1,696 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#0f766e">
-<title>FisioAR • Realidade Aumentada em Fisioterapia</title>
-<meta name="description" content="Catálogo de exercícios de fisioterapia com AR — visualize no seu espaço, favoritos e histórico de treinos.">
-<link rel="icon" href="data:;base64,iVBORw0KGgo=" />
-
-<!-- AR no dispositivo (preview 3D nos cards + AR nativo) -->
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-<!-- AR por marcador (A-Frame + AR.js) -->
-<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/ar.js@3.4.7/aframe/build/aframe-ar.js"></script>
-
-<style>
-  /* ===== Tema Teal/Verde-Azulado (Saúde & Bem-estar) ===== */
-  :root{
-    --bg:#0a0e12; --bg-2:#0f1419; --paper:#141d26;
-    --text:#e8f4f8; --muted:#8fa9b8;
-    --brand:#0d9488; --brand-2:#14b8a6; --brand-light:#5eead4;
-    --radius:12px; --shadow:0 8px 20px rgba(0,0,0,.32);
-    --border:1px solid rgba(255,255,255,.06);
-    --ok:#10b981; --warn:#f59e0b; --err:#ef4444;
-    --focus: 0 0 0 3px rgba(13,148,136,.3);
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Segoe UI',Roboto,system-ui,Arial,sans-serif;line-height:1.5}
-  a{color:var(--brand-light);text-decoration:none}
-  a:hover{text-decoration:underline}
-  :focus-visible{outline:none; box-shadow:var(--focus)}
-  @media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important}}
-
-  /* ===== LAYOUT: Sidebar + Main ===== */
-  body{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
-  @media (max-width:768px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
-
-  /* ===== SIDEBAR ===== */
-  .sidebar{background:linear-gradient(135deg, rgba(15,20,25,.95) 0%, rgba(20,30,40,.95) 100%);border-right:var(--border);padding:1.5rem 1rem;display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:0;height:100vh;overflow-y:auto}
-  @media (max-width:768px){
-    .sidebar{grid-column:1;grid-row:1;height:auto;border-right:none;border-bottom:var(--border);padding:1rem;flex-direction:row;align-items:center;justify-content:space-between;overflow-x:auto}
-  }
-
-  .logo{font-size:1.4rem;font-weight:800;color:var(--text);display:flex;align-items:center;gap:.5rem;letter-spacing:-.5px}
-  .logo .icon{font-size:1.8rem}
-  .logo b{color:var(--brand-light)}
-
-  .nav-section{display:flex;flex-direction:column;gap:.8rem}
-  .nav-section-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.3rem}
-
-  .nav-btn{display:flex;align-items:center;gap:.6rem;padding:.7rem .8rem;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer;font-size:.95rem;transition:all .2s ease;text-align:left;width:100%;font-weight:500}
-  .nav-btn:hover{background:rgba(13,148,136,.12);border-color:rgba(13,148,136,.2)}
-  .nav-btn.active{background:rgba(13,148,136,.2);border-color:var(--brand);color:var(--brand-light)}
-  .nav-btn .icon{font-size:1.2rem;min-width:24px}
-
-  @media (max-width:768px){
-    .sidebar{flex-direction:row;gap:.5rem}
-    .nav-section{flex-direction:row;gap:.3rem}
-    .nav-section-title{display:none}
-    .nav-btn{padding:.5rem .6rem;font-size:.85rem;gap:.3rem}
-    .nav-btn .label{display:none}
-  }
-
-  /* ===== MAIN CONTENT ===== */
-  .main{grid-column:2;grid-row:1;overflow-y:auto;background:var(--bg)}
-  @media (max-width:768px){.main{grid-column:1;grid-row:2}}
-
-  .header{background:linear-gradient(135deg, rgba(13,148,136,.1) 0%, rgba(20,184,166,.05) 100%);border-bottom:var(--border);padding:2rem 2rem;position:sticky;top:0;z-index:50}
-  @media (max-width:768px){.header{padding:1.5rem 1rem}}
-
-  .header h1{margin:0;font-size:2rem;font-weight:700;background:linear-gradient(135deg, var(--text) 0%, var(--brand-light) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .header p{margin:.5rem 0 0;color:var(--muted);font-size:.95rem}
-
-  /* ===== CONTENT SECTIONS ===== */
-  .content{padding:2rem;display:none}
-  .content.active{display:block;animation:fadeIn .3s ease}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-  @media (max-width:768px){.content{padding:1.5rem 1rem}}
-
-  /* ===== FILTROS ===== */
-  .filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:2rem}
-  @media (max-width:1024px){.filters{grid-template-columns:1fr 1fr}}
-  @media (max-width:640px){.filters{grid-template-columns:1fr}}
-
-  input,select{background:#111a24;border:var(--border);color:var(--text);padding:.6rem .8rem;border-radius:10px;font-size:.95rem;transition:all .2s ease;width:100%}
-  input:focus,select:focus{background:#1a2635;border-color:var(--brand);outline:none;box-shadow:0 0 0 2px rgba(13,148,136,.15)}
-  input::placeholder{color:#6b7f8f}
-
-  /* ===== GRID DE EXERCÍCIOS ===== */
-  .exercises-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:1.5rem}
-  @media (max-width:768px){.exercises-grid{grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));gap:1rem}}
-  @media (max-width:480px){.exercises-grid{grid-template-columns:1fr}}
-
-  /* ===== EXERCISE CARD - Design único ===== */
-  .exercise-card{background:var(--paper);border:var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s ease;display:flex;flex-direction:column;position:relative;height:100%}
-  .exercise-card:hover{transform:translateY(-6px);border-color:rgba(13,148,136,.4);box-shadow:0 16px 32px rgba(13,148,136,.2)}
-
-  .card-header{position:relative;height:200px;background:#000;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .card-header model-viewer{width:100%;height:100%}
-
-  .card-badge{position:absolute;top:10px;right:10px;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
-  .badge{font-size:.7rem;padding:.3rem .6rem;border-radius:20px;font-weight:600;border:1px solid rgba(255,255,255,.2)}
-  .badge.dif-ini{background:rgba(16,185,129,.2);color:#10b981;border-color:rgba(16,185,129,.4)}
-  .badge.dif-int{background:rgba(251,191,36,.2);color:#f59e0b;border-color:rgba(251,191,36,.4)}
-  .badge.dif-ava{background:rgba(239,77,109,.2);color:#ef4d6d;border-color:rgba(239,77,109,.4)}
-
-  .card-content{padding:1.2rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
-
-  .card-title{font-size:1.1rem;font-weight:700;color:var(--text);margin:0}
-  .card-desc{font-size:.85rem;color:var(--muted);line-height:1.5;margin:0}
-  .card-meta{display:flex;gap:.8rem;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
-  .card-meta span{display:flex;align-items:center;gap:.3rem}
-
-  .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:auto}
-  .btn{padding:.5rem .8rem;border-radius:8px;border:var(--border);background:#1a2635;color:var(--text);cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s ease;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;white-space:nowrap}
-  .btn:hover{background:#22303d;border-color:rgba(13,148,136,.3)}
-  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-  .btn.primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
-  .btn.ghost{background:transparent;border:none}
-  .btn.ghost:hover{background:rgba(13,148,136,.1)}
-  .btn.fav{padding:.4rem;width:40px;height:40px}
-
-  .detail-section{background:var(--paper);border:var(--border);border-radius:10px;padding:1rem;display:grid;gap:.45rem}
-  .detail-section h3{margin:0;color:var(--brand-light);font-size:.92rem}
-  .detail-section p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.65}
-  .exercise-safety{border-left:3px solid var(--warn);padding:.8rem 1rem;background:rgba(245,158,11,.08);border-radius:8px;color:#fcd34d;font-size:.85rem}
-  @media (max-width:820px){#detailsOverlay .sheet>div:nth-child(2){grid-template-columns:1fr !important}#detMV{min-height:260px !important}}
-
-  /* ===== OVERLAYS ===== */
-  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:100;padding:1rem}
-  .overlay.active{display:grid}
-  .sheet{width:min(1100px,96vw);height:min(88vh,900px);background:var(--bg-2);border:var(--border);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto}
-  @media (max-width:640px){.sheet{height:calc(92vh - env(safe-area-inset-bottom))}}
-
-  .toolbar{display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.8rem 1rem;border-bottom:var(--border)}
-  .controls{display:flex;gap:.5rem;align-items:center;padding:.8rem 1rem;border-top:var(--border);flex-wrap:wrap}
-  .mv{width:100%;height:100%;background:#000}
-
-  /* ===== LISTAS (Favoritos, Histórico) ===== */
-  .list-container{padding:1rem;display:grid;gap:.8rem;overflow-y:auto}
-  .list-item{display:grid;grid-template-columns:1fr auto;gap:1rem;background:var(--paper);border:var(--border);border-radius:10px;padding:1rem;transition:all .2s ease;align-items:start}
-  .list-item:hover{border-color:rgba(13,148,136,.3);background:#22303d}
-  .list-item-info h3{margin:0 0 .3rem;font-size:.95rem;color:var(--text)}
-  .list-item-info p{margin:0;font-size:.85rem;color:var(--muted)}
-  .list-item-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
-
-  /* ===== EMPTY STATE ===== */
-  .empty-state{text-align:center;padding:3rem 1rem;color:var(--muted)}
-  .empty-state-icon{font-size:3rem;margin-bottom:1rem}
-  .empty-state p{margin:0;font-size:.95rem}
-
-  /* ===== STATS CARDS ===== */
-  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1.5rem;margin-bottom:2rem}
-  .stat-card{background:var(--paper);border:var(--border);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.8rem}
-  .stat-card:hover{border-color:rgba(13,148,136,.3);box-shadow:0 8px 16px rgba(13,148,136,.1)}
-  .stat-label{font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
-  .stat-value{font-size:2.5rem;font-weight:700;color:var(--brand-light)}
-  .stat-change{font-size:.8rem;color:var(--ok);display:flex;align-items:center;gap:.3rem}
-
-  /* ===== CHARTS ===== */
-  .charts-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));gap:1.5rem;margin-bottom:2rem}
-  .chart-card{background:var(--paper);border:var(--border);border-radius:var(--radius);padding:1.5rem}
-  .chart-title{font-size:1rem;font-weight:700;color:var(--text);margin:0 0 1rem}
-  .chart-container{width:100%;height:300px;display:flex;align-items:flex-end;gap:.5rem;justify-content:space-around}
-  .chart-bar{flex:1;background:linear-gradient(180deg, var(--brand-light) 0%, var(--brand) 100%);border-radius:8px 8px 0 0;position:relative;min-height:20px;transition:all .3s ease;cursor:pointer}
-  .chart-bar:hover{opacity:.8;transform:scaleY(1.05)}
-  .chart-bar-label{position:absolute;bottom:-25px;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--muted);white-space:nowrap}
-  .chart-bar-value{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--brand-light)}
-
-  /* ===== HEATMAP ===== */
-  .heatmap-grid{display:grid;grid-template-columns:repeat(7, 1fr);gap:.5rem;margin-top:1rem}
-  .heatmap-cell{aspect-ratio:1;border-radius:6px;background:rgba(13,148,136,.1);border:1px solid rgba(13,148,136,.2);display:flex;align-items:center;justify-content:center;font-size:.7rem;color:var(--muted);transition:all .2s ease}
-  .heatmap-cell:hover{transform:scale(1.1);box-shadow:0 4px 12px rgba(13,148,136,.2)}
-  .heatmap-cell.active-0{background:rgba(13,148,136,.15)}
-  .heatmap-cell.active-1{background:rgba(13,148,136,.3)}
-  .heatmap-cell.active-2{background:rgba(13,148,136,.5)}
-  .heatmap-cell.active-3{background:var(--brand);color:var(--text)}
-
-  /* ===== TOP EXERCISES ===== */
-  .top-exercises{display:grid;gap:.8rem}
-  .exercise-row{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;background:var(--paper);border:var(--border);border-radius:10px;padding:1rem;transition:all .2s ease}
-  .exercise-row:hover{border-color:rgba(13,148,136,.3);background:#22303d}
-  .exercise-name{font-weight:600;color:var(--text)}
-  .exercise-count{font-size:.9rem;color:var(--muted)}
-  .progress-bar{width:100px;height:6px;background:rgba(13,148,136,.2);border-radius:3px;overflow:hidden}
-  .progress-fill{height:100%;background:linear-gradient(90deg, var(--brand) 0%, var(--brand-light) 100%);border-radius:3px}
-
-  /* ===== FOOTER ===== */
-  footer{padding:1.5rem 2rem;border-top:var(--border);text-align:center;color:var(--muted);font-size:.85rem}
-  @media (max-width:768px){footer{padding:1rem}}
-
-  /* ===== SCROLLBAR ===== */
-  ::-webkit-scrollbar{width:8px}
-  ::-webkit-scrollbar-track{background:transparent}
-  ::-webkit-scrollbar-thumb{background:rgba(13,148,136,.3);border-radius:4px}
-  ::-webkit-scrollbar-thumb:hover{background:rgba(13,148,136,.5)}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="FisioAR — biblioteca visual de exercícios com orientação de movimento, modelos 3D e realidade aumentada.">
+  <title>FisioAR — Movimento com orientação</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#07101d;
+      --bg2:#0b1727;
+      --panel:#101f32;
+      --panel2:#14263b;
+      --line:rgba(174,205,231,.12);
+      --text:#eff7ff;
+      --muted:#91a7bd;
+      --muted2:#6e849b;
+      --cyan:#39d7d0;
+      --lime:#c7f36b;
+      --violet:#9c8cff;
+      --orange:#ffb56b;
+      --danger:#ff8585;
+      --shadow:0 24px 70px rgba(0,0,0,.34);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,rgba(39,118,154,.17),transparent 34%),radial-gradient(ellipse at 0% 25%,rgba(89,71,160,.13),transparent 32%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;line-height:1.55}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:3px solid rgba(57,215,208,.75);outline-offset:3px}
+    .app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+    .sidebar{height:100vh;position:sticky;top:0;padding:26px 18px;border-right:1px solid var(--line);background:rgba(7,16,29,.76);backdrop-filter:blur(18px);display:flex;flex-direction:column;z-index:20}
+    .brand{display:flex;align-items:center;gap:12px;padding:6px 10px 30px}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#8df2a1);display:grid;place-items:center;color:#06151d;font-size:23px;font-weight:900;box-shadow:0 8px 28px rgba(57,215,208,.22)}
+    .brand-name{font:800 20px Manrope,sans-serif;letter-spacing:-.8px}
+    .brand-name span{color:var(--cyan)}
+    .brand-sub{font-size:10px;color:var(--muted2);letter-spacing:1.7px;text-transform:uppercase;margin-top:1px}
+    .nav-label{padding:0 12px 10px;color:var(--muted2);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:800}
+    .nav{display:grid;gap:7px}
+    .nav-btn{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:13px;padding:12px 13px;display:flex;align-items:center;gap:12px;text-align:left;font-size:13px;font-weight:700;transition:.2s}
+    .nav-btn:hover{background:rgba(255,255,255,.045);color:var(--text)}
+    .nav-btn.active{background:linear-gradient(100deg,rgba(57,215,208,.15),rgba(156,140,255,.08));border-color:rgba(57,215,208,.22);color:var(--cyan)}
+    .nav-icon{width:22px;text-align:center;font-size:17px}
+    .sidebar-bottom{margin-top:auto}
+    .side-tip{padding:15px;border:1px solid rgba(199,243,107,.18);border-radius:17px;background:linear-gradient(145deg,rgba(199,243,107,.09),rgba(57,215,208,.035))}
+    .side-tip strong{display:block;font:700 12px Manrope;margin-bottom:5px;color:var(--lime)}
+    .side-tip p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}
+    .side-version{margin:14px 8px 0;font-size:10px;color:var(--muted2)}
+    .main{min-width:0;padding:0 38px 42px}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}
+    .breadcrumb{font-size:12px;color:var(--muted)}
+    .breadcrumb b{color:var(--text);font-weight:700}
+    .top-actions{display:flex;align-items:center;gap:9px}
+    .status-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:11px}
+    .status-dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px rgba(199,243,107,.6)}
+    .hero{position:relative;overflow:hidden;margin:27px 0 26px;min-height:225px;border:1px solid rgba(117,217,222,.18);border-radius:26px;padding:32px 35px;background:linear-gradient(110deg,rgba(14,39,57,.98) 0%,rgba(19,37,62,.92) 56%,rgba(50,46,91,.84) 100%);box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;width:360px;height:360px;right:5%;top:-210px;border-radius:50%;background:radial-gradient(circle,rgba(57,215,208,.3),rgba(57,215,208,0) 68%);pointer-events:none}
+    .hero:after{content:"";position:absolute;width:270px;height:270px;right:21%;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(156,140,255,.26),rgba(156,140,255,0) 70%);pointer-events:none}
+    .hero-content{position:relative;z-index:1;max-width:690px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+    .eyebrow:before{content:"";width:21px;height:2px;background:var(--cyan);border-radius:4px}
+    .hero h1{font:800 clamp(27px,3.2vw,43px)/1.12 Manrope,sans-serif;letter-spacing:-1.7px;margin:15px 0 10px;max-width:680px}
+    .hero h1 span{color:var(--lime)}
+    .hero p{max-width:590px;color:#b0c5d9;font-size:13px;margin:0;line-height:1.7}
+    .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+    .hero-stat{padding:8px 12px;border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.045);border-radius:11px;font-size:11px;color:#d4e4f2}
+    .hero-stat strong{color:var(--lime);font-weight:800;margin-right:4px}
+    .hero-orb{position:absolute;right:7%;top:48px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(57,215,208,.23);box-shadow:0 0 0 22px rgba(57,215,208,.025),0 0 0 48px rgba(57,215,208,.018),inset 0 0 45px rgba(57,215,208,.08);display:grid;place-items:center;color:rgba(57,215,208,.65);font-size:68px;transform:rotate(-12deg)}
+    .section{display:none;animation:appear .25s ease}
+    .section.active{display:block}
+    @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:30px 0 17px}
+    .section-kicker{font-size:10px;letter-spacing:1.8px;color:var(--cyan);text-transform:uppercase;font-weight:800}
+    .section-heading h2{font:800 22px Manrope,sans-serif;margin:4px 0 0;letter-spacing:-.7px}
+    .section-heading p{font-size:12px;color:var(--muted);margin:4px 0 0}
+    .result-count{font-size:11px;color:var(--muted);white-space:nowrap}
+    .filter-panel{display:grid;grid-template-columns:minmax(220px,1.6fr) minmax(155px,.8fr) minmax(165px,.9fr) auto;gap:10px;padding:13px;border:1px solid var(--line);border-radius:18px;background:rgba(16,31,50,.76);margin-bottom:20px}
+    .field{position:relative;min-width:0}
+    .field input,.field select{width:100%;height:44px;border-radius:11px;border:1px solid rgba(174,205,231,.12);background:#0b1929;color:var(--text);padding:0 13px;font-size:12px;outline:none}
+    .field input{padding-left:38px}
+    .field input::placeholder{color:#6e849b}
+    .field input:focus,.field select:focus{border-color:rgba(57,215,208,.6);box-shadow:0 0 0 3px rgba(57,215,208,.08)}
+    .search-icon{position:absolute;left:13px;top:11px;color:var(--muted2);font-size:15px}
+    .clear-btn{height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:11px;font-weight:700}
+    .clear-btn:hover{color:var(--text);border-color:rgba(57,215,208,.4)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+    .chip{border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--muted);border-radius:99px;padding:7px 12px;font-size:10px;font-weight:700}
+    .chip.active,.chip:hover{color:var(--cyan);border-color:rgba(57,215,208,.32);background:rgba(57,215,208,.08)}
+    .exercise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .exercise-card{position:relative;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,rgba(19,37,58,.98),rgba(12,25,41,.98));transition:transform .22s,border-color .22s,box-shadow .22s;display:flex;flex-direction:column}
+    .exercise-card:hover{transform:translateY(-5px);border-color:rgba(57,215,208,.32);box-shadow:0 20px 40px rgba(0,0,0,.24)}
+    .card-visual{height:190px;position:relative;background:radial-gradient(ellipse at 50% 65%,rgba(57,215,208,.12),transparent 54%),linear-gradient(135deg,#0a1c2c,#172540 55%,#1d2444);overflow:hidden}
+    .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 64%,rgba(8,17,31,.52))}
+    .card-visual model-viewer{height:100%;width:100%;--poster-color:transparent;background:transparent}
+    .visual-hint{position:absolute;left:13px;bottom:10px;z-index:2;font-size:9px;letter-spacing:.5px;color:#b8d4e4;background:rgba(5,15,26,.58);border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:5px 9px;pointer-events:none}
+    .card-number{position:absolute;left:14px;top:13px;z-index:2;color:rgba(229,246,255,.74);font:800 11px Manrope;letter-spacing:1.3px}
+    .fav-btn{position:absolute;right:12px;top:12px;z-index:3;width:34px;height:34px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:rgba(5,15,26,.56);color:#d3e2ef;display:grid;place-items:center;font-size:16px;backdrop-filter:blur(8px)}
+    .fav-btn.active{color:#ff91b1;border-color:rgba(255,145,177,.35);background:rgba(139,38,78,.3)}
+    .card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .card-tags{display:flex;gap:6px;flex-wrap:wrap}
+    .tag{font-size:9px;text-transform:uppercase;letter-spacing:.8px;font-weight:800;border-radius:99px;padding:5px 8px;border:1px solid transparent}
+    .tag.beginner{color:#c7f36b;background:rgba(199,243,107,.09);border-color:rgba(199,243,107,.2)}
+    .tag.intermediate{color:#ffc47c;background:rgba(255,181,107,.09);border-color:rgba(255,181,107,.2)}
+    .tag.advanced{color:#ff9baf;background:rgba(255,133,133,.09);border-color:rgba(255,133,133,.2)}
+    .tag.group{color:#9edce8;background:rgba(57,215,208,.07);border-color:rgba(57,215,208,.15)}
+    .card-title{font:800 17px Manrope,sans-serif;letter-spacing:-.45px;margin:0}
+    .card-desc{margin:0;color:var(--muted);font-size:11px;line-height:1.65;min-height:37px}
+    .card-focus{display:flex;gap:6px;align-items:flex-start;color:#c5d6e5;font-size:10px;line-height:1.5}
+    .card-focus span{color:var(--cyan);font-size:13px;line-height:1}
+    .card-footer{display:flex;gap:8px;margin-top:auto;padding-top:5px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;gap:7px;border-radius:11px;padding:10px 13px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:#dbeaf6;font-size:10px;font-weight:800;transition:.2s}
+    .btn:hover{border-color:rgba(57,215,208,.4);background:rgba(57,215,208,.07)}
+    .btn-primary{background:linear-gradient(110deg,#39cfc8,#84e3c0);border-color:transparent;color:#06202a}
+    .btn-primary:hover{background:linear-gradient(110deg,#64e7dc,#b4f5a1);color:#06202a}
+    .card-footer .btn{flex:1}
+    .empty{padding:55px 20px;text-align:center;border:1px dashed rgba(174,205,231,.2);border-radius:19px;color:var(--muted)}
+    .empty-icon{font-size:33px;margin-bottom:10px}
+    .empty h3{color:var(--text);font:700 16px Manrope;margin:0 0 5px}
+    .empty p{font-size:12px;margin:0}
+    .list-grid{display:grid;gap:10px}
+    .list-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 17px;background:rgba(16,31,50,.8);border:1px solid var(--line);border-radius:15px}
+    .list-item h3{font:700 13px Manrope;margin:0 0 4px}
+    .list-item p{margin:0;color:var(--muted);font-size:11px}
+    .list-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+    .stat-card{padding:19px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(19,38,60,.94),rgba(12,25,42,.94))}
+    .stat-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800}
+    .stat-value{font:800 32px Manrope;letter-spacing:-1px;margin-top:9px;color:var(--cyan)}
+    .stat-note{color:var(--muted2);font-size:10px;margin-top:2px}
+    .about-card{padding:25px;border:1px solid var(--line);border-radius:20px;background:rgba(16,31,50,.76);max-width:850px}
+    .about-card h3{font:800 17px Manrope;margin:0 0 8px;color:var(--cyan)}
+    .about-card p,.about-card li{color:var(--muted);font-size:12px;line-height:1.8}
+    .notice{margin-top:20px;padding:14px 16px;border:1px solid rgba(255,181,107,.2);border-left:3px solid var(--orange);border-radius:12px;background:rgba(255,181,107,.06);color:#f1c797;font-size:11px;line-height:1.7}
+    .overlay{position:fixed;inset:0;background:rgba(1,7,14,.82);backdrop-filter:blur(12px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+    .overlay.open{display:flex}
+    .modal{width:min(1120px,100%);max-height:min(92vh,920px);overflow:hidden;border:1px solid rgba(174,205,231,.17);border-radius:24px;background:#0b1727;box-shadow:0 35px 100px rgba(0,0,0,.55);display:flex;flex-direction:column}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 21px;border-bottom:1px solid var(--line)}
+    .modal-head small{font-size:9px;letter-spacing:1.6px;color:var(--cyan);font-weight:800;text-transform:uppercase}
+    .modal-head h2{font:800 19px Manrope;margin:3px 0 0}
+    .icon-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);font-size:18px}
+    .modal-content{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr);gap:0;overflow:auto;min-height:0}
+    .model-column{padding:19px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+    .model-stage{height:370px;min-height:260px;border-radius:17px;overflow:hidden;position:relative;background:radial-gradient(ellipse at 50% 65%,rgba(57,215,208,.15),transparent 58%),linear-gradient(135deg,#081a2b,#20264b)}
+    .model-stage model-viewer{width:100%;height:100%;background:transparent}
+    .stage-label{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(5,15,26,.67);border:1px solid rgba(255,255,255,.12);font-size:9px;color:#bcd5e6;pointer-events:none}
+    .model-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .model-actions .btn{flex:1}
+    .model-hint{font-size:10px;color:var(--muted);margin:0;line-height:1.6}
+    .detail-column{padding:20px;overflow:auto}
+    .detail-intro{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+    .detail-section{padding:14px 0;border-bottom:1px solid var(--line)}
+    .detail-section:last-of-type{border-bottom:0}
+    .detail-section h3{display:flex;align-items:center;gap:8px;font:800 12px Manrope;margin:0 0 6px;color:#e7f3fc}
+    .detail-section h3 span{width:23px;height:23px;border-radius:8px;display:grid;place-items:center;background:rgba(57,215,208,.1);color:var(--cyan);font-size:11px}
+    .detail-section p{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
+    .safety-note{margin:14px 0 4px;padding:12px 13px;border:1px solid rgba(255,181,107,.18);border-radius:12px;background:rgba(255,181,107,.055);color:#e9c294;font-size:10px;line-height:1.7}
+    .footer{margin-top:35px;padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted2);font-size:10px}
+    @media(max-width:1200px){.exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-orb{right:4%;opacity:.55}}
+    @media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{height:auto;position:sticky;top:0;padding:10px 14px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.brand-mark{width:36px;height:36px}.brand-name{font-size:17px}.brand-sub,.nav-label,.sidebar-bottom{display:none}.nav{display:flex;gap:4px}.nav-btn{padding:9px 10px;font-size:0;gap:0}.nav-icon{font-size:17px}.main{padding:0 22px 30px}.topbar{height:57px}.hero{margin-top:20px}.hero-orb{right:3%;width:130px;height:130px;font-size:45px}}
+    @media(max-width:680px){.main{padding:0 14px 25px}.topbar{height:50px}.status-pill{font-size:0;padding:8px}.hero{padding:23px 21px;min-height:215px;border-radius:20px}.hero h1{font-size:29px;max-width:440px}.hero p{font-size:11px;max-width:390px}.hero-orb{opacity:.18;right:-20px;top:40px}.section-heading{align-items:flex-start;flex-direction:column;gap:5px}.filter-panel{grid-template-columns:1fr 1fr}.field.search{grid-column:1/-1}.clear-btn{grid-column:1/-1}.exercise-grid{grid-template-columns:1fr}.card-visual{height:215px}.stats-grid{grid-template-columns:1fr 1fr}.modal{max-height:94vh;border-radius:18px}.modal-content{grid-template-columns:1fr}.model-column{border-right:0;border-bottom:1px solid var(--line);padding:13px}.model-stage{height:245px;min-height:220px}.detail-column{padding:14px 17px}.footer{flex-direction:column}.list-item{align-items:flex-start;flex-direction:column}.list-actions{width:100%}.list-actions .btn{flex:1}}
+    @media(max-width:390px){.nav-btn{padding:8px}.brand-name{font-size:15px}.brand-mark{width:32px;height:32px}.hero h1{font-size:26px}.filter-panel{grid-template-columns:1fr}.field.search,.clear-btn{grid-column:auto}.stats-grid{gap:8px}.stat-card{padding:13px}.stat-value{font-size:26px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
 </head>
 <body>
-  <!-- SIDEBAR -->
+<div class="app">
   <aside class="sidebar">
-    <div class="logo">
-      <span class="icon">💪</span>
-      <div><b>Fisio</b>AR</div>
+    <a class="brand" href="#" aria-label="FisioAR início">
+      <div class="brand-mark">✳</div>
+      <div><div class="brand-name">Fisio<span>AR</span></div><div class="brand-sub">Movimento inteligente</div></div>
+    </a>
+    <div>
+      <div class="nav-label">Biblioteca</div>
+      <nav class="nav" aria-label="Navegação principal">
+        <button class="nav-btn active" data-section="catalog"><span class="nav-icon">▦</span>Catálogo</button>
+        <button class="nav-btn" data-section="favorites"><span class="nav-icon">♡</span>Favoritos</button>
+        <button class="nav-btn" data-section="history"><span class="nav-icon">◷</span>Histórico</button>
+        <button class="nav-btn" data-section="progress"><span class="nav-icon">↗</span>Atividade</button>
+        <button class="nav-btn" data-section="about"><span class="nav-icon">ⓘ</span>Sobre</button>
+      </nav>
     </div>
-
-    <nav class="nav-section">
-      <div class="nav-section-title">Menu</div>
-      <button class="nav-btn active" data-section="catalog">
-        <span class="icon">📋</span>
-        <span class="label">Catálogo</span>
-      </button>
-      <button class="nav-btn" data-section="favorites">
-        <span class="icon">❤️</span>
-        <span class="label">Favoritos</span>
-      </button>
-      <button class="nav-btn" data-section="history">
-        <span class="icon">📜</span>
-        <span class="label">Histórico</span>
-      </button>
-    </nav>
-
-    <nav class="nav-section" style="margin-top:auto">
-      <div class="nav-section-title">Info</div>
-      <button class="nav-btn" data-section="about">
-        <span class="icon">ℹ️</span>
-        <span class="label">Sobre</span>
-      </button>
-    </nav>
-
-    <nav class="nav-section" style="border-top:var(--border);padding-top:1rem">
-      <div class="nav-section-title">Analytics</div>
-      <button class="nav-btn" data-section="progress">
-        <span class="icon">📊</span>
-        <span class="label">Progresso</span>
-      </button>
-    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-tip"><strong>Movimento com consciência</strong><p>Use os modelos como referência visual. A execução e a dose devem respeitar a avaliação e os objetivos de cada pessoa.</p></div>
+      <div class="side-version">FisioAR · versão 2.0 visual</div>
+    </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <main class="main">
-    <!-- HEADER -->
-    <div class="header">
-      <h1 id="sectionTitle">Catálogo de Exercícios</h1>
-      <p id="sectionDesc">Explore exercícios de fisioterapia em Realidade Aumentada</p>
-    </div>
+    <header class="topbar">
+      <div class="breadcrumb">FisioAR <span style="color:#55718a">/</span> <b id="breadcrumbCurrent">Biblioteca de movimentos</b></div>
+      <div class="top-actions"><div class="status-pill"><span class="status-dot"></span> Modelos 3D disponíveis</div></div>
+    </header>
 
-    <!-- CATALOG SECTION -->
-    <section class="content active" id="catalog">
-      <div class="filters">
-        <input id="q" placeholder="Buscar exercício…" aria-label="Busca"/>
-        <select id="dificuldade" aria-label="Dificuldade">
-          <option value="">Todas dificuldades</option><option>Iniciante</option><option>Intermediário</option><option>Avançado</option>
-        </select>
-        <select id="grupo" aria-label="Grupo muscular">
-          <option value="">Todos grupos</option><option>Pernas</option><option>Abdômen</option><option>Braços</option><option>Corpo inteiro</option>
-        </select>
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <div class="eyebrow">Fisioterapia · movimento · tecnologia</div>
+        <h1>Conheça o movimento.<br><span>Entenda como executar.</span></h1>
+        <p>Explore exercícios com modelos 3D, instruções por etapas e adaptações. Uma biblioteca visual para apoiar a educação em movimento.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong id="heroExerciseCount">13</strong> movimentos</div>
+          <div class="hero-stat"><strong>3D</strong> interativo</div>
+          <div class="hero-stat"><strong>AR</strong> compatível*</div>
+        </div>
       </div>
-      <div id="catalogGrid" class="exercises-grid"></div>
+      <div class="hero-orb" aria-hidden="true">✳</div>
     </section>
 
-    <!-- FAVORITES SECTION -->
-    <section class="content" id="favorites">
-      <div id="favList" class="list-container"></div>
+    <section class="section active" id="catalog">
+      <div class="section-heading">
+        <div><div class="section-kicker">Biblioteca de exercícios</div><h2>Encontre seu próximo movimento</h2><p>Pesquise por nome, grupo muscular ou nível de dificuldade.</p></div>
+        <div class="result-count" id="resultCount">13 movimentos</div>
+      </div>
+      <div class="filter-panel">
+        <label class="field search"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Buscar exercício ou músculo..." aria-label="Buscar exercício"></label>
+        <label class="field"><select id="difficultyFilter" aria-label="Filtrar por dificuldade"><option value="">Todos os níveis</option><option value="Iniciante">Iniciante</option><option value="Intermediário">Intermediário</option><option value="Avançado">Avançado</option></select></label>
+        <label class="field"><select id="groupFilter" aria-label="Filtrar por grupo"><option value="">Todos os grupos</option><option value="Membros inferiores">Membros inferiores</option><option value="Core">Core e abdômen</option><option value="Membros superiores">Membros superiores</option><option value="Corpo inteiro">Corpo inteiro</option></select></label>
+        <button class="clear-btn" id="clearFilters">Limpar filtros ↺</button>
+      </div>
+      <div class="chips" id="quickFilters">
+        <button class="chip active" data-group="">Todos</button>
+        <button class="chip" data-group="Membros inferiores">Membros inferiores</button>
+        <button class="chip" data-group="Core">Core</button>
+        <button class="chip" data-group="Membros superiores">Membros superiores</button>
+        <button class="chip" data-group="Corpo inteiro">Corpo inteiro</button>
+      </div>
+      <div class="exercise-grid" id="exerciseGrid" aria-live="polite"></div>
     </section>
 
-    <!-- HISTORY SECTION -->
-    <section class="content" id="history">
-      <div id="histList" class="list-container"></div>
+    <section class="section" id="favorites">
+      <div class="section-heading"><div><div class="section-kicker">Acesso rápido</div><h2>Seus favoritos</h2><p>Movimentos que você marcou para consultar depois.</p></div></div>
+      <div class="list-grid" id="favoriteList"></div>
     </section>
 
-    <!-- PROGRESS SECTION -->
-    <section class="content" id="progress">
-      <div style="max-width:1400px;margin:0 auto">
-        <!-- STATS CARDS -->
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Total de Exercícios</div>
-            <div class="stat-value" id="totalExercises">0</div>
-            <div class="stat-change">📈 Completos</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Favoritos</div>
-            <div class="stat-value" id="totalFavorites">0</div>
-            <div class="stat-change">❤️ Marcados</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Dias Ativos</div>
-            <div class="stat-value" id="activeDays">0</div>
-            <div class="stat-change">🔥 Sequência</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Tempo Total</div>
-            <div class="stat-value" id="totalTime">0h</div>
-            <div class="stat-change">⏱️ Dedicado</div>
-          </div>
-        </div>
+    <section class="section" id="history">
+      <div class="section-heading"><div><div class="section-kicker">Sua atividade</div><h2>Histórico recente</h2><p>Exercícios cujas orientações ou modelos você abriu neste dispositivo.</p></div><button class="clear-btn" id="clearHistory">Limpar histórico</button></div>
+      <div class="list-grid" id="historyList"></div>
+    </section>
 
-        <!-- CHARTS -->
-        <div class="charts-grid">
-          <div class="chart-card">
-            <h3 class="chart-title">Exercícios por Dificuldade</h3>
-            <div class="chart-container" id="difficultyChart"></div>
-          </div>
-          <div class="chart-card">
-            <h3 class="chart-title">Exercícios por Grupo Muscular</h3>
-            <div class="chart-container" id="groupChart"></div>
-          </div>
-        </div>
+    <section class="section" id="progress">
+      <div class="section-heading"><div><div class="section-kicker">Visão geral</div><h2>Atividade na biblioteca</h2><p>Estatísticas de consulta salvas somente neste navegador.</p></div></div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-label">Visualizações</div><div class="stat-value" id="statViews">0</div><div class="stat-note">Orientações e modelos abertos</div></div>
+        <div class="stat-card"><div class="stat-label">Movimentos vistos</div><div class="stat-value" id="statUnique">0</div><div class="stat-note">Exercícios diferentes</div></div>
+        <div class="stat-card"><div class="stat-label">Favoritos</div><div class="stat-value" id="statFavorites">0</div><div class="stat-note">Itens salvos neste navegador</div></div>
+        <div class="stat-card"><div class="stat-label">Dias de consulta</div><div class="stat-value" id="statDays">0</div><div class="stat-note">Dias com ao menos uma consulta</div></div>
+      </div>
+      <div class="about-card"><h3>Como interpretar</h3><p>Os indicadores medem o uso da biblioteca, não a realização de sessões, a qualidade da execução ou a evolução clínica. O FisioAR não monitora o corpo e não confirma se um exercício foi executado corretamente.</p></div>
+    </section>
 
-        <!-- HEATMAP -->
-        <div class="chart-card">
-          <h3 class="chart-title">Atividade Semanal (Últimos 7 dias)</h3>
-          <div class="heatmap-grid" id="heatmap"></div>
-        </div>
-
-        <!-- TOP EXERCISES -->
-        <div class="chart-card" style="margin-top:1.5rem">
-          <h3 class="chart-title">Exercícios Mais Visualizados</h3>
-          <div class="top-exercises" id="topExercises"></div>
-        </div>
+    <section class="section" id="about">
+      <div class="section-heading"><div><div class="section-kicker">Sobre a plataforma</div><h2>Visualização que aproxima conhecimento e movimento</h2><p>Uma biblioteca web com modelos 3D e orientações educativas.</p></div></div>
+      <div class="about-card">
+        <h3>O que é o FisioAR?</h3>
+        <p>O FisioAR apresenta exercícios funcionais e de fortalecimento por meio de modelos tridimensionais que podem ser observados de diferentes ângulos. As fichas descrevem posição inicial, execução, respiração, erros frequentes e opções de adaptação.</p>
+        <h3 style="margin-top:25px">Como usar</h3>
+        <ol><li>Pesquise ou filtre o movimento que deseja conhecer.</li><li>Abra <b>Ver orientação</b> para ler as instruções e observar o modelo 3D.</li><li>Gire o modelo com o mouse ou toque na tela.</li><li>Em dispositivo compatível, use a opção de realidade aumentada do visualizador.</li><li>Converse com um fisioterapeuta ou profissional habilitado para adaptar o exercício à sua condição.</li></ol>
+        <div class="notice"><b>Importante:</b> FisioAR é uma ferramenta educativa e demonstrativa. Não realiza avaliação física, diagnóstico, prescrição individual ou correção automática da postura. Exercícios, amplitude, carga, repetições e progressão devem ser definidos conforme a pessoa, seus sintomas e a orientação de profissional habilitado. Interrompa a atividade e procure orientação diante de dor aguda, tontura, falta de ar incomum ou piora importante dos sintomas.</div>
       </div>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section class="content" id="about">
-      <div style="max-width:800px;margin:0 auto">
-        <h2 style="color:var(--brand-light);margin-top:0">Sobre FisioAR</h2>
-        <p style="color:var(--muted);line-height:1.8">FisioAR é uma aplicação inovadora de Realidade Aumentada desenvolvida para auxiliar profissionais e pacientes de fisioterapia na visualização e execução de exercícios com precisão anatômica.</p>
-        
-        <h3 style="color:var(--brand-light);margin-top:2rem">Recursos</h3>
-        <ul style="color:var(--muted);line-height:1.8">
-          <li>✓ Visualização 3D de 13 exercícios diferentes</li>
-          <li>✓ Realidade Aumentada para visualizar no seu espaço</li>
-          <li>✓ Favoritos e histórico de treinos</li>
-          <li>✓ Informações detalhadas de cada exercício</li>
-          <li>✓ Classificação por dificuldade e grupo muscular</li>
-          <li>✓ Interface responsiva e intuitiva</li>
-        </ul>
-
-        <h3 style="color:var(--brand-light);margin-top:2rem">Como Usar</h3>
-        <ol style="color:var(--muted);line-height:1.8">
-          <li>Navegue pelo catálogo de exercícios</li>
-          <li>Clique em "Visualizar" para ver o modelo 3D</li>
-          <li>Use "AR" para visualizar no seu espaço com câmera</li>
-          <li>Adicione aos favoritos para acesso rápido</li>
-          <li>Consulte detalhes técnicos de cada movimento</li>
-        </ol>
-
-        <h3 style="color:var(--brand-light);margin-top:2rem">Disclaimer</h3>
-        <p style="font-size:.9rem;color:#f59e0b;background:rgba(245,158,11,.1);padding:1rem;border-radius:10px;border-left:3px solid #f59e0b">
-          ⚠️ Este aplicativo é apenas para fins educacionais e de demonstração no hack to work . Consulte sempre um profissional de saúde qualificado antes de iniciar qualquer programa de exercícios.
-        </p>
-      </div>
-    </section>
-
-    <footer>
-      <p>FisioAR © 2025 • Realidade Aumentada para Fisioterapia</p>
-    </footer>
+    <footer class="footer"><span>FisioAR © 2026 · Tecnologia a favor do movimento humano.</span><span>*A disponibilidade de RA depende do dispositivo, navegador e permissões.</span></footer>
   </main>
+</div>
 
-  <!-- OVERLAY: DETALHES -->
-  <div class="overlay" id="detailsOverlay">
-    <div class="sheet" role="dialog" aria-labelledby="detTitle">
-      <div class="toolbar">
-        <strong id="detTitle">Detalhes do Exercício</strong>
-        <button class="btn ghost" id="closeDetails" aria-label="Fechar">✕</button>
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div><small>Guia do movimento</small><h2 id="detailTitle">Exercício</h2></div>
+      <button class="icon-btn" id="closeDetail" aria-label="Fechar">×</button>
+    </div>
+    <div class="modal-content">
+      <div class="model-column">
+        <div class="model-stage">
+          <model-viewer id="detailModel" src="" alt="Modelo tridimensional do exercício" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" loading="eager"></model-viewer>
+          <div class="stage-label">MODELO 3D · ARRASTE PARA GIRAR</div>
+        </div>
+        <div class="model-actions">
+          <button class="btn btn-primary" id="openAR">◎ Visualizar em AR</button>
+          <button class="btn" id="resetModel">↺ Redefinir visão</button>
+        </div>
+        <p class="model-hint">O modelo ajuda a observar a sequência geral do movimento. Ele não representa avaliação individual nem garante execução correta.</p>
       </div>
-      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;padding:1rem;overflow:auto">
-        <div style="background:#000;border-radius:10px;overflow:hidden;border:var(--border)">
-          <model-viewer id="detMV" src="" alt="Visualizador 3D" camera-controls auto-rotate shadow-intensity="1" style="width:100%;height:100%;min-height:400px"></model-viewer>
-        </div>
-        <div style="display:grid;gap:1rem;align-content:start">
-          <div id="detFaq" style="display:grid;gap:.6rem"></div>
-          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-            <button class="btn primary" id="detAR" style="flex:1">🔍 Abrir AR</button>
-            <a class="btn" id="detSketch" href="#" target="_blank" rel="noopener noreferrer" style="display:none;flex:1">🎨 Ver modelo</a>
-          </div>
-        </div>
+      <div class="detail-column">
+        <div class="detail-intro" id="detailTags"></div>
+        <div id="detailSections"></div>
+        <div class="safety-note" id="detailSafety">Orientação educativa: amplitude, carga e dose devem ser individualizadas. A ficha não substitui avaliação de profissional habilitado.</div>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- OVERLAY: AR DISPOSITIVO -->
-  <div class="overlay" id="mvOverlay">
-    <div class="sheet" role="dialog" aria-labelledby="mvTitle">
-      <div class="toolbar">
-        <strong id="mvTitle">Visualizador 3D</strong>
-        <button class="btn ghost" id="closeMV" aria-label="Fechar">✕</button>
-      </div>
-      <model-viewer id="mv" class="mv" src="" alt="Visualizador 3D" ar ar-modes="scene-viewer quick-look webxr" ar-placement="floor" camera-controls auto-rotate shadow-intensity="1"></model-viewer>
-      <div class="controls">
-        <div style="margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn" id="mvAR">🔍 Abrir AR</button>
-          <button class="btn ghost" id="mvReset">↻ Resetar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- OVERLAY: AR MARCADOR -->
-  <div class="overlay" id="arOverlay">
-    <div class="sheet" role="dialog" aria-labelledby="arTitle">
-      <div class="toolbar">
-        <strong id="arTitle">AR (Marcador)</strong>
-        <button class="btn ghost" id="closeAR" aria-label="Fechar">✕</button>
-      </div>
-      <div id="arMount" style="width:100%;height:100%;background:#000;position:relative"></div>
-      <div class="controls">
-        <div style="margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap">
-          <button class="btn" id="rotL">⬅️ Girar</button>
-          <button class="btn" id="rotR">➡️ Girar</button>
-          <button class="btn" id="scalePlus">🔍+ Zoom</button>
-          <button class="btn" id="scaleMinus">🔍- Zoom</button>
-          <button class="btn" id="snapshotBtn">📸 Capturar</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    /* ===========================
-       DADOS DO CATÁLOGO
-    =========================== */
-    const CATALOG = [
-      {
-        id: 'back-squat',
-		nome: 'Back Squat',
-		dificuldade: 'Intermediário',
-		grupo: 'Pernas',
-		desc: 'Agachamento com barra nas costas. Excelente para fortalecer pernas e glúteos.',
-		urlGLB: 'model/BackSquat.glb',
-		urlUSDC: 'model/BackSquat.usdc',
-		urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=back+squat&type=Motion%2CMotionPack',
-		series: 3,
-		repeticoes: 12,
-		descanso: '90s'
-      },
-      {
-        id: 'bicycle-crunch',
-		nome: 'Bicycle Crunch',
-		dificuldade: 'Iniciante',
-		grupo: 'Abdômen',
-		desc: 'Movimento de bicicleta deitado. Trabalha abdômen e oblíquos.',
-		urlGLB: 'model/BicycleCrunch.glb',
-		urlUSDC: 'model/BicycleCrunch.usdc',
-		urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=bicycle-crunch&type=Motion%2CMotionPack',
-		series: 3,
-		repeticoes: 20,
-		descanso: '60s'
-      },
-      {
-        id: 'burpee',
-        nome: 'Burpee',
-        dificuldade: 'Avançado',
-        grupo: 'Corpo inteiro',
-        desc: 'Exercício explosivo de corpo inteiro. Combina força e resistência cardiovascular.',
-        urlGLB: 'model/Burpee.glb',
-		urlUSDC: 'model/Burpee.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=burpee&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 10,
-        descanso: '120s'
-      },
-      {
-        id: 'jumping-jacks',
-        nome: 'Jumping Jacks',
-        dificuldade: 'Iniciante',
-        grupo: 'Corpo inteiro',
-        desc: 'Pulo com abertura de pernas e braços. Aquecimento e cardio.',
-        urlGLB: 'model/JumpingJacks.glb',
-		urlUSDC: 'model/JumpingJacks.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Jumping+Jacks&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 30,
-        descanso: '45s'
-      },
-      {
-        id: 'kettlebell-swing',
-        nome: 'Kettlebell Swing',
-        dificuldade: 'Intermediário',
-        grupo: 'Pernas',
-        desc: 'Balanço de kettlebell. Trabalha pernas, glúteos e costas.',
-        urlGLB: 'model/KettlebellSwing.glb',
-		urlUSDC: 'model/KettlebellSwing.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Kettlebell+Swing&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 15,
-        descanso: '90s'
-      },
-      {
-        id: 'overhead-squat',
-        nome: 'Overhead Squat',
-        dificuldade: 'Avançado',
-        grupo: 'Pernas',
-        desc: 'Agachamento com barra elevada. Requer mobilidade e estabilidade.',
-        urlGLB: 'model/OverheadSquat.glb',
-		urlUSDC: 'model/OverheadSquat.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Overhead+Squat&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 8,
-        descanso: '120s'
-      },
-      {
-        id: 'pike-walk',
-        nome: 'Pike Walk',
-        dificuldade: 'Intermediário',
-        grupo: 'Abdômen',
-        desc: 'Caminhada em posição de pico. Trabalha abdômen e estabilidade.',
-        urlGLB: 'model/PikeWalk.glb',
-		urlUSDC: 'model/PikeWalk.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Pike+Walk&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 12,
-        descanso: '60s'
-      },
-      {
-        id: 'pistol',
-        nome: 'Pistol',
-        dificuldade: 'Avançado',
-        grupo: 'Pernas',
-        desc: 'Agachamento unilateral. Excelente para força e equilíbrio.',
-        urlGLB: 'model/Pistol.glb',
-		urlUSDC: 'model/Pistol.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Pistol&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 6,
-        descanso: '120s'
-      },
-      {
-        id: 'plank',
-        nome: 'Plank',
-        dificuldade: 'Iniciante',
-        grupo: 'Abdômen',
-        desc: 'Prancha isométrica. Fortalece core e estabilidade.',
-        urlGLB: 'model/Plank.glb',
-		urlUSDC: 'model/Plank.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Plank&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: '45s',
-        descanso: '60s'
-      },
-      {
-        id: 'push-up',
-        nome: 'Push Up',
-        dificuldade: 'Iniciante',
-        grupo: 'Braços',
-        desc: 'Flexão de braço. Trabalha peito, ombros e tríceps.',
-        urlGLB: 'model/PushUp.glb',
-		urlUSDC: 'model/PushUp.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Push+Up&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 15,
-        descanso: '60s'
-      },
-      {
-        id: 'quick-steps',
-        nome: 'Quick Steps',
-        dificuldade: 'Iniciante',
-        grupo: 'Corpo inteiro',
-        desc: 'Passos rápidos no lugar. Aquecimento e cardio.',
-        urlGLB: 'model/QuickSteps.glb',
-		urlUSDC: 'model/QuickSteps.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Quick+Steps&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: '60s',
-        descanso: '45s'
-      },
-      {
-        id: 'situps',
-        nome: 'Situps',
-        dificuldade: 'Iniciante',
-        grupo: 'Abdômen',
-        desc: 'Abdominal dinâmico. Trabalha reto abdominal.',
-        urlGLB: 'model/Situps.glb',
-		urlUSDC: 'model/Situps.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Situps&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 20,
-        descanso: '60s'
-      },
-      {
-        id: 'start-bicycle-situp',
-        nome: 'Start Bicycle Sit Up',
-        dificuldade: 'Intermediário',
-        grupo: 'Abdômen',
-        desc: 'Abdominal com movimento de bicicleta. Trabalha abdômen e oblíquos.',
-        urlGLB: 'model/StartBicycleSitUp.glb',
-		urlUSDC: 'model/StartBicycleSitUp.usdc',
-        urlSketchfab: 'https://www.mixamo.com/#/?genres=Sport&page=1&query=Start+Bicycle+Sit+Up&type=Motion%2CMotionPack',
-        series: 3,
-        repeticoes: 15,
-        descanso: '60s'
-      }
-    ];
-
-    const DETAILS = {
-      'back-squat': [
-        { t: 'Objetivo e musculatura', d: 'Fortalecimento de quadríceps e glúteos, com participação dos posteriores da coxa e da musculatura estabilizadora do tronco.' },
-        { t: 'Posição inicial', d: 'Pés aproximadamente na largura dos ombros, pontas discretamente para fora, tronco estável e peso distribuído por todo o pé. Se utilizar barra, posicione-a de forma segura na parte superior das costas.' },
-        { t: 'Execução em etapas', d: 'Leve quadris para trás e flexione os joelhos. Desça somente até a amplitude em que mantenha equilíbrio e controle. Empurre o chão para retornar, sem impulso.' },
-        { t: 'Respiração e ritmo', d: 'Inspire na descida e expire na subida, sem prender o ar. Mantenha ritmo controlado.' },
-        { t: 'Erros frequentes', d: 'Joelhos colapsando para dentro, calcanhares perdendo contato com o chão, tronco perdendo estabilidade e carga excessiva.' },
-        { t: 'Adaptações e segurança', d: 'Aprenda primeiro sem carga ou usando um banco como referência. Ajuste amplitude e resistência à mobilidade e à condição individual.' }
-      ],
-      'bicycle-crunch': [
-        { t: 'Objetivo e musculatura', d: 'Treina controle do tronco, reto abdominal e oblíquos, com participação dos flexores do quadril.' },
-        { t: 'Posição inicial', d: 'Deite-se de costas, eleve as pernas com joelhos flexionados e mantenha as mãos suavemente ao lado da cabeça, sem puxar o pescoço.' },
-        { t: 'Execução em etapas', d: 'Aproxime o ombro direito do joelho esquerdo enquanto estende a perna direita. Alterne os lados devagar, girando o tronco sem tracionar a cabeça.' },
-        { t: 'Respiração e ritmo', d: 'Expire ao aproximar ombro e joelho e inspire na troca. Priorize controle.' },
-        { t: 'Erros frequentes', d: 'Puxar a cabeça, fazer movimentos bruscos, perder o controle do tronco ou estender demais a perna.' },
-        { t: 'Adaptações e segurança', d: 'Reduza a amplitude ou mantenha os pés mais próximos do chão. Interrompa se houver dor no pescoço ou nas costas.' }
-      ],
-      'burpee': [
-        { t: 'Objetivo e musculatura', d: 'Movimento funcional de corpo inteiro que combina agachamento, apoio de braços e transição para prancha, exigindo força, coordenação e condicionamento.' },
-        { t: 'Posição inicial', d: 'Fique em pé, pés na largura do quadril, em superfície firme e com espaço livre ao redor.' },
-        { t: 'Execução em etapas', d: 'Agache, apoie as mãos no chão, leve os pés para trás até uma prancha estável, retorne os pés próximo das mãos e levante-se. O salto final é opcional.' },
-        { t: 'Respiração e ritmo', d: 'Respire continuamente e escolha uma cadência que permita manter a técnica.' },
-        { t: 'Erros frequentes', d: 'Deixar o quadril cair na prancha, aterrissar sem controle, apressar transições e fazer flexão sem força suficiente.' },
-        { t: 'Adaptações e segurança', d: 'Retire o salto e caminhe com um pé de cada vez. É um exercício de alta demanda, não uma escolha automática para reabilitação.' }
-      ],
-      'jumping-jacks': [
-        { t: 'Objetivo e musculatura', d: 'Atividade rítmica de corpo inteiro para coordenação e condicionamento, com participação de panturrilhas, quadris e ombros.' },
-        { t: 'Posição inicial', d: 'Fique em pé, braços ao lado do corpo, joelhos levemente flexionados e pés paralelos.' },
-        { t: 'Execução em etapas', d: 'Afaste os pés lateralmente enquanto eleva os braços até uma posição confortável. Retorne com aterrissagem suave.' },
-        { t: 'Respiração e ritmo', d: 'Mantenha respiração regular e cadência confortável.' },
-        { t: 'Erros frequentes', d: 'Aterrissar com rigidez, deixar os joelhos entrarem para dentro ou acelerar além do controle.' },
-        { t: 'Adaptações e segurança', d: 'Faça sem saltar, alternando passos laterais. Use piso firme e amplitude confortável.' }
-      ],
-      'kettlebell-swing': [
-        { t: 'Objetivo e musculatura', d: 'Treina potência e coordenação da extensão do quadril, com participação de glúteos, posteriores da coxa e estabilizadores do tronco.' },
-        { t: 'Posição inicial', d: 'Coloque o kettlebell à frente dos pés. Afaste os pés aproximadamente na largura dos ombros, flexione levemente os joelhos e mantenha a coluna estável.' },
-        { t: 'Execução em etapas', d: 'Leve o quadril para trás, passe o peso entre as pernas e estenda o quadril para impulsioná-lo à frente. Os braços guiam o peso.' },
-        { t: 'Respiração e ritmo', d: 'Expire na extensão do quadril e inspire na volta, sem prender a respiração.' },
-        { t: 'Erros frequentes', d: 'Transformar o gesto em agachamento, arredondar as costas, levantar o peso só com os braços ou usar carga excessiva.' },
-        { t: 'Adaptações e segurança', d: 'Aprenda primeiro a dobradiça do quadril sem carga. Use kettlebell somente após dominar o padrão e receber orientação adequada.' }
-      ],
-      'overhead-squat': [
-        { t: 'Objetivo e musculatura', d: 'Combina força de membros inferiores com mobilidade e estabilidade de ombros, coluna torácica, quadris e tornozelos.' },
-        { t: 'Posição inicial', d: 'Comece sem carga, com braços elevados em amplitude confortável, pés estáveis e abdômen ativo.' },
-        { t: 'Execução em etapas', d: 'Flexione quadris e joelhos enquanto mantém os braços elevados sem forçar a lombar. Desça somente até onde preserve equilíbrio e controle.' },
-        { t: 'Respiração e ritmo', d: 'Inspire ao descer e expire ao retornar. Faça repetições lentas.' },
-        { t: 'Erros frequentes', d: 'Compensar falta de mobilidade arqueando a lombar, perder alinhamento dos joelhos ou deixar os braços caírem.' },
-        { t: 'Adaptações e segurança', d: 'Pratique primeiro agachamento livre e mobilidade separada. Não use barra acima da cabeça sem mobilidade e supervisão adequadas.' }
-      ],
-      'pike-walk': [
-        { t: 'Objetivo e musculatura', d: 'Desafia estabilidade do tronco e mobilidade de ombros e cadeia posterior, exigindo coordenação.' },
-        { t: 'Posição inicial', d: 'Fique em pé, incline o tronco e apoie as mãos no chão à frente, flexionando os joelhos conforme necessário.' },
-        { t: 'Execução em etapas', d: 'Caminhe com as mãos para a frente até uma prancha controlada. Depois caminhe com os pés em direção às mãos, elevando o quadril.' },
-        { t: 'Respiração e ritmo', d: 'Respire naturalmente e faça passos curtos e controlados.' },
-        { t: 'Erros frequentes', d: 'Forçar amplitude, deixar a lombar colapsar, deslocar as mãos bruscamente ou prender a respiração.' },
-        { t: 'Adaptações e segurança', d: 'Reduza a distância e mantenha os joelhos flexionados. Use apoio elevado e estável para as mãos, se necessário.' }
-      ],
-      'pistol': [
-        { t: 'Objetivo e musculatura', d: 'Agachamento unilateral avançado que exige força de quadríceps e glúteos, equilíbrio e mobilidade de tornozelo e quadril.' },
-        { t: 'Posição inicial', d: 'Fique próximo a um apoio firme. Transfira o peso para uma perna e mantenha a outra elevada à frente.' },
-        { t: 'Execução em etapas', d: 'Flexione o joelho e o quadril da perna de apoio, levando o quadril para trás e para baixo. Use o apoio para controlar a descida e retorne sem impulso.' },
-        { t: 'Respiração e ritmo', d: 'Inspire na descida e expire ao subir. Evite quedas rápidas.' },
-        { t: 'Erros frequentes', d: 'Joelho desviando para dentro, perda de estabilidade do pé, descida sem controle e amplitude excessiva.' },
-        { t: 'Adaptações e segurança', d: 'Comece com sentar e levantar de um banco, agachamento dividido ou pistol assistido. Não é exercício inicial para quem não tem força e equilíbrio suficientes.' }
-      ],
-      'plank': [
-        { t: 'Objetivo e musculatura', d: 'Exercício isométrico de resistência do tronco, incluindo abdômen, oblíquos e estabilizadores do quadril e ombros.' },
-        { t: 'Posição inicial', d: 'Apoie antebraços e pontas dos pés, com cotovelos aproximadamente abaixo dos ombros. Mantenha cabeça, tronco e quadris alinhados.' },
-        { t: 'Execução em etapas', d: 'Ative suavemente abdômen e glúteos e sustente sem deixar o quadril cair ou subir demais. Termine antes de perder a postura.' },
-        { t: 'Respiração e ritmo', d: 'Respire normalmente durante toda a sustentação.' },
-        { t: 'Erros frequentes', d: 'Prender a respiração, deixar a lombar ceder, elevar demais o quadril ou sustentar além da capacidade técnica.' },
-        { t: 'Adaptações e segurança', d: 'Faça com joelhos apoiados ou antebraços sobre superfície elevada. Ajuste o tempo à qualidade da postura.' }
-      ],
-      'push-up': [
-        { t: 'Objetivo e musculatura', d: 'Fortalece peitoral, tríceps e musculatura anterior dos ombros, com estabilização do tronco.' },
-        { t: 'Posição inicial', d: 'Apoie as mãos um pouco além da largura dos ombros. Estenda as pernas ou apoie os joelhos, mantendo o tronco alinhado.' },
-        { t: 'Execução em etapas', d: 'Flexione os cotovelos levando o peito em direção ao chão. Empurre o solo para retornar, sem perder o alinhamento.' },
-        { t: 'Respiração e ritmo', d: 'Inspire ao descer e expire ao empurrar.' },
-        { t: 'Erros frequentes', d: 'Quadril caindo, cotovelos excessivamente abertos, ombros elevados ou amplitude dolorosa.' },
-        { t: 'Adaptações e segurança', d: 'Comece com flexão na parede ou em bancada firme e elevada. Reduza a altura do apoio gradualmente conforme ganhar controle.' }
-      ],
-      'quick-steps': [
-        { t: 'Objetivo e musculatura', d: 'Atividade de coordenação e condicionamento, com movimentos rápidos dos pés e participação de panturrilhas e quadris.' },
-        { t: 'Posição inicial', d: 'Fique em pé, pés na largura do quadril, joelhos levemente flexionados e espaço livre.' },
-        { t: 'Execução em etapas', d: 'Alterne passos curtos e rápidos no lugar, elevando os pés apenas o necessário. Mantenha o tronco estável.' },
-        { t: 'Respiração e ritmo', d: 'Respire continuamente. Comece leve e aumente gradualmente.' },
-        { t: 'Erros frequentes', d: 'Passos altos demais, aterrissagem pesada ou aceleração que comprometa o equilíbrio.' },
-        { t: 'Adaptações e segurança', d: 'Faça marcha estacionária lenta com apoio próximo. Use piso firme e interrompa diante de tontura ou instabilidade.' }
-      ],
-      'situps': [
-        { t: 'Objetivo e musculatura', d: 'Movimento de flexão do tronco com participação do reto abdominal e dos flexores do quadril.' },
-        { t: 'Posição inicial', d: 'Deite-se de costas, flexione os joelhos e mantenha os pés apoiados. Posicione as mãos sobre o peito ou ao lado da cabeça sem tracionar o pescoço.' },
-        { t: 'Execução em etapas', d: 'Eleve o tronco de forma controlada até a amplitude confortável e retorne lentamente. Não é obrigatório chegar totalmente à posição sentada.' },
-        { t: 'Respiração e ritmo', d: 'Expire ao elevar o tronco e inspire ao retornar.' },
-        { t: 'Erros frequentes', d: 'Puxar o pescoço, usar balanço, prender a respiração ou insistir em amplitude que aumente sintomas lombares.' },
-        { t: 'Adaptações e segurança', d: 'Faça abdominal curto ou escolha outro exercício de estabilidade orientado, conforme a condição individual.' }
-      ],
-      'start-bicycle-situp': [
-        { t: 'Objetivo e musculatura', d: 'Variação coordenada de flexão e rotação do tronco, com participação do reto abdominal, oblíquos e flexores do quadril.' },
-        { t: 'Posição inicial', d: 'Deite-se de costas, joelhos flexionados e mãos leves ao lado da cabeça. Mantenha o pescoço relaxado.' },
-        { t: 'Execução em etapas', d: 'Eleve levemente o tronco e aproxime um ombro do joelho oposto, alternando os lados. Estenda a perna contrária somente até manter controle.' },
-        { t: 'Respiração e ritmo', d: 'Expire durante a aproximação e inspire na alternância. Priorize coordenação.' },
-        { t: 'Erros frequentes', d: 'Puxar a cabeça, girar apenas os cotovelos, acelerar sem controle ou perder posição confortável da lombar.' },
-        { t: 'Adaptações e segurança', d: 'Faça apenas a alternância de pernas ou rotação curta do tronco. Reduza a amplitude se houver desconforto.' }
+<script>
+  const EXERCISES = [
+    {
+      id:"back-squat",name:"Back Squat",pt:"Agachamento com barra",level:"Intermediário",group:"Membros inferiores",
+      description:"Agachamento bilateral com carga apoiada na parte superior das costas. Desenvolve força e controle dos membros inferiores.",
+      muscles:"Quadríceps, glúteos, adutores e estabilizadores do tronco.",
+      model:"model/BackSquat.glb",
+      sections:[
+        ["Objetivo e musculatura","Fortalecimento multiarticular, com participação predominante de quadríceps e glúteos. A musculatura do tronco atua para estabilizar a coluna durante a tarefa."],
+        ["Posição inicial","Posicione os pés aproximadamente na largura dos ombros, com pontas discretamente voltadas para fora. Apoie a barra de modo estável na parte superior das costas, mantenha o tronco organizado e distribua a pressão por todo o pé."],
+        ["Execução passo a passo","Inicie flexionando quadris e joelhos ao mesmo tempo. Desça na amplitude em que consiga manter os pés apoiados, joelhos acompanhando a direção dos pés e tronco controlado. Empurre o chão para retornar à posição inicial, sem impulso."],
+        ["Respiração e ritmo","Mantenha a respiração contínua. Em geral, inspire durante a descida e expire ao subir. Evite prender o ar, principalmente durante séries prolongadas."],
+        ["Erros frequentes","Deixar os joelhos caírem para dentro, tirar os calcanhares do chão, perder o controle do tronco, acelerar a descida ou usar carga maior do que consegue controlar."],
+        ["Adaptação e progressão","Aprenda primeiro o agachamento sem carga ou até um banco/caixa. Aumente a amplitude e a resistência gradualmente apenas quando o movimento estiver estável. Não existe uma profundidade única obrigatória para todas as pessoas."]
       ]
-    };    /* ===========================
-       UTILITÁRIOS
-    =========================== */
-    const qs = (s) => document.querySelector(s);
-    const qsa = (s) => document.querySelectorAll(s);
+    },
+    {
+      id:"bicycle-crunch",name:"Bicycle Crunch",pt:"Abdominal bicicleta",level:"Intermediário",group:"Core",
+      description:"Flexão e rotação alternada do tronco combinadas com movimento das pernas, em ritmo controlado.",
+      muscles:"Reto abdominal, oblíquos e flexores do quadril.",
+      model:"model/BicycleCrunch.glb",
+      sections:[
+        ["Objetivo e musculatura","Exercício dinâmico para controle do tronco, com participação do reto abdominal e dos oblíquos. Os flexores do quadril também participam na movimentação das pernas."],
+        ["Posição inicial","Deite-se de costas. Eleve as pernas com quadris e joelhos flexionados. Apoie as mãos levemente ao lado da cabeça, mantendo os cotovelos abertos sem puxar a nuca."],
+        ["Execução passo a passo","Eleve suavemente a parte superior do tronco e aproxime o ombro direito do joelho esquerdo enquanto estende a perna direita. Alterne os lados. A rotação deve ocorrer pelo tronco; não tente encostar o cotovelo à força no joelho."],
+        ["Respiração e ritmo","Expire durante a aproximação e inspire ao alternar. Execute devagar o suficiente para manter o controle da lombar e do pescoço."],
+        ["Erros frequentes","Puxar a cabeça com as mãos, acelerar e usar impulso, mover apenas os cotovelos ou estender a perna além da capacidade de controlar o tronco."],
+        ["Adaptação e progressão","Comece com menor amplitude, mantendo os pés mais próximos do chão ou realizando somente a rotação do tronco. Aumente a extensão das pernas conforme o controle permitir."]
+      ]
+    },
+    {
+      id:"burpee",name:"Burpee",pt:"Burpee",level:"Avançado",group:"Corpo inteiro",
+      description:"Sequência funcional que combina agachamento, apoio das mãos, prancha e retorno à posição em pé.",
+      muscles:"Peitoral, tríceps, ombros, quadríceps, glúteos e musculatura do tronco.",
+      model:"model/Burpee.glb",
+      sections:[
+        ["Objetivo e musculatura","Movimento de corpo inteiro que combina força, coordenação e condicionamento. A participação muscular varia conforme a versão: com ou sem flexão e com ou sem salto."],
+        ["Posição inicial","Fique em pé, com os pés aproximadamente na largura do quadril. Verifique se há espaço livre e superfície firme, sem objetos escorregadios."],
+        ["Execução passo a passo","Flexione quadris e joelhos e apoie as mãos no chão. Leve os pés para trás até uma posição de prancha estável. Traga os pés novamente para perto das mãos e retorne à posição em pé. O salto ao final e a flexão de braços são variações, não etapas obrigatórias."],
+        ["Respiração e ritmo","Respire continuamente. Escolha uma cadência que permita controlar cada transição, sem competir por velocidade."],
+        ["Erros frequentes","Deixar o quadril cair na prancha, aterrissar com rigidez, perder o alinhamento do tronco, acelerar as transições ou incluir uma flexão sem preparo."],
+        ["Adaptação e progressão","Retire o salto, não faça a flexão e caminhe com um pé de cada vez para entrar e sair da prancha. É uma atividade de demanda elevada e não deve ser indicada automaticamente para reabilitação."]
+      ]
+    },
+    {
+      id:"jumping-jacks",name:"Jumping Jacks",pt:"Polichinelo",level:"Iniciante",group:"Corpo inteiro",
+      description:"Movimento rítmico de abertura e fechamento dos pés com elevação e descida dos braços.",
+      muscles:"Panturrilhas, quadris, deltoides e musculatura estabilizadora.",
+      model:"model/JumpingJacks.glb",
+      sections:[
+        ["Objetivo e musculatura","Atividade coordenativa e cardiorrespiratória leve a moderada, dependendo da velocidade e da duração. Envolve membros inferiores e superiores."],
+        ["Posição inicial","Fique em pé, com pés próximos, braços ao lado do corpo e joelhos levemente flexionados. Mantenha o olhar à frente."],
+        ["Execução passo a passo","Afaste os pés lateralmente enquanto eleva os braços até uma posição confortável acima da cabeça. Em seguida, aproxime os pés e retorne os braços ao lado do corpo. A aterrissagem deve ser suave."],
+        ["Respiração e ritmo","Respire de forma natural e constante. Comece em ritmo confortável e aumente somente se mantiver coordenação e controle."],
+        ["Erros frequentes","Aterrissar com rigidez, deixar os joelhos colapsarem para dentro, arquear excessivamente a lombar ou elevar os braços além da amplitude confortável."],
+        ["Adaptação e progressão","Faça a versão sem salto: alterne passos laterais enquanto movimenta os braços. A versão com salto pode ser introduzida gradualmente, conforme tolerância e orientação."]
+      ]
+    },
+    {
+      id:"kettlebell-swing",name:"Kettlebell Swing",pt:"Balanço com kettlebell",level:"Intermediário",group:"Membros inferiores",
+      description:"Movimento de dobradiça do quadril em que a extensão do quadril impulsiona o kettlebell.",
+      muscles:"Glúteos, posteriores da coxa, adutores e estabilizadores do tronco.",
+      model:"model/KettlebellSwing.glb",
+      sections:[
+        ["Objetivo e musculatura","Treina potência e coordenação da extensão do quadril. O impulso deve vir principalmente dos quadris e glúteos, e não de uma elevação isolada dos braços."],
+        ["Posição inicial","Coloque o kettlebell à frente dos pés. Afaste os pés aproximadamente na largura dos ombros, flexione levemente os joelhos e mantenha a coluna em posição neutra confortável."],
+        ["Execução passo a passo","Leve o quadril para trás, segure o kettlebell e conduza-o entre as pernas. Estenda o quadril de forma vigorosa e controlada para impulsionar o peso à frente. Deixe os braços conduzirem o equipamento, sem elevar os ombros para tentar levantá-lo."],
+        ["Respiração e ritmo","Mantenha a respiração coordenada com o balanço e não prenda o ar. A cadência deve ser fluida, sem perder o controle do quadril e do tronco."],
+        ["Erros frequentes","Transformar o movimento em agachamento, arredondar as costas, hiperestender a lombar no topo, puxar o peso com os braços ou usar carga excessiva."],
+        ["Adaptação e progressão","Domine primeiro a dobradiça do quadril sem carga e depois com uma carga leve, sob orientação. Se não conseguir controlar o trajeto do kettlebell, interrompa e retorne a uma variação mais simples."]
+      ]
+    },
+    {
+      id:"overhead-squat",name:"Overhead Squat",pt:"Agachamento com braços elevados",level:"Avançado",group:"Membros inferiores",
+      description:"Agachamento com os braços mantidos acima da cabeça, exigindo mobilidade e estabilidade integradas.",
+      muscles:"Quadríceps, glúteos, deltoides e estabilizadores do tronco e da escápula.",
+      model:"model/OverheadSquat.glb",
+      sections:[
+        ["Objetivo e musculatura","Combina o padrão de agachamento com exigências adicionais de mobilidade de ombros e coluna torácica, estabilidade escapular e controle do tronco."],
+        ["Posição inicial","Comece sem carga ou com um bastão leve. Mantenha os pés em base confortável e eleve os braços acima da cabeça sem dor, com costelas e pelve organizadas."],
+        ["Execução passo a passo","Flexione quadris e joelhos para descer em um agachamento, mantendo os braços elevados e o peso distribuído pelos pés. Desça somente até onde consiga manter equilíbrio e controle, depois retorne à posição inicial."],
+        ["Respiração e ritmo","Inspire ao descer e expire ao subir, sem prender a respiração. Use velocidade controlada."],
+        ["Erros frequentes","Compensar falta de mobilidade arqueando a lombar, perder o alinhamento dos joelhos, deixar os braços caírem ou forçar uma amplitude desconfortável."],
+        ["Adaptação e progressão","Pratique primeiro o agachamento livre e a elevação dos braços separadamente. Só adicione carga acima da cabeça quando houver mobilidade, estabilidade e supervisão adequadas."]
+      ]
+    },
+    {
+      id:"pike-walk",name:"Pike Walk",pt:"Caminhada em posição de pico",level:"Intermediário",group:"Core",
+      description:"Deslocamento coordenado entre a posição de prancha e a posição de quadril elevado em V invertido.",
+      muscles:"Abdômen, flexores do ombro, estabilizadores escapulares e cadeia posterior.",
+      model:"model/PikeWalk.glb",
+      sections:[
+        ["Objetivo e musculatura","Trabalha controle do tronco, estabilidade dos ombros e mobilidade da cadeia posterior. A descrição corresponde à variação de caminhada entre prancha e posição de pico representada pelo modelo."],
+        ["Posição inicial","Comece em pé, incline o tronco e apoie as mãos no chão à frente. Flexione os joelhos o quanto for necessário para alcançar o solo sem forçar a lombar."],
+        ["Execução passo a passo","Caminhe com as mãos para a frente até uma prancha estável. Depois, caminhe com os pés em direção às mãos, elevando o quadril para formar um V invertido. Repita com passos curtos e controlados."],
+        ["Respiração e ritmo","Respire continuamente. Evite prender o ar durante o deslocamento."],
+        ["Erros frequentes","Forçar a amplitude dos posteriores da coxa, deixar a lombar colapsar na prancha, deslocar as mãos bruscamente ou perder o controle dos ombros."],
+        ["Adaptação e progressão","Reduza a distância percorrida e mantenha os joelhos flexionados. Se necessário, apoie as mãos em uma superfície firme e elevada para diminuir a exigência de mobilidade."]
+      ]
+    },
+    {
+      id:"pistol",name:"Pistol Squat",pt:"Agachamento unilateral",level:"Avançado",group:"Membros inferiores",
+      description:"Agachamento em uma perna, com a outra estendida à frente. Exige força, equilíbrio e mobilidade.",
+      muscles:"Quadríceps, glúteos, panturrilhas e estabilizadores do quadril e tornozelo.",
+      model:"model/Pistol.glb",
+      sections:[
+        ["Objetivo e musculatura","Variação avançada de agachamento unilateral, com alta exigência de força, equilíbrio e mobilidade de tornozelo e quadril."],
+        ["Posição inicial","Fique próximo a um apoio firme. Transfira o peso para uma perna e mantenha a outra estendida à frente, sem perder o equilíbrio."],
+        ["Execução passo a passo","Flexione o quadril e o joelho da perna de apoio, levando o quadril para trás e para baixo. Mantenha o pé apoiado e o joelho acompanhando a direção dos dedos. Retorne de forma controlada."],
+        ["Respiração e ritmo","Inspire durante a descida e expire ao retornar. Evite cair rapidamente no ponto mais baixo."],
+        ["Erros frequentes","Joelho desviando para dentro, perda do apoio do pé, queda sem controle, inclinação excessiva do tronco e tentativa de amplitude maior que a disponível."],
+        ["Adaptação e progressão","Comece com sentar e levantar de um banco, agachamento dividido ou pistol assistido segurando um apoio. Não é uma opção inicial para quem ainda não tem força e equilíbrio suficientes."]
+      ]
+    },
+    {
+      id:"plank",name:"Plank",pt:"Prancha frontal",level:"Iniciante",group:"Core",
+      description:"Sustentação isométrica com o corpo alinhado, priorizando o controle do tronco e da pelve.",
+      muscles:"Reto abdominal, transverso do abdômen, oblíquos, glúteos e estabilizadores dos ombros.",
+      model:"model/Plank.glb",
+      sections:[
+        ["Objetivo e musculatura","Exercício isométrico de resistência dos músculos do tronco. A qualidade do alinhamento e a respiração são mais importantes que sustentar por muito tempo."],
+        ["Posição inicial","Apoie os antebraços no solo, com cotovelos aproximadamente abaixo dos ombros. Estenda as pernas e apoie as pontas dos pés. Mantenha cabeça, tronco e quadris alinhados."],
+        ["Execução passo a passo","Ative suavemente o abdômen e os glúteos. Sustente a posição sem deixar o quadril cair ou subir excessivamente. Encerre a série antes de perder a postura."],
+        ["Respiração e ritmo","Respire normalmente durante toda a sustentação. Não prenda o ar."],
+        ["Erros frequentes","Prender a respiração, deixar a lombar ceder, elevar demais o quadril, projetar a cabeça ou continuar depois de perder a técnica."],
+        ["Adaptação e progressão","Faça a prancha com joelhos apoiados ou com os antebraços sobre uma superfície firme e elevada. Aumente o tempo apenas enquanto conseguir respirar e manter o alinhamento."]
+      ]
+    },
+    {
+      id:"push-up",name:"Push Up",pt:"Flexão de braços",level:"Intermediário",group:"Membros superiores",
+      description:"Movimento de empurrar o solo com o corpo alinhado, ajustável por meio da altura do apoio.",
+      muscles:"Peitoral, tríceps, deltoide anterior e estabilizadores do tronco.",
+      model:"model/PushUp.glb",
+      sections:[
+        ["Objetivo e musculatura","Fortalece principalmente peitoral e tríceps, com participação dos ombros e dos músculos que estabilizam o tronco."],
+        ["Posição inicial","Apoie as mãos um pouco além da largura dos ombros, com dedos voltados para a frente. Estenda as pernas ou apoie os joelhos. Mantenha cabeça, tronco e quadris alinhados."],
+        ["Execução passo a passo","Flexione os cotovelos e aproxime o peito do solo, mantendo os cotovelos em uma trajetória confortável em relação ao tronco. Empurre o chão para retornar, sem deixar o quadril cair."],
+        ["Respiração e ritmo","Inspire na descida e expire ao empurrar o solo. Faça o movimento sem impulso."],
+        ["Erros frequentes","Deixar o quadril cair, abrir excessivamente os cotovelos, elevar os ombros em direção às orelhas ou descer além da amplitude controlada."],
+        ["Adaptação e progressão","Comece com flexão na parede ou em bancada firme e elevada. Reduza gradualmente a altura do apoio conforme ganhar força e controle."]
+      ]
+    },
+    {
+      id:"quick-steps",name:"Quick Steps",pt:"Passos rápidos no lugar",level:"Iniciante",group:"Corpo inteiro",
+      description:"Alternância rápida dos pés no lugar para treinar coordenação, ritmo e condicionamento.",
+      muscles:"Panturrilhas, quadríceps, flexores do quadril e estabilizadores do tronco.",
+      model:"model/QuickSteps.glb",
+      sections:[
+        ["Objetivo e musculatura","Atividade de coordenação e condicionamento, com intensidade regulada pela velocidade, amplitude e duração dos passos."],
+        ["Posição inicial","Fique em pé, com os pés na largura do quadril, joelhos levemente flexionados e espaço livre ao redor."],
+        ["Execução passo a passo","Alterne passos curtos e rápidos no mesmo lugar, retirando um pé do chão de cada vez. Mantenha o tronco estável e os apoios leves."],
+        ["Respiração e ritmo","Respire continuamente. Comece devagar e aumente a velocidade somente se mantiver equilíbrio e coordenação."],
+        ["Erros frequentes","Elevar demais os joelhos sem necessidade, aterrissar com força, inclinar muito o tronco ou acelerar além do controle."],
+        ["Adaptação e progressão","Comece com marcha estacionária lenta e apoio próximo. Aumente gradualmente a cadência e o tempo, respeitando a tolerância individual."]
+      ]
+    },
+    {
+      id:"situps",name:"Sit-Ups",pt:"Abdominal tradicional",level:"Intermediário",group:"Core",
+      description:"Flexão do tronco a partir da posição deitada, com amplitude ajustada à mobilidade e ao conforto.",
+      muscles:"Reto abdominal e flexores do quadril, com participação de outros estabilizadores do tronco.",
+      model:"model/Situps.glb",
+      sections:[
+        ["Objetivo e musculatura","Movimento de flexão do tronco que envolve reto abdominal e flexores do quadril. A participação relativa depende da técnica e da amplitude."],
+        ["Posição inicial","Deite-se de costas, flexione os joelhos e mantenha os pés apoiados. Posicione as mãos sobre o peito ou ao lado da cabeça, sem puxar o pescoço."],
+        ["Execução passo a passo","Eleve o tronco de forma controlada até uma amplitude confortável e retorne lentamente. Não é obrigatório chegar completamente à posição sentada para realizar uma versão reduzida."],
+        ["Respiração e ritmo","Expire ao elevar o tronco e inspire ao retornar. Evite impulsos e movimentos rápidos."],
+        ["Erros frequentes","Puxar o pescoço, usar balanço dos braços, prender a respiração ou insistir em uma amplitude que aumente desconforto lombar."],
+        ["Adaptação e progressão","Comece com abdominal curto, elevando apenas cabeça e parte superior das escápulas. A escolha do exercício deve considerar a condição da pessoa e a orientação profissional."]
+      ]
+    },
+    {
+      id:"start-bicycle-situp",name:"Bicycle Sit-Up",pt:"Abdominal bicicleta — variação",level:"Intermediário",group:"Core",
+      description:"Variação coordenada de flexão e rotação do tronco, com alternância das pernas.",
+      muscles:"Reto abdominal, oblíquos e flexores do quadril.",
+      model:"model/StartBicycleSitUp.glb",
+      sections:[
+        ["Objetivo e musculatura","Variação de exercício abdominal que combina flexão e rotação do tronco com movimento alternado das pernas. Envolve reto abdominal, oblíquos e flexores do quadril."],
+        ["Posição inicial","Deite-se de costas, com joelhos flexionados e mãos leves ao lado da cabeça. Mantenha o pescoço relaxado e evite puxar a cabeça."],
+        ["Execução passo a passo","Eleve levemente o tronco e aproxime um ombro do joelho oposto. Alterne os lados de forma controlada. Estenda a perna contrária apenas até conseguir manter o tronco estável."],
+        ["Respiração e ritmo","Expire durante a aproximação do ombro e joelho e inspire na alternância. Priorize a coordenação, não a velocidade."],
+        ["Erros frequentes","Puxar a cabeça, girar apenas os cotovelos, acelerar sem controle ou estender as pernas a ponto de perder a estabilidade lombar."],
+        ["Adaptação e progressão","Faça uma rotação menor ou mantenha os pés mais próximos do chão. Aumente a amplitude apenas quando conseguir executar sem desconforto e sem perder o controle."]
+      ]
+    }
+  ];
 
-    let favs = new Set(JSON.parse(localStorage.getItem('fisioar_favs') || '[]'));
-    let history = JSON.parse(localStorage.getItem('fisioar_history') || '[]');
-    let detCurrent = null;
+  const $ = (selector) => document.querySelector(selector);
+  const safeRead = (key, fallback) => {
+    try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; }
+    catch (_) { return fallback; }
+  };
+  let favorites = new Set(safeRead("fisioar_favs", []));
+  let history = safeRead("fisioar_history_v2", []);
+  let currentExercise = null;
+  let currentSection = "catalog";
 
-    /* ===========================
-       NAVEGAÇÃO ENTRE SEÇÕES
-    =========================== */
-    const sectionTitles = {
-      catalog: { title: 'Catálogo de Exercícios', desc: 'Explore exercícios de fisioterapia em Realidade Aumentada' },
-      favorites: { title: 'Exercícios Favoritos', desc: 'Seus exercícios marcados como favoritos' },
-      history: { title: 'Histórico de Visualizações', desc: 'Exercícios que você já visualizou' },
-      progress: { title: 'Progresso do Usuário', desc: 'Estatísticas e gráficos de uso' },
-      about: { title: 'Sobre FisioAR', desc: 'Informações sobre a aplicação' }
-    };
+  const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
 
-    qsa('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const section = btn.dataset.section;
-        
-        // Atualizar header
-        qs('#sectionTitle').textContent = sectionTitles[section].title;
-        qs('#sectionDesc').textContent = sectionTitles[section].desc;
+  const levelClass = (level) => level === "Iniciante" ? "beginner" : level === "Avançado" ? "advanced" : "intermediate";
+  const findExercise = (id) => EXERCISES.find((exercise) => exercise.id === id);
 
-        // Atualizar nav ativa
-        qsa('.nav-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+  function saveFavorites() {
+    localStorage.setItem("fisioar_favs", JSON.stringify([...favorites]));
+  }
+  function saveHistory() {
+    localStorage.setItem("fisioar_history_v2", JSON.stringify(history));
+  }
+  function recordView(exercise) {
+    history.unshift({ id:exercise.id, viewedAt:new Date().toISOString() });
+    history = history.slice(0, 100);
+    saveHistory();
+  }
 
-        // Mostrar seção
-        qsa('.content').forEach(c => c.classList.remove('active'));
-        qs('#' + section).classList.add('active');
+  function cardMarkup(exercise, index) {
+    const favorite = favorites.has(exercise.id);
+    return '<article class="exercise-card">' +
+      '<div class="card-visual">' +
+        '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
+        '<model-viewer src="' + escapeHTML(exercise.model) + '" alt="Modelo 3D: ' + escapeHTML(exercise.pt) + '" camera-controls auto-rotate rotation-per-second="18deg" shadow-intensity="0.8" exposure="1" loading="lazy" reveal="auto" interaction-prompt="none"></model-viewer>' +
+        '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
+        '<span class="visual-hint">GIRE O MODELO 3D</span>' +
+      '</div>' +
+      '<div class="card-body">' +
+        '<div class="card-tags"><span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span></div>' +
+        '<h3 class="card-title">' + escapeHTML(exercise.name) + '</h3>' +
+        '<p class="card-desc">' + escapeHTML(exercise.description) + '</p>' +
+        '<div class="card-focus"><span>✳</span><span>' + escapeHTML(exercise.muscles) + '</span></div>' +
+        '<div class="card-footer"><button class="btn btn-primary" data-details="' + exercise.id + '">Ver orientação <span>→</span></button></div>' +
+      '</div>' +
+    '</article>';
+  }
 
-        // Renderizar conteúdo
-        if(section === 'catalog') renderCatalog();
-        else if(section === 'favorites') renderFavs();
-        else if(section === 'history') renderHistory();
-        else if(section === 'progress') renderProgress();
-      });
+  function renderCatalog() {
+    const query = $("#searchInput").value.trim().toLocaleLowerCase("pt-BR");
+    const level = $("#difficultyFilter").value;
+    const group = $("#groupFilter").value;
+    const filtered = EXERCISES.filter((exercise) => {
+      const text = [exercise.name, exercise.pt, exercise.description, exercise.group, exercise.muscles].join(" ").toLocaleLowerCase("pt-BR");
+      return (!query || text.includes(query)) && (!level || exercise.level === level) && (!group || exercise.group === group);
     });
+    $("#resultCount").textContent = filtered.length + (filtered.length === 1 ? " movimento" : " movimentos");
+    $("#exerciseGrid").innerHTML = filtered.length
+      ? filtered.map(cardMarkup).join("")
+      : '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>Nenhum exercício encontrado</h3><p>Tente outro termo ou limpe os filtros.</p></div>';
+    document.querySelectorAll("#quickFilters .chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.group === group));
+  }
 
-    /* ===========================
-       RENDERIZAR CATÁLOGO
-    =========================== */
-    function getDifficultyBadge(dif) {
-      if(dif === 'Iniciante') return 'dif-ini';
-      if(dif === 'Intermediário') return 'dif-int';
-      return 'dif-ava';
-    }
+  function renderFavorites() {
+    const items = EXERCISES.filter((exercise) => favorites.has(exercise.id));
+    $("#favoriteList").innerHTML = items.length ? items.map((exercise) =>
+      '<div class="list-item"><div><h3>' + escapeHTML(exercise.name) + '</h3><p>' + escapeHTML(exercise.pt) + ' · ' + escapeHTML(exercise.level) + ' · ' + escapeHTML(exercise.group) + '</p></div><div class="list-actions"><button class="btn btn-primary" data-details="' + exercise.id + '">Ver orientação</button><button class="btn" data-unfavorite="' + exercise.id + '">Remover</button></div></div>'
+    ).join("") : '<div class="empty"><div class="empty-icon">♡</div><h3>Você ainda não salvou favoritos</h3><p>Use o coração nos cards para guardar os movimentos importantes.</p></div>';
+  }
 
-    function renderCatalog(items = CATALOG) {
-      const grid = qs('#catalogGrid');
-      grid.innerHTML = '';
-      items.forEach(p => {
-        const card = document.createElement('div');
-        card.className = 'exercise-card';
-        card.innerHTML = `
-          <div class="card-header">
-            <model-viewer src="${p.urlGLB}" alt="${p.nome}" camera-controls auto-rotate shadow-intensity="1" style="width:100%;height:100%"></model-viewer>
-            <div class="card-badge">
-              <span class="badge ${getDifficultyBadge(p.dificuldade)}">${p.dificuldade}</span>
-              <span class="badge" style="background:rgba(94,234,212,.15);color:var(--brand-light);border-color:rgba(94,234,212,.3)">${p.grupo}</span>
-            </div>
-          </div>
-          <div class="card-content">
-            <h3 class="card-title">${p.nome}</h3>
-            <p class="card-desc">${p.desc}</p>
-            <div class="card-meta">
-              <span>📊 ${p.series}x${p.repeticoes}</span>
-              <span>⏱️ ${p.descanso}</span>
-            </div>
-            <div class="card-actions">
-              <button class="btn primary" data-details="${p.id}">Detalhes</button>
-              <button class="btn" data-mv="${p.id}">Visualizar</button>
-            </div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
+  function renderHistory() {
+    $("#historyList").innerHTML = history.length ? history.map((entry) => {
+      const exercise = findExercise(entry.id);
+      if (!exercise) return "";
+      const date = new Date(entry.viewedAt);
+      const dateLabel = Number.isNaN(date.getTime()) ? "Data não disponível" : date.toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"});
+      return '<div class="list-item"><div><h3>' + escapeHTML(exercise.name) + '</h3><p>' + escapeHTML(dateLabel) + ' · Orientação/modelo consultado</p></div><div class="list-actions"><button class="btn btn-primary" data-details="' + exercise.id + '">Abrir novamente</button><button class="btn" data-remove-history="' + escapeHTML(entry.viewedAt) + '">Remover</button></div></div>';
+    }).join("") : '<div class="empty"><div class="empty-icon">◷</div><h3>Seu histórico está vazio</h3><p>Ao abrir uma orientação, ela aparecerá aqui.</p></div>';
+  }
 
-      // Event listeners
-      qsa('[data-details]').forEach(btn => {
-        btn.onclick = () => openDetails(btn.dataset.details);
-      });
-      qsa('[data-mv]').forEach(btn => {
-        btn.onclick = () => openMV(btn.dataset.mv);
-      });
-    }
+  function renderProgress() {
+    const unique = new Set(history.map((entry) => entry.id));
+    const days = new Set(history.map((entry) => {
+      const date = new Date(entry.viewedAt);
+      return Number.isNaN(date.getTime()) ? "" : date.toLocaleDateString("en-CA");
+    }).filter(Boolean));
+    $("#statViews").textContent = history.length;
+    $("#statUnique").textContent = unique.size;
+    $("#statFavorites").textContent = favorites.size;
+    $("#statDays").textContent = days.size;
+  }
 
+  function showSection(section) {
+    currentSection = section;
+    document.querySelectorAll(".section").forEach((element) => element.classList.toggle("active", element.id === section));
+    document.querySelectorAll(".nav-btn").forEach((button) => button.classList.toggle("active", button.dataset.section === section));
+    const labels = {catalog:"Biblioteca de movimentos",favorites:"Favoritos",history:"Histórico",progress:"Atividade",about:"Sobre o FisioAR"};
+    $("#breadcrumbCurrent").textContent = labels[section] || "FisioAR";
+    $("#hero").style.display = section === "catalog" ? "" : "none";
+    if (section === "favorites") renderFavorites();
+    if (section === "history") renderHistory();
+    if (section === "progress") renderProgress();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function openDetails(id) {
+    const exercise = findExercise(id);
+    if (!exercise) return;
+    currentExercise = exercise;
+    recordView(exercise);
+    $("#detailTitle").textContent = exercise.name + " — " + exercise.pt;
+    $("#detailModel").src = exercise.model;
+    $("#detailModel").alt = "Modelo 3D do exercício " + exercise.pt;
+    $("#detailTags").innerHTML = '<span class="tag ' + levelClass(exercise.level) + '">' + escapeHTML(exercise.level) + '</span><span class="tag group">' + escapeHTML(exercise.group) + '</span>';
+    const icons = ["01","02","03","04","05","06"];
+    $("#detailSections").innerHTML = exercise.sections.map((section,index) =>
+      '<section class="detail-section"><h3><span>' + icons[index] + '</span>' + escapeHTML(section[0]) + '</h3><p>' + escapeHTML(section[1]) + '</p></section>'
+    ).join("");
+    $("#detailSafety").textContent = "Orientação educativa: esta ficha não é uma prescrição individual. A seleção do exercício, a amplitude, a carga, o número de repetições e a progressão precisam considerar a avaliação, os sintomas e os objetivos da pessoa, com acompanhamento de profissional habilitado.";
+    $("#detailOverlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDetails() {
+    $("#detailOverlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll(".nav-btn").forEach((button) => button.addEventListener("click", () => showSection(button.dataset.section)));
+  ["searchInput","difficultyFilter","groupFilter"].forEach((id) => {
+    $("#" + id).addEventListener(id === "searchInput" ? "input" : "change", renderCatalog);
+  });
+  $("#clearFilters").addEventListener("click", () => {
+    $("#searchInput").value = "";
+    $("#difficultyFilter").value = "";
+    $("#groupFilter").value = "";
     renderCatalog();
+  });
+  document.querySelectorAll("#quickFilters .chip").forEach((chip) => chip.addEventListener("click", () => {
+    $("#groupFilter").value = chip.dataset.group;
+    renderCatalog();
+  }));
 
-    /* ===========================
-       FILTROS COMBINADOS
-    =========================== */
-    function applyFilters() {
-      const q = qs('#q').value.trim().toLocaleLowerCase('pt-BR');
-      const d = qs('#dificuldade').value;
-      const g = qs('#grupo').value;
-      const filtered = CATALOG.filter(p => {
-        const matchesText = !q || [p.nome, p.desc, p.grupo].some(v => v.toLocaleLowerCase('pt-BR').includes(q));
-        return matchesText && (!d || p.dificuldade === d) && (!g || p.grupo === g);
-      });
-      renderCatalog(filtered);
+  document.addEventListener("click", (event) => {
+    const detailsButton = event.target.closest("[data-details]");
+    if (detailsButton) {
+      openDetails(detailsButton.dataset.details);
+      return;
     }
-    qs('#q').addEventListener('input', applyFilters);
-    qs('#dificuldade').addEventListener('change', applyFilters);
-    qs('#grupo').addEventListener('change', applyFilters);
-
-    /* ===========================
-       VISUALIZADOR 3D
-    =========================== */
-    function openMV(id) {
-      const p = CATALOG.find(x => x.id === id);
-      if(!p) return;
-      
-      // Adicionar ao histórico
-      if(!history.find(x => x.id === id)) {
-        history.push({ id, nome: p.nome, timestamp: new Date().toLocaleString() });
-        if(history.length > 20) history.shift();
-        localStorage.setItem('fisioar_history', JSON.stringify(history));
-      }
-
-      qs('#mvTitle').textContent = p.nome;
-      qs('#mv').setAttribute('src', p.urlGLB);
-      qs('#mvOverlay').classList.add('active');
+    const favoriteButton = event.target.closest("[data-favorite]");
+    if (favoriteButton) {
+      const id = favoriteButton.dataset.favorite;
+      if (favorites.has(id)) favorites.delete(id); else favorites.add(id);
+      saveFavorites();
+      renderCatalog();
+      if (currentSection === "favorites") renderFavorites();
+      if (currentSection === "progress") renderProgress();
+      return;
     }
-
-    qs('#closeMV').onclick = () => qs('#mvOverlay').classList.remove('active');
-    qs('#mvAR').onclick = () => { if(qs('#mv').activateAR) qs('#mv').activateAR(); };
-    qs('#mvReset').onclick = () => qs('#mv').resetTurntable();
-
-    /* ===========================
-       DETALHES
-    =========================== */
-    function buildFAQ(secs) {
-      const faqContainer = qs('#detFaq');
-      faqContainer.innerHTML = '';
-      secs.forEach(s => {
-        const item = document.createElement('section');
-        item.className = 'detail-section';
-        const heading = document.createElement('h3');
-        heading.textContent = s.t;
-        const description = document.createElement('p');
-        description.textContent = s.d;
-        item.append(heading, description);
-        faqContainer.appendChild(item);
-      });
-      const safety = document.createElement('p');
-      safety.className = 'exercise-safety';
-      safety.textContent = 'Orientação educativa: seleção, amplitude, carga e dose devem ser individualizadas por profissional habilitado. Pare diante de dor aguda, tontura, falta de ar incomum ou piora importante dos sintomas.';
-      faqContainer.appendChild(safety);
+    const unfavoriteButton = event.target.closest("[data-unfavorite]");
+    if (unfavoriteButton) {
+      favorites.delete(unfavoriteButton.dataset.unfavorite);
+      saveFavorites();
+      renderFavorites();
+      renderProgress();
+      return;
     }
-
-    function openDetails(id) {
-      const p = CATALOG.find(x => x.id === id);
-      if(!p) return;
-      detCurrent = id;
-      qs('#detTitle').textContent = p.nome;
-      qs('#detMV').setAttribute('src', p.urlGLB);
-      qs('#detSketch').style.display = p.urlSketchfab ? 'inline-flex' : 'none';
-      if(p.urlSketchfab) qs('#detSketch').href = p.urlSketchfab;
-      const secs = DETAILS[id] || [];
-      buildFAQ(secs.length ? secs : [{t:"Informações",d:"Em preparação."}]);
-      qs('#detailsOverlay').classList.add('active');
+    const removeHistoryButton = event.target.closest("[data-remove-history]");
+    if (removeHistoryButton) {
+      history = history.filter((entry) => entry.viewedAt !== removeHistoryButton.dataset.removeHistory);
+      saveHistory();
+      renderHistory();
+      renderProgress();
     }
+  });
 
-    qs('#closeDetails').onclick = () => qs('#detailsOverlay').classList.remove('active');
-    qs('#detAR').onclick = () => detCurrent && openMV(detCurrent);
-
-    /* ===========================
-       FAVORITOS
-    =========================== */
-    function renderFavs() {
-      const list = qs('#favList');
-      list.innerHTML = '';
-      if(!favs.size) {
-        list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">❤️</div><p>Você ainda não favoritou exercícios</p></div>';
-        return;
-      }
-      [...favs].map(id => CATALOG.find(x => x.id === id)).forEach(p => {
-        if(!p) return;
-        const item = document.createElement('div');
-        item.className = 'list-item';
-        item.innerHTML = `
-          <div class="list-item-info">
-            <h3>${p.nome}</h3>
-            <p>${p.grupo} • ${p.dificuldade} • ${p.series}x${p.repeticoes}</p>
-          </div>
-          <div class="list-item-actions">
-            <button class="btn" data-mv="${p.id}">Visualizar</button>
-            <button class="btn ghost" data-unfav="${p.id}">Remover</button>
-          </div>
-        `;
-        list.appendChild(item);
-      });
-
-      qsa('[data-mv]', list).forEach(btn => btn.onclick = () => openMV(btn.dataset.mv));
-      qsa('[data-unfav]', list).forEach(btn => {
-        btn.onclick = () => {
-          favs.delete(btn.dataset.unfav);
-          localStorage.setItem('fisioar_favs', JSON.stringify([...favs]));
-          renderFavs();
-        };
-      });
+  $("#closeDetail").addEventListener("click", closeDetails);
+  $("#detailOverlay").addEventListener("click", (event) => {
+    if (event.target === $("#detailOverlay")) closeDetails();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && $("#detailOverlay").classList.contains("open")) closeDetails();
+  });
+  $("#resetModel").addEventListener("click", () => {
+    const model = $("#detailModel");
+    if (model && model.resetTurntable) model.resetTurntable();
+  });
+  $("#openAR").addEventListener("click", async () => {
+    const model = $("#detailModel");
+    if (!model || !model.activateAR) {
+      alert("A realidade aumentada não está disponível neste dispositivo ou navegador. Você ainda pode girar o modelo 3D nesta janela.");
+      return;
     }
+    try { await model.activateAR(); }
+    catch (_) { alert("Não foi possível iniciar a realidade aumentada. Verifique as permissões e a compatibilidade do dispositivo."); }
+  });
+  $("#clearHistory").addEventListener("click", () => {
+    if (!history.length) return;
+    if (!confirm("Deseja apagar o histórico de consultas deste navegador?")) return;
+    history = [];
+    saveHistory();
+    renderHistory();
+    renderProgress();
+  });
 
-    /* ===========================
-       HISTÓRICO
-    =========================== */
-    function renderHistory() {
-      const list = qs('#histList');
-      list.innerHTML = '';
-      if(!history.length) {
-        list.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📜</div><p>Seu histórico está vazio</p></div>';
-        return;
-      }
-      [...history].reverse().forEach(h => {
-        const item = document.createElement('div');
-        item.className = 'list-item';
-        item.innerHTML = `
-          <div class="list-item-info">
-            <h3>${h.nome}</h3>
-            <p>${h.timestamp}</p>
-          </div>
-          <div class="list-item-actions">
-            <button class="btn" data-mv="${h.id}">Visualizar</button>
-            <button class="btn ghost" data-clear="${h.id}">Remover</button>
-          </div>
-        `;
-        list.appendChild(item);
-      });
-
-      qsa('[data-mv]', list).forEach(btn => btn.onclick = () => openMV(btn.dataset.mv));
-      qsa('[data-clear]', list).forEach(btn => {
-        btn.onclick = () => {
-          history = history.filter(x => x.id !== btn.dataset.clear);
-          localStorage.setItem('fisioar_history', JSON.stringify(history));
-          renderHistory();
-        };
-      });
-    }
-
-    /* ===========================
-       AR POR MARCADOR
-    =========================== */
-    function injectScene(urlGLB) {
-      const arMount = qs('#arMount');
-      arMount.innerHTML = `
-        <a-scene embedded renderer="antialias:true; precision: mediump" vr-mode-ui="enabled:false" device-orientation-permission-ui="enabled:true" arjs="trackingMethod: best; sourceType: webcam; debugUIEnabled:false;">
-          <a-marker preset="hiro" emitevents="true" id="marker">
-            <a-entity id="model" gltf-model="url(${urlGLB})" position="0 0 0" scale="0.3 0.3 0.3" animation="property: position; to: 0 0.02 0; dir: alternate; dur: 900; loop: true; easing: easeInOutSine"></a-entity>
-          </a-marker>
-          <a-entity camera></a-entity>
-        </a-scene>`;
-      
-      const modelEl = () => arMount.querySelector('#model');
-      qs('#rotL').onclick = () => { const m = modelEl(); if(!m) return; const r = m.getAttribute('rotation'); m.setAttribute('rotation', {x: r.x, y: r.y - 10, z: r.z}); };
-      qs('#rotR').onclick = () => { const m = modelEl(); if(!m) return; const r = m.getAttribute('rotation'); m.setAttribute('rotation', {x: r.x, y: r.y + 10, z: r.z}); };
-      qs('#scalePlus').onclick = () => { const m = modelEl(); if(!m) return; const s = m.getAttribute('scale'); m.setAttribute('scale', {x: s.x * 1.12, y: s.y * 1.12, z: s.z * 1.12}); };
-      qs('#scaleMinus').onclick = () => { const m = modelEl(); if(!m) return; const s = m.getAttribute('scale'); m.setAttribute('scale', {x: s.x / 1.12, y: s.y / 1.12, z: s.z / 1.12}); };
-    }
-
-    qs('#closeAR').onclick = () => {
-      qs('#arOverlay').classList.remove('active');
-      qs('#arMount').innerHTML = '';
-    };
-
-    qs('#snapshotBtn').onclick = async () => {
-      try {
-        const scene = qs('#arMount a-scene');
-        if(!scene || !scene.renderer) throw new Error('Cena não pronta');
-        const video = qs('#arMount video');
-        const glCanvas = scene.renderer.domElement;
-        const w = video ? video.videoWidth || glCanvas.width : glCanvas.width;
-        const h = video ? video.videoHeight || glCanvas.height : glCanvas.height;
-        const out = document.createElement('canvas');
-        out.width = w; out.height = h;
-        const ctx = out.getContext('2d');
-        if(video) ctx.drawImage(video, 0, 0, w, h);
-        ctx.drawImage(glCanvas, 0, 0, w, h);
-        const url = out.toDataURL('image/png');
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'fisioar-snapshot.png';
-        a.click();
-      } catch(e) {
-        alert('Não foi possível capturar agora. Ative a câmera e tente de novo.');
-      }
-    };
-
-    // Adicionar favorito ao abrir detalhes
-    document.addEventListener('click', e => {
-      if(e.target.closest('[data-fav]')) {
-        const id = e.target.closest('[data-fav]').dataset.fav;
-        if(favs.has(id)) favs.delete(id);
-        else favs.add(id);
-        localStorage.setItem('fisioar_favs', JSON.stringify([...favs]));
-      }
-    });
-
-    /* ===========================
-       PROGRESSO DO USUÁRIO
-    =========================== */
-    function renderProgress() {
-      // Calcular estatísticas
-      const totalExercises = history.length;
-      const totalFavorites = favs.size;
-      
-      // Calcular dias ativos
-      const uniqueDays = new Set(history.map(h => h.timestamp.split(' ')[0]));
-      const activeDays = uniqueDays.size;
-      
-      // Calcular tempo total (estimado: 30min por exercício)
-      const totalTime = Math.round((totalExercises * 30) / 60);
-
-      // Atualizar cards de stats
-      qs('#totalExercises').textContent = totalExercises;
-      qs('#totalFavorites').textContent = totalFavorites;
-      qs('#activeDays').textContent = activeDays;
-      qs('#totalTime').textContent = totalTime + 'h';
-
-      // Gráfico de dificuldade
-      const diffCounts = { 'Iniciante': 0, 'Intermediário': 0, 'Avançado': 0 };
-      history.forEach(h => {
-        const ex = CATALOG.find(x => x.id === h.id);
-        if(ex) diffCounts[ex.dificuldade]++;
-      });
-      
-      const diffChart = qs('#difficultyChart');
-      diffChart.innerHTML = '';
-      const maxDiff = Math.max(...Object.values(diffCounts), 1);
-      ['Iniciante', 'Intermediário', 'Avançado'].forEach(d => {
-        const bar = document.createElement('div');
-        bar.className = 'chart-bar';
-        const height = (diffCounts[d] / maxDiff) * 100;
-        bar.style.height = Math.max(height, 10) + '%';
-        bar.innerHTML = `<div class="chart-bar-value">${diffCounts[d]}</div><div class="chart-bar-label">${d}</div>`;
-        diffChart.appendChild(bar);
-      });
-
-      // Gráfico de grupo muscular
-      const groupCounts = {};
-      CATALOG.forEach(ex => {
-        if(!groupCounts[ex.grupo]) groupCounts[ex.grupo] = 0;
-        const count = history.filter(h => h.id === ex.id).length;
-        groupCounts[ex.grupo] += count;
-      });
-      
-      const groupChart = qs('#groupChart');
-      groupChart.innerHTML = '';
-      const maxGroup = Math.max(...Object.values(groupCounts), 1);
-      Object.entries(groupCounts).forEach(([g, count]) => {
-        const bar = document.createElement('div');
-        bar.className = 'chart-bar';
-        const height = (count / maxGroup) * 100;
-        bar.style.height = Math.max(height, 10) + '%';
-        bar.innerHTML = `<div class="chart-bar-value">${count}</div><div class="chart-bar-label">${g}</div>`;
-        groupChart.appendChild(bar);
-      });
-
-      // Heatmap de atividade (últimos 7 dias)
-      const heatmap = qs('#heatmap');
-      heatmap.innerHTML = '';
-      const today = new Date();
-      for(let i = 6; i >= 0; i--) {
-        const date = new Date(today);
-        date.setDate(date.getDate() - i);
-        const dateStr = date.toISOString().split('T')[0];
-        const dayName = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sab'][date.getDay()];
-        
-        const count = history.filter(h => h.timestamp.startsWith(dateStr)).length;
-        const intensity = Math.min(Math.floor(count / 3), 3);
-        
-        const cell = document.createElement('div');
-        cell.className = `heatmap-cell ${count > 0 ? 'active-' + intensity : ''}`;
-        cell.title = `${dayName}: ${count} visualizações`;
-        cell.textContent = dayName;
-        heatmap.appendChild(cell);
-      }
-
-      // Top exercícios
-      const exerciseCount = {};
-      history.forEach(h => {
-        exerciseCount[h.id] = (exerciseCount[h.id] || 0) + 1;
-      });
-      
-      const topExercises = qs('#topExercises');
-      topExercises.innerHTML = '';
-      
-      const sorted = Object.entries(exerciseCount)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 5);
-      
-      if(sorted.length === 0) {
-        topExercises.innerHTML = '<p class="empty-state" style="padding:2rem 0">Nenhum exercício visualizado ainda</p>';
-        return;
-      }
-      
-      const maxCount = sorted[0][1];
-      sorted.forEach(([id, count]) => {
-        const ex = CATALOG.find(x => x.id === id);
-        if(!ex) return;
-        
-        const row = document.createElement('div');
-        row.className = 'exercise-row';
-        const percentage = (count / maxCount) * 100;
-        
-        row.innerHTML = `
-          <div>
-            <div class="exercise-name">${ex.nome}</div>
-            <div class="exercise-count">${ex.grupo} • ${ex.dificuldade}</div>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" style="width:${percentage}%"></div>
-          </div>
-          <div style="font-weight:700;color:var(--brand-light);min-width:40px;text-align:right">${count}x</div>
-        `;
-        topExercises.appendChild(row);
-      });
-    }
-  </script>
+  $("#heroExerciseCount").textContent = EXERCISES.length;
+  renderCatalog();
+  renderProgress();
+</script>
 </body>
-
 </html>
-
