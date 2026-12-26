@@ -8,17 +8,17 @@ ROOT = os.path.abspath(".")
 MODEL_DIR = os.path.join(ROOT, "models", "exercises")
 
 SPECS = {
-    "back-squat": {"animation": "Back squat", "fraction": 0.08, "equipment": "barbell"},
+    "back-squat": {"animation": "Back squat", "fraction": 0.68, "equipment": "barbell"},
     "bicycle-crunch": {"animation": "Bicycle crunch", "fraction": 0.42, "equipment": None},
-    "burpee": {"animation": "Burpee", "fraction": 0.82, "equipment": None},
-    "jumping-jacks": {"animation": "Jumping jacks", "fraction": 0.02, "equipment": None},
-    "kettlebell-swing": {"animation": "Kettlebell swing", "fraction": 0.08, "equipment": "kettlebell"},
-    "overhead-squat": {"animation": "Overhead squat", "fraction": 0.08, "equipment": "overhead-barbell"},
-    "pike-walk": {"animation": "Pike walk", "fraction": 0.30, "equipment": None},
-    "pistol": {"animation": "Pistol", "fraction": 0.08, "equipment": None},
+    "burpee": {"animation": "Burpee", "fraction": 0.52, "equipment": None},
+    "jumping-jacks": {"animation": "Jumping jacks", "fraction": 0.50, "equipment": None},
+    "kettlebell-swing": {"animation": "Kettlebell swing", "fraction": 0.46, "equipment": "kettlebell"},
+    "overhead-squat": {"animation": "Overhead squat", "fraction": 0.62, "equipment": "overhead-barbell"},
+    "pike-walk": {"animation": "Pike walk", "fraction": 0.35, "equipment": None},
+    "pistol": {"animation": "Pistol", "fraction": 0.62, "equipment": None},
     "plank": {"animation": "Plank", "fraction": 0.25, "equipment": None},
     "push-up": {"animation": "Push up", "fraction": 0.62, "equipment": None},
-    "quick-steps": {"animation": "Quick steps", "fraction": 0.08, "equipment": None},
+    "quick-steps": {"animation": "Quick steps", "fraction": 0.46, "equipment": None},
     "situps": {"animation": "Situps", "fraction": 0.58, "equipment": None},
     "start-bicycle-situp": {"animation": "Start bicycle sit up", "fraction": 0.40, "equipment": None},
 }
@@ -160,14 +160,15 @@ def process_model(exercise_id, spec):
     scene = bpy.context.scene
     start, end = action.frame_range
 
-    # Select a representative support pose, then align the complete imported
-    # hierarchy to the same WORLD-Z floor used by the thumbnail studio.
-    frame = int(round(start + (end - start) * spec["fraction"]))
-    scene.frame_set(frame)
+    # Ground the complete imported hierarchy at the first animation frame.
+    # model-viewer and AR start playback from this pose, so its support point
+    # must touch the real-world floor before the user moves the exercise.
+    ground_frame = int(round(start))
+    scene.frame_set(ground_frame)
     bpy.context.view_layer.update()
     min_z = evaluated_min_z(meshes)
     marker = armature.get("FisioAR_Grounding")
-    if marker != "world-z-v2" or abs(min_z - GROUND_HEIGHT) > 0.004:
+    if marker != "world-z-v3" or abs(min_z - GROUND_HEIGHT) > 0.004:
         delta = GROUND_HEIGHT - min_z
         roots = [obj for obj in imported_objects if obj.parent is None]
         for root in roots:
@@ -175,45 +176,44 @@ def process_model(exercise_id, spec):
             world.translation.z += delta
             root.matrix_world = world
         bpy.context.view_layer.update()
-    grounded_min = evaluated_min_z(meshes)
-    print("GROUND", exercise_id, "min_z", round(grounded_min, 5),
-          "target", GROUND_HEIGHT, "frame", frame)
-    armature["FisioAR_Grounding"] = "world-z-v2"
+    armature["FisioAR_Grounding"] = "world-z-v3"
 
-    # Place props at the animated hands or shoulders, then parent them to
-    # the rig so they remain attached in the preview, detail viewer and AR.
-    existing_names = {obj.name for obj in scene.objects}
+    # Place the attached equipment at the same animation phase used by the
+    # catalog thumbnail. This keeps the bar on the shoulders/hands in both.
+    frame = int(round(start + (end - start) * spec["fraction"]))
+    scene.frame_set(frame)
+    bpy.context.view_layer.update()
+
+    # Remove previous generated accessories before placing them again.
+    for obj in list(scene.objects):
+        if obj.name.startswith("FisioAR_Equipment_"):
+            bpy.data.objects.remove(obj, do_unlink=True)
+
     props_added = 0
     if spec["equipment"] == "barbell":
-        if "FisioAR_Equipment_Barbell_Shaft" not in existing_names:
-            left = world_bone_point(armature, "LeftShoulder", "head")
-            right = world_bone_point(armature, "RightShoulder", "head")
-            axis = right - left
-            center = (left + right) * 0.5 + Vector((0.0, 0.075, 0.055))
-            parent_bone = "Spine2" if armature.pose.bones.get("Spine2") else "Spine1"
-            props_added = make_barbell(armature, parent_bone, center, axis)
+        left = world_bone_point(armature, "LeftShoulder", "head")
+        right = world_bone_point(armature, "RightShoulder", "head")
+        axis = right - left
+        center = (left + right) * 0.5 + Vector((0.0, 0.075, 0.025))
+        parent_bone = "Spine2" if armature.pose.bones.get("Spine2") else "Spine1"
+        props_added = make_barbell(armature, parent_bone, center, axis)
 
     elif spec["equipment"] == "overhead-barbell":
-        if "FisioAR_Equipment_Barbell_Shaft" not in existing_names:
-            left = world_bone_point(armature, "LeftHand", "head")
-            right = world_bone_point(armature, "RightHand", "head")
-            axis = right - left
-            center = (left + right) * 0.5 + Vector((0.0, 0.0, 0.015))
-            props_added = make_barbell(armature, "LeftHand", center, axis)
+        left = world_bone_point(armature, "LeftHand", "head")
+        right = world_bone_point(armature, "RightHand", "head")
+        axis = right - left
+        center = (left + right) * 0.5 + Vector((0.0, 0.0, 0.015))
+        props_added = make_barbell(armature, "LeftHand", center, axis)
 
     elif spec["equipment"] == "kettlebell":
-        if "FisioAR_Equipment_Kettlebell_Weight" not in existing_names:
-            left = world_bone_point(armature, "LeftHand", "head")
-            right = world_bone_point(armature, "RightHand", "head")
-            grip = (left + right) * 0.5
-            props_added = make_kettlebell(armature, "RightHand", grip)
+        left = world_bone_point(armature, "LeftHand", "head")
+        right = world_bone_point(armature, "RightHand", "head")
+        grip = (left + right) * 0.5
+        props_added = make_kettlebell(armature, "RightHand", grip)
 
     scene.frame_set(frame)
     bpy.context.view_layer.update()
 
-    temporary = path + ".tmp.glb"
-    if os.path.exists(temporary):
-        os.remove(temporary)
     result = bpy.ops.export_scene.gltf(
         filepath=temporary,
         export_format="GLB",
