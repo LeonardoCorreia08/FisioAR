@@ -179,40 +179,9 @@ def process_model(exercise_id, spec):
     print("GROUND", exercise_id, "min_z", round(grounded_min, 5),
           "target", GROUND_HEIGHT, "frame", frame)
     armature["FisioAR_Grounding"] = "world-z-v2"
-    grounded_min = evaluated_min_z(meshes)
-    print("GROUND", exercise_id, "min_z", round(grounded_min, 5), "target", GROUND_HEIGHT)
 
     # Place props at the animated hands or shoulders, then parent them to
     # the rig so they remain attached in the preview, detail viewer and AR.
-    existing_names = {obj.name for obj in scene.objects}
-    props_added = 0
-    if spec["equipment"] == "barbell":
-        if "FisioAR_Equipment_Barbell_Shaft" not in existing_names:
-            left = world_bone_point(armature, "LeftShoulder", "head")
-            right = world_bone_point(armature, "RightShoulder", "head")
-            axis = right - left
-            center = (left + right) * 0.5 + Vector((0.0, 0.075, 0.055))
-            parent_bone = "Spine2" if armature.pose.bones.get("Spine2") else "Spine1"
-            props_added = make_barbell(armature, parent_bone, center, axis)
-
-    elif spec["equipment"] == "overhead-barbell":
-        if "FisioAR_Equipment_Barbell_Shaft" not in existing_names:
-            left = world_bone_point(armature, "LeftHand", "head")
-            right = world_bone_point(armature, "RightHand", "head")
-            axis = right - left
-            center = (left + right) * 0.5 + Vector((0.0, 0.0, 0.015))
-            props_added = make_barbell(armature, "LeftHand", center, axis)
-
-    elif spec["equipment"] == "kettlebell":
-        if "FisioAR_Equipment_Kettlebell_Weight" not in existing_names:
-            left = world_bone_point(armature, "LeftHand", "head")
-            right = world_bone_point(armature, "RightHand", "head")
-            grip = (left + right) * 0.5
-            props_added = make_kettlebell(armature, "RightHand", grip)
-
-    scene.frame_set(frame)
-    bpy.context.view_layer.update()
-
     existing_names = {obj.name for obj in scene.objects}
     props_added = 0
     if spec["equipment"] == "barbell":
