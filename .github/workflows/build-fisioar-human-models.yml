@@ -272,7 +272,7 @@ jobs:
         if: steps.model_mode.outputs.attach_equipment == 'true'
         run: |
           set -euo pipefail
-          PYTHONPATH="/usr/lib/python3/dist-packages:\${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
 
       - name: Generate low-poly mobile GLB variants
         run: |
@@ -289,14 +289,14 @@ jobs:
         if: steps.usd_exporter.outcome == 'success'
         run: |
           set -euo pipefail
-          PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
 
       - name: Render lightweight static thumbnails from exercise movements
         if: steps.model_mode.outputs.render_thumbnails == 'true'
         run: |
           set -euo pipefail
           mkdir -p .rendered/exercises assets/exercises
-          PYTHONPATH="/usr/lib/python3/dist-packages:\${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
           for image in .rendered/exercises/*.png; do
             id="$(basename "$image" .png)"
             cwebp -quiet -q 88 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
