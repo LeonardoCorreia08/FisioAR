@@ -1,0 +1,150 @@
+{
+  "generator": "Blender USD Exporter",
+  "purpose": "Animated iOS AR Quick Look models with native playback controls",
+  "generatedAt": "2026-12-28T02:37:47Z",
+  "models": [
+    {
+      "id": "back-squat",
+      "file": "back-squat.usdz",
+      "bytes": 2124467,
+      "animation": "Back squat",
+      "cycles": 3,
+      "baseDurationSeconds": 4.8,
+      "durationSeconds": 14.4,
+      "frameStart": 0,
+      "frameEnd": 432
+    },
+    {
+      "id": "bicycle-crunch",
+      "file": "bicycle-crunch.usdz",
+      "bytes": 1646844,
+      "animation": "Bicycle crunch",
+      "cycles": 14,
+      "baseDurationSeconds": 0.9,
+      "durationSeconds": 12.6,
+      "frameStart": 0,
+      "frameEnd": 378
+    },
+    {
+      "id": "burpee",
+      "file": "burpee.usdz",
+      "bytes": 2039201,
+      "animation": "Burpee",
+      "cycles": 5,
+      "baseDurationSeconds": 2.533,
+      "durationSeconds": 12.667,
+      "frameStart": 0,
+      "frameEnd": 380
+    },
+    {
+      "id": "jumping-jacks",
+      "file": "jumping-jacks.usdz",
+      "bytes": 1638983,
+      "animation": "Jumping jacks",
+      "cycles": 15,
+      "baseDurationSeconds": 0.833,
+      "durationSeconds": 12.5,
+      "frameStart": 0,
+      "frameEnd": 375
+    },
+    {
+      "id": "kettlebell-swing",
+      "file": "kettlebell-swing.usdz",
+      "bytes": 2150081,
+      "animation": "Kettlebell swing",
+      "cycles": 8,
+      "baseDurationSeconds": 1.6,
+      "durationSeconds": 12.8,
+      "frameStart": 0,
+      "frameEnd": 384
+    },
+    {
+      "id": "overhead-squat",
+      "file": "overhead-squat.usdz",
+      "bytes": 1801843,
+      "animation": "Overhead squat",
+      "cycles": 9,
+      "baseDurationSeconds": 1.467,
+      "durationSeconds": 13.2,
+      "frameStart": 0,
+      "frameEnd": 396
+    },
+    {
+      "id": "pike-walk",
+      "file": "pike-walk.usdz",
+      "bytes": 2049566,
+      "animation": "Pike walk",
+      "cycles": 3,
+      "baseDurationSeconds": 5.2,
+      "durationSeconds": 15.6,
+      "frameStart": 0,
+      "frameEnd": 468
+    },
+    {
+      "id": "pistol",
+      "file": "pistol.usdz",
+      "bytes": 1916341,
+      "animation": "Pistol",
+      "cycles": 4,
+      "baseDurationSeconds": 3.2,
+      "durationSeconds": 12.8,
+      "frameStart": 0,
+      "frameEnd": 384
+    },
+    {
+      "id": "plank",
+      "file": "plank.usdz",
+      "bytes": 1873660,
+      "animation": "Plank",
+      "cycles": 5,
+      "baseDurationSeconds": 2.4,
+      "durationSeconds": 12.0,
+      "frameStart": 0,
+      "frameEnd": 360
+    },
+    {
+      "id": "push-up",
+      "file": "push-up.usdz",
+      "bytes": 1681525,
+      "animation": "Push up",
+      "cycles": 10,
+      "baseDurationSeconds": 1.2,
+      "durationSeconds": 12.0,
+      "frameStart": 0,
+      "frameEnd": 360
+    },
+    {
+      "id": "quick-steps",
+      "file": "quick-steps.usdz",
+      "bytes": 2451363,
+      "animation": "Quick steps",
+      "cycles": 3,
+      "baseDurationSeconds": 5.833,
+      "durationSeconds": 17.5,
+      "frameStart": 0,
+      "frameEnd": 525
+    },
+    {
+      "id": "situps",
+      "file": "situps.usdz",
+      "bytes": 1646855,
+      "animation": "Situps",
+      "cycles": 7,
+      "baseDurationSeconds": 1.8,
+      "durationSeconds": 12.6,
+      "frameStart": 0,
+      "frameEnd": 378
+    },
+    {
+      "id": "start-bicycle-situp",
+      "file": "start-bicycle-situp.usdz",
+      "bytes": 2120840,
+      "animation": "Start bicycle sit up",
+      "cycles": 3,
+      "baseDurationSeconds": 4.933,
+      "durationSeconds": 14.8,
+      "frameStart": 0,
+      "frameEnd": 444
+    }
+  ]
+}
