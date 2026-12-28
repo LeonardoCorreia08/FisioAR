@@ -884,8 +884,9 @@
 
   function cardMarkup(exercise, index) {
     const favorite = favorites.has(exercise.id);
-    const mobileSource = shouldUseMobileGLB() && exercise.mobileModel;
-    const modelSource = mobileSource || exercise.model || "";
+    // Card previews always use the rig-preserving lightweight GLB. The
+    // full-resolution GLB remains reserved for the exercise detail viewer.
+    const modelSource = exercise.mobileModel || exercise.model || "";
     const poster = "assets/exercises/" + exercise.id + ".webp?v=" + thumbnailRevision;
     const animation = exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "";
     const iosSource = exercise.iosModel || "";
@@ -1133,8 +1134,12 @@
         alert("O USDZ animado deste exercício ainda não está disponível. O Quick Look automático deixaria o atleta parado.");
         return;
       }
-      if (!viewer || !viewer.activateAR || !viewer.canActivateAR) {
-        alert("A prévia 3D está disponível, mas este navegador não oferece AR compatível. Use Chrome com WebXR no Android ou Safari com o USDZ animado no iPhone.");
+      if (!viewer || !viewer.activateAR) {
+        alert("O visualizador 3D deste exercício ainda não está pronto. Aguarde o carregamento e tente novamente.");
+        return;
+      }
+      if (!viewer.canActivateAR) {
+        alert("Este navegador ou dispositivo não oferece AR compatível para este exercício. Use Chrome com WebXR no Android ou Safari com o USDZ animado no iPhone.");
         return;
       }
       try {
