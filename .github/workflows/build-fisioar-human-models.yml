@@ -255,12 +255,19 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y webp python3-numpy libegl1 libgl1 xvfb curl xz-utils
-          version="5.2.0"
+          version="5.2.5"
           archive="blender-${version}-linux-x64.tar.xz"
+          checksum_file="blender-${version}.sha256"
           base_url="https://download.blender.org/release/Blender5.2"
           curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 "${base_url}/${archive}" -o "$RUNNER_TEMP/${archive}"
-          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 "${base_url}/${archive}.sha256" -o "$RUNNER_TEMP/${archive}.sha256"
-          (cd "$RUNNER_TEMP" && sha256sum --check "${archive}.sha256")
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 "${base_url}/${checksum_file}" -o "$RUNNER_TEMP/${checksum_file}"
+          expected_sha="$(grep -F " ${archive}" "$RUNNER_TEMP/${checksum_file}" | head -n 1 | awk '{print $1}')"
+          if [[ ! "$expected_sha" =~ ^[0-9a-fA-F]{64}$ ]]; then
+            echo "Não foi possível obter o SHA-256 oficial de ${archive}." >&2
+            cat "$RUNNER_TEMP/${checksum_file}" >&2
+            exit 1
+          fi
+          printf '%s  %s\n' "$expected_sha" "$RUNNER_TEMP/${archive}" | sha256sum --check
           tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
           blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
           test -x "${blender_home}/blender"
