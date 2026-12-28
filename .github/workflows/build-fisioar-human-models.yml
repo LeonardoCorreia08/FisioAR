@@ -270,7 +270,7 @@ jobs:
         id: usd_exporter
         run: |
           set -euo pipefail
-          blender --background --factory-startup --python-exit-code 1 --python-expr "import bpy, addon_utils; modules=[m.__name__ for m in addon_utils.modules() if 'usd' in m.__name__.lower()]; print('USD modules:', modules); [addon_utils.enable(name, default_set=True) for name in modules]; print('USD export available:', hasattr(bpy.ops.wm, 'usd_export')); assert hasattr(bpy.ops.wm, 'usd_export'), 'Blender USD exporter unavailable'"
+          blender --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter registered:', bpy.app.version_string)"
 
       - name: Generate animated USDZ models for iOS AR Quick Look
         if: steps.usd_exporter.outcome == 'success'
