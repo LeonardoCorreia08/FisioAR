@@ -89,6 +89,18 @@ function readGlb(filePath) {
         Number(node.extras?.FisioAR_EquipmentAnchorMovementMeters ?? 0)
       )
     ),
+    equipmentMaxHandFitErrorMeters: (() => {
+      const values = (document.nodes ?? [])
+        .map((node) => Number(node.extras?.FisioAR_EquipmentMaxHandFitErrorMeters))
+        .filter(Number.isFinite);
+      return values.length ? Math.max(...values) : null;
+    })(),
+    equipmentMinHandAxisAlignment: (() => {
+      const values = (document.nodes ?? [])
+        .map((node) => Number(node.extras?.FisioAR_EquipmentMinHandAxisAlignment))
+        .filter(Number.isFinite);
+      return values.length ? Math.min(...values) : null;
+    })(),
     nodes: (document.nodes ?? []).map((node, index) => ({ index, name: node.name ?? "" })),
     nodeParents: (() => {
       const parents = Array(document.nodes?.length ?? 0).fill(null);
@@ -142,6 +154,16 @@ function validateAnimatedEquipment(model, label, expectedNodeName) {
   const movement = model.equipmentAnchorMovementMeters;
   if (!Number.isFinite(movement) || movement < 0.05) {
     throw new Error(`${label}: o equipamento não acompanha deslocamento real das mãos (variação ${Number(movement || 0).toFixed(3)} m).`);
+  }
+  if (expectedNodeName.includes("Barbell_Shaft")) {
+    const handFitError = model.equipmentMaxHandFitErrorMeters;
+    const handAxisAlignment = model.equipmentMinHandAxisAlignment;
+    if (!Number.isFinite(handFitError) || handFitError > 0.08) {
+      throw new Error(`${label}: a haste se afasta das mãos (erro máximo ${Number(handFitError).toFixed(3)} m; limite 0,08 m).`);
+    }
+    if (!Number.isFinite(handAxisAlignment) || handAxisAlignment < 0.98) {
+      throw new Error(`${label}: a haste não permanece alinhada às duas mãos (alinhamento ${Number(handAxisAlignment).toFixed(3)}; mínimo 0,98).`);
+    }
   }
   const equipmentNode = model.nodes.find((node) => node.name.includes(expectedNodeName));
   if (!equipmentNode) {

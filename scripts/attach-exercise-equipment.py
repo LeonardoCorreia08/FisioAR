@@ -122,6 +122,8 @@ def clear_previous_equipment(armature, action):
                     curves.remove(curve)
 
     armature.pop("FisioAR_EquipmentAnchorMovementMeters", None)
+    armature.pop("FisioAR_EquipmentMaxHandFitErrorMeters", None)
+    armature.pop("FisioAR_EquipmentMinHandAxisAlignment", None)
     if armature.data.bones.get(ANCHOR_BONE):
         if bpy.context.object and bpy.context.object.mode != "OBJECT":
             bpy.ops.object.mode_set(mode="OBJECT")
@@ -248,6 +250,55 @@ def make_cylinder(name, center, radius, depth, material, axis):
     obj.data.materials.append(material)
     return obj
 
+def validate_barbell_tracks_hands(armature, equipment, start, end, reference_frame, scene):
+    # Check the actual shaft mesh over the full movement, not only the helper bone.
+    shaft = bpy.data.objects.get("FisioAR_Equipment_Barbell_Shaft")
+    if shaft is None:
+        raise RuntimeError("A haste da barra olímpica não foi criada.")
+
+    max_position_error = 0.0
+    min_axis_alignment = 1.0
+    frames = list(range(int(math.floor(start)), int(math.ceil(end)) + 1, 2))
+    final_frame = int(math.ceil(end))
+    if final_frame not in frames:
+        frames.append(final_frame)
+
+    for current_frame in frames:
+        scene.frame_set(current_frame)
+        bpy.context.view_layer.update()
+        expected_center, expected_axis = equipment_pose(armature, equipment)
+        actual_center = shaft.matrix_world.translation
+        actual_axis = shaft.matrix_world.to_3x3() @ Vector((0.0, 0.0, 1.0))
+        if actual_axis.length < 0.1 or expected_axis.length < 0.1:
+            raise RuntimeError("A orientação da haste ficou inválida no quadro " + str(current_frame))
+
+        position_error = (actual_center - expected_center).length
+        axis_alignment = abs(actual_axis.normalized().dot(expected_axis.normalized()))
+        max_position_error = max(max_position_error, float(position_error))
+        min_axis_alignment = min(min_axis_alignment, float(axis_alignment))
+
+    if max_position_error > 0.08:
+        raise RuntimeError(
+            "A haste se afastou das mãos: erro máximo "
+            + str(round(max_position_error, 3)) + " m; limite de 0,08 m."
+        )
+    if min_axis_alignment < 0.98:
+        raise RuntimeError(
+            "A haste deixou de alinhar com as duas mãos: alinhamento mínimo "
+            + str(round(min_axis_alignment, 3)) + "; mínimo de 0,98."
+        )
+
+    armature["FisioAR_EquipmentMaxHandFitErrorMeters"] = max_position_error
+    armature["FisioAR_EquipmentMinHandAxisAlignment"] = min_axis_alignment
+    scene.frame_set(reference_frame)
+    bpy.context.view_layer.update()
+    print(
+        "BARBELL_HAND_FIT",
+        "max_error_m", round(max_position_error, 4),
+        "min_axis_alignment", round(min_axis_alignment, 4)
+    )
+
+
 def make_barbell(armature, parent_bone, center, axis):
     chrome = make_material("FisioAR Barbell Chrome", (0.56, 0.64, 0.70), 0.96, 0.22)
     rubber = make_material("FisioAR Bumper Plate Rubber", (0.025, 0.035, 0.045), 0.12, 0.65)
@@ -361,6 +412,9 @@ def process_model(exercise_id, spec):
         )
         if spec["equipment"] in ("barbell", "overhead-barbell"):
             props_added = make_barbell(armature, ANCHOR_BONE, center, axis)
+            validate_barbell_tracks_hands(
+                armature, spec["equipment"], start, end, frame, scene
+            )
         elif spec["equipment"] == "kettlebell":
             props_added = make_kettlebell(armature, ANCHOR_BONE, center)
 

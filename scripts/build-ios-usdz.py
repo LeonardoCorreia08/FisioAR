@@ -150,37 +150,38 @@ def duplicate_action_for_quicklook(action, armature, scene):
 
 
 def ensure_usd_exporter():
-    # Blender 5 ships some I/O operators as add-ons that must be enabled
-    # explicitly in background sessions before bpy.ops can resolve them.
-    import addon_utils
+    # Test the registered operator first. Blender 5 may expose USD export even
+    # when addon_utils does not list a module named io_scene_usd.
+    try:
+        bpy.ops.wm.usd_export.get_rna_type()
+        print("USD exporter ready: bpy.ops.wm.usd_export")
+        return
+    except (KeyError, AttributeError, RuntimeError):
+        pass
 
+    import addon_utils
     candidates = [
         module.__name__
         for module in addon_utils.modules()
         if "usd" in module.__name__.lower()
     ]
-    preferred = ["io_scene_usd", "bl_ext.blender_org.io_scene_usd"]
-    for module in preferred + candidates:
+    for module in candidates:
         try:
             addon_utils.enable(module, default_set=False, persistent=False)
-        except Exception:
-            continue
-        try:
             bpy.ops.wm.usd_export.get_rna_type()
             print("USD exporter enabled:", module)
             return
-        except (KeyError, AttributeError, RuntimeError):
+        except Exception:
             continue
 
-    available = ", ".join(sorted(set(candidates))) or "nenhum módulo USD encontrado"
+    available = ", ".join(sorted(set(candidates))) or "nenhum módulo USD listado"
     raise RuntimeError(
-        "O exportador USD não foi registrado no Blender "
+        "O operador USD não está registrado no Blender "
         + bpy.app.version_string
-        + ". Módulos localizados: "
+        + ". Módulos encontrados: "
         + available
-        + ". Verifique a instalação do pacote io_scene_usd."
+        + "."
     )
-
 
 def export_usdz(input_path, output_path, exercise_id):
     bpy.ops.wm.read_factory_settings(use_empty=True)
