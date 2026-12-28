@@ -6,13 +6,11 @@ on:
     paths:
       - "characters/fisioar-athlete-*.json"
       - "model/*.glb"
-      - "scripts/validate-fisioar-human-models.mjs"
       - "scripts/render-exercise-thumbnails.py"
       - "scripts/attach-exercise-equipment.py"
       - "scripts/build-mobile-models.sh"
       - "scripts/build-ios-usdz.py"
       - "scripts/strip-mobile-morph-targets.mjs"
-      - ".github/workflows/build-fisioar-human-models.yml"
   workflow_dispatch:
     inputs:
       rebuild_full_models:
