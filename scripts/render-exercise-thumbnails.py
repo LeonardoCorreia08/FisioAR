@@ -169,11 +169,11 @@ def render_one(exercise_id, animation_name, frame_fraction):
           "turf_top", round(floor_z + 0.017, 4))
 
     # Materials and an uncluttered, recognisable gym set.
-    floor_mat = material("Rubber gym flooring", (0.075, 0.105, 0.12), roughness=0.92)
-    wall_mat = material("Gym wall", (0.105, 0.145, 0.17), roughness=0.86)
-    steel_mat = material("Gym steel", (0.045, 0.065, 0.075), metallic=0.72, roughness=0.36)
-    turf_mat = material("Training turf", (0.035, 0.24, 0.13), roughness=0.95)
-    glass_mat = material("Gym window glass", (0.12, 0.26, 0.31), metallic=0.18, roughness=0.25, emission=0.12)
+    floor_mat = material("Rubber gym flooring", (0.045, 0.055, 0.062), roughness=0.92)
+    wall_mat = material("Gym wall", (0.16, 0.19, 0.20), roughness=0.86)
+    steel_mat = material("Gym steel", (0.035, 0.045, 0.052), metallic=0.78, roughness=0.32)
+    turf_mat = material("Training turf", (0.025, 0.19, 0.095), roughness=0.95)
+    glass_mat = material("Bright gym window glass", (0.48, 0.62, 0.66), metallic=0.08, roughness=0.22, emission=0.32)
     accent_mat = material("FisioAR teal accents", (0.12, 0.72, 0.64), metallic=0.35, roughness=0.38, emission=0.15)
     bar_chrome = material("Barbell chrome", (0.56, 0.64, 0.69), metallic=0.94, roughness=0.22)
     plate_rubber = material("Barbell bumper plates", (0.025, 0.035, 0.043), metallic=0.18, roughness=0.52)
@@ -211,16 +211,32 @@ def render_one(exercise_id, animation_name, frame_fraction):
         cylinder("Distant bar", (x, maximum.y + 0.72, floor_z + 0.16),
                  0.055, 0.85, accent_mat, rotation=(math.pi / 2, 0, 0))
 
+    # Frame the complete posed athlete, using a perspective camera like a
+    # sports photograph. Blender's landscape camera has a much narrower
+    # vertical field of view than its horizontal field; calculate distance
+    # independently for both dimensions to avoid cutting off heads/feet.
     target = center.copy()
-    target.z = floor_z + dimensions.z * 0.58
+    target.z = floor_z + dimensions.z * 0.52
     camera_data = bpy.data.cameras.new("Exercise thumbnail camera")
     camera = bpy.data.objects.new("Exercise thumbnail camera", camera_data)
     bpy.context.collection.objects.link(camera)
-    camera.location = target + Vector((dimensions.x * 0.30 + 2.4, -8.8, dimensions.z * 0.22 + 2.0))
+    camera_data.type = "PERSP"
+    camera_data.lens = 50
+    camera_data.sensor_width = 36
+    aspect_ratio = 1280.0 / 720.0
+    horizontal_fov = 2.0 * math.atan(camera_data.sensor_width / (2.0 * camera_data.lens))
+    vertical_sensor = camera_data.sensor_width / aspect_ratio
+    vertical_fov = 2.0 * math.atan(vertical_sensor / (2.0 * camera_data.lens))
+    horizontal_distance = dimensions.x / (2.0 * math.tan(horizontal_fov * 0.5))
+    vertical_distance = dimensions.z / (2.0 * math.tan(vertical_fov * 0.5))
+    depth_distance = dimensions.y / (2.0 * math.tan(horizontal_fov * 0.5))
+    camera_distance = max(horizontal_distance, vertical_distance, depth_distance, 2.8) * 1.16
+    camera.location = target + Vector((
+        camera_distance * 0.10,
+        -camera_distance,
+        camera_distance * 0.12
+    ))
     aim(camera, target)
-    camera_data.type = "ORTHO"
-    camera_data.ortho_scale = max(dimensions.x * 1.15, dimensions.z * 1.30,
-                                  dimensions.y * 1.05, 2.25)
     scene.camera = camera
 
     add_area_light("Large soft key", target + Vector((-3.5, -4.0, 6.0)), target, 1450, 5.0, (0.84, 0.92, 1.0))
@@ -242,9 +258,9 @@ def render_one(exercise_id, animation_name, frame_fraction):
         if hasattr(scene.eevee, "gtao_distance"):
             scene.eevee.gtao_distance = 3
         if hasattr(scene.eevee, "taa_render_samples"):
-            scene.eevee.taa_render_samples = 8
+            scene.eevee.taa_render_samples = 32
         if hasattr(scene.eevee, "taa_samples"):
-            scene.eevee.taa_samples = 8
+            scene.eevee.taa_samples = 32
     scene.render.resolution_x = 1280
     scene.render.resolution_y = 720
     scene.render.resolution_percentage = 100

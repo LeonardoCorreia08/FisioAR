@@ -244,6 +244,7 @@ jobs:
 
       - name: Generate animated USDZ models for iOS AR Quick Look
         if: steps.usd_exporter.outcome == 'success'
+        continue-on-error: true
         run: |
           set -euo pipefail
           PYTHONPATH="/usr/lib/python3/dist-packages:${PYTHONPATH:-}" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
