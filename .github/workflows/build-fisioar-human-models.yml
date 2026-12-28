@@ -270,7 +270,14 @@ jobs:
             echo "Publicado: ${published_sha:-ausente}" >&2
             exit 1
           fi
-          printf '%s  %s\\n' "$expected_sha" "$RUNNER_TEMP/${archive}" | sha256sum --check
+          actual_sha="$(sha256sum "$RUNNER_TEMP/${archive}" | awk '{print $1}')"
+          if [[ "$actual_sha" != "$expected_sha" ]]; then
+            echo "O SHA-256 do arquivo Blender baixado não confere." >&2
+            echo "Esperado: $expected_sha" >&2
+            echo "Calculado: $actual_sha" >&2
+            exit 1
+          fi
+          echo "SHA-256 Blender confirmado: $actual_sha"
           tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
           blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
           test -x "${blender_home}/blender"
