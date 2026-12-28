@@ -829,6 +829,7 @@
   let currentExercise = null;
   let currentSection = "catalog";
   let modelsReady = false;
+  let thumbnailRevision = "initial";
 
   const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -879,7 +880,7 @@
     const favorite = favorites.has(exercise.id);
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
-        '<img class="exercise-thumb" src="' + escapeHTML("assets/exercises/" + exercise.id + ".webp") + '" alt="Demonstração do exercício ' + escapeHTML(exercise.pt) + '" loading="lazy" decoding="async" width="1280" height="720">' +
+        '<img class="exercise-thumb" src="' + escapeHTML("assets/exercises/" + exercise.id + ".webp?v=" + thumbnailRevision) + '" alt="Demonstração do exercício ' + escapeHTML(exercise.pt) + '" loading="lazy" decoding="async" width="1280" height="720">' +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
       '</div>' +
@@ -1230,6 +1231,7 @@
       if (!response.ok) throw new Error("Manifesto de modelos humanos indisponível.");
       const manifest = await response.json();
       const modelRevision = encodeURIComponent(manifest.generatedAt || "1");
+      thumbnailRevision = modelRevision;
       const assets = new Map((manifest.exercises || []).map((item) => [item.id,item]));
       const assignments = EXERCISES.map((exercise) => {
         const asset = assets.get(exercise.id);
