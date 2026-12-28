@@ -590,3 +590,511 @@ jobs:
           git commit -m "Generate optimized mobile GLBs for FisioAR"
           git pull --rebase origin main
           git push
+ <<< "$changed"; then
+              render=true
+            else
+              render=false
+            fi
+            if [[ "$rebuild" == "true" ]]; then
+              hero=true
+            else
+              hero=false
+            fi
+          fi
+          echo "rebuild=$rebuild" >> "$GITHUB_OUTPUT"
+          echo "attach_equipment=$attach" >> "$GITHUB_OUTPUT"
+          echo "render_thumbnails=$render" >> "$GITHUB_OUTPUT"
+          echo "rebuild_hero=$hero" >> "$GITHUB_OUTPUT"
+          echo "Rebuild full exercise models: $rebuild"
+          echo "Attach equipment / ground GLBs: $attach"
+          echo "Render static thumbnails: $render"
+          echo "Rebuild hero model: $hero"
+
+      - name: Prepare generated visual assets
+        run: |
+          set -euo pipefail
+          rm -rf models/mobile-exercises models/mobile-hero models/ios-exercises .build-human .rendered
+          mkdir -p models/mobile-exercises models/mobile-hero models/ios-exercises .build-human/hero .rendered/exercises
+          if [[ "${{ steps.model_mode.outputs.rebuild_hero }}" == "true" ]]; then
+            rm -rf models/hero
+          fi
+          if [[ "${{ steps.model_mode.outputs.render_thumbnails }}" == "true" ]]; then
+            rm -rf assets/exercises
+          fi
+          mkdir -p models/hero assets/exercises
+
+      - name: Download and verify self-hosted anatomy atlas
+        run: |
+          set -euo pipefail
+          mkdir -p assets/anatomy
+          target="assets/anatomy/male.glb"
+          expected_bytes=20633668
+          if [[ ! -f "$target" ]] || [[ "$(stat -c%s "$target")" -ne "$expected_bytes" ]]; then
+            rm -f "$target.tmp"
+            downloaded=false
+            asset_path="gh/SirwanAfifi/anatomy-atlas@1c4185438dec1e6a396c325c6e07655d05a79c0a/public/assets/anatomy/male.glb"
+            for host in cdn.jsdelivr.net fastly.jsdelivr.net gcore.jsdelivr.net; do
+              echo "Baixando atlas anatômico de $host"
+              if curl --fail --location --retry 2 --retry-all-errors --connect-timeout 20 --max-time 240 "https://$host/$asset_path" -o "$target.tmp"; then
+                actual_bytes="$(stat -c%s "$target.tmp")"
+                if [[ "$actual_bytes" -eq "$expected_bytes" ]]; then
+                  mv "$target.tmp" "$target"
+                  downloaded=true
+                  break
+                fi
+                echo "Tamanho inesperado em $host: $actual_bytes bytes" >&2
+              fi
+              rm -f "$target.tmp"
+            done
+            if [[ "$downloaded" != "true" ]]; then
+              echo "Não foi possível baixar o atlas anatômico completo." >&2
+              exit 1
+            fi
+          fi
+          test "$(stat -c%s "$target")" -eq "$expected_bytes"
+          echo "Atlas anatômico local verificado: $(stat -c%s "$target") bytes"
+
+      - name: Prepare full model folders
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          rm -rf models/realistic models/exercises
+          mkdir -p models/realistic models/exercises .build-human/base
+
+      - name: Build base male and female human characters
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          npx -y "ara3d@\${ARA3D_VERSION}" retarget model/ \
+            --params characters/fisioar-athlete-male.json \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail high \
+            --name fisioar-base-library \
+            --out models/realistic
+
+      - name: Generate one dedicated GLB for each exercise
+        if: steps.model_mode.outputs.rebuild == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS='|' read -r exercise_id source_file avatar expected_animation; do
+            [[ -z "$exercise_id" ]] && continue
+
+            case "$avatar" in
+              male)
+                params="characters/fisioar-athlete-male.json"
+                character_label="Masculino"
+                ;;
+              female)
+                params="characters/fisioar-athlete-female.json"
+                character_label="Feminino"
+                ;;
+              *)
+                echo "Avatar desconhecido: $avatar" >&2
+                exit 1
+                ;;
+            esac
+
+            output_dir=".build-human/$exercise_id"
+            mkdir -p "$output_dir"
+
+            echo "Gerando $exercise_id com $avatar — $expected_animation"
+            npx -y "ara3d@\${ARA3D_VERSION}" retarget "model/$source_file" \
+              --params "$params" \
+              --formats glb \
+              --detail high \
+              --name "fisioar-$exercise_id" \
+              --out "$output_dir"
+
+            generated="$output_dir/FisioAR_Atleta_$character_label.glb"
+            if [[ ! -f "$generated" ]]; then
+              generated="$(find "$output_dir" -maxdepth 1 -type f -name '*.glb' -print -quit)"
+            fi
+            if [[ -z "$generated" || ! -f "$generated" ]]; then
+              echo "GLB não foi gerado para $exercise_id" >&2
+              find "$output_dir" -maxdepth 2 -type f -print
+              exit 1
+            fi
+
+            cp "$generated" "models/exercises/$exercise_id.glb"
+          done <<'EXERCISES'
+          back-squat|BackSquat.glb|male|Back squat
+          bicycle-crunch|BicycleCrunch.glb|female|Bicycle crunch
+          burpee|Burpee.glb|male|Burpee
+          jumping-jacks|JumpingJacks.glb|female|Jumping jacks
+          kettlebell-swing|KettlebellSwing.glb|male|Kettlebell swing
+          overhead-squat|OverheadSquat.glb|female|Overhead squat
+          pike-walk|PikeWalk.glb|male|Pike walk
+          pistol|Pistol.glb|female|Pistol
+          plank|Plank.glb|male|Plank
+          push-up|PushUp.glb|female|Push up
+          quick-steps|QuickSteps.glb|male|Quick steps
+          situps|Situps.glb|female|Situps
+          start-bicycle-situp|StartBicycleSitUp.glb|female|Start bicycle sit up
+          EXERCISES
+
+      - name: Build a low-poly jumping-jacks hero model
+        if: steps.model_mode.outputs.rebuild_hero == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .build-human/hero models/hero
+          npx -y "ara3d@\${ARA3D_VERSION}" retarget model/JumpingJacks.glb \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail low \
+            --name fisioar-polichinelo-lowpoly \
+            --out .build-human/hero
+          generated="$(find .build-human/hero -maxdepth 1 -type f -name '*.glb' -print -quit)"
+          if [[ -z "$generated" ]]; then
+            echo "O modelo do polichinelo não foi gerado." >&2
+            find .build-human/hero -maxdepth 2 -type f -print
+            exit 1
+          fi
+          cp "$generated" models/hero/fisioar-polichinelo-lowpoly.glb
+
+      - name: Install official Blender with USD export support and WebP encoder
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y webp python3-numpy libegl1 libgl1 xvfb curl xz-utils
+          version="5.2.6"
+          archive="blender-${version}-linux-x64.tar.xz"
+          checksum_file="blender-${version}.sha256"
+          base_url="https://download.blender.org/release/Blender5.2"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 "${base_url}/${archive}" -o "$RUNNER_TEMP/${archive}"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 "${base_url}/${checksum_file}" -o "$RUNNER_TEMP/${checksum_file}"
+          # Pin the SHA-256 published for the official Blender 5.2.6 Linux x64 archive.
+          expected_sha="cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e"
+          published_sha="$(grep -F " ${archive}" "$RUNNER_TEMP/${checksum_file}" | head -n 1 | awk '{print $1}')"
+          if [[ "$published_sha" != "$expected_sha" ]]; then
+            echo "O SHA-256 publicado pelo Blender não corresponde ao hash fixado." >&2
+            echo "Esperado: $expected_sha" >&2
+            echo "Publicado: ${published_sha:-ausente}" >&2
+            exit 1
+          fi
+          actual_sha="$(sha256sum "$RUNNER_TEMP/${archive}" | awk '{print $1}')"
+          if [[ "$actual_sha" != "$expected_sha" ]]; then
+            echo "O SHA-256 do arquivo Blender baixado não confere." >&2
+            echo "Esperado: $expected_sha" >&2
+            echo "Calculado: $actual_sha" >&2
+            exit 1
+          fi
+          echo "SHA-256 Blender confirmado: $actual_sha"
+          tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
+          blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
+          test -x "${blender_home}/blender"
+          # Use the verified official binary explicitly; never resolve a distro Blender from PATH.
+          echo "BLENDER_BIN=${blender_home}/blender" >> "$GITHUB_ENV"
+          "${blender_home}/blender" --version
+          "${blender_home}/blender" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; op=bpy.ops.wm.usd_export; props={p.identifier for p in op.get_rna_type().properties}; required={'filepath','export_animation','export_armatures','export_meshes'}; missing=required-props; print('USD exporter available:', bpy.app.version_string); print('USD properties:', ', '.join(sorted(required & props))); assert not missing, 'Missing USD export properties: '+', '.join(sorted(missing))"
+
+      - name: Attach equipment to animated rigs and ground exercise models
+        if: steps.model_mode.outputs.attach_equipment == 'true'
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+
+      - name: Generate low-poly mobile GLB variants
+        run: |
+          set -euo pipefail
+          bash scripts/build-mobile-models.sh
+
+      - name: Detect Blender USD exporter
+        id: usd_exporter
+        run: |
+          set -euo pipefail
+          test -x "$BLENDER_BIN"
+          "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter registered:', bpy.app.version_string)"
+
+      - name: Generate animated USDZ models for iOS AR Quick Look
+        if: steps.usd_exporter.outcome == 'success'
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
+
+      - name: Render lightweight static thumbnails from exercise movements
+        if: steps.model_mode.outputs.render_thumbnails == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .rendered/exercises assets/exercises
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
+          for image in .rendered/exercises/*.png; do
+            id="$(basename "$image" .png)"
+            cwebp -quiet -q 88 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
+          done
+          rm -rf .rendered
+          echo "Generated thumbnails:"
+          du -h assets/exercises/*.webp
+
+      - name: Validate each model, animation, scale and write manifest
+        run: node scripts/validate-fisioar-human-models.mjs
+
+      - name: Commit generated GLB models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/realistic models/exercises models/hero models/mobile-exercises models/mobile-hero models/ios-exercises assets/exercises assets/anatomy/male.glb
+          if git diff --cached --quiet; then
+            echo "No generated model changes."
+            exit 0
+          fi
+          git commit -m "Generate optimized mobile GLBs for FisioAR"
+          git pull --rebase origin main
+          git push
+ <<< "$changed"; then
+              render=true
+            else
+              render=false
+            fi
+            if [[ "$rebuild" == "true" ]]; then
+              hero=true
+            else
+              hero=false
+            fi
+          fi
+          echo "rebuild=$rebuild" >> "$GITHUB_OUTPUT"
+          echo "attach_equipment=$attach" >> "$GITHUB_OUTPUT"
+          echo "render_thumbnails=$render" >> "$GITHUB_OUTPUT"
+          echo "rebuild_hero=$hero" >> "$GITHUB_OUTPUT"
+          echo "Rebuild full exercise models: $rebuild"
+          echo "Attach equipment / ground GLBs: $attach"
+          echo "Render static thumbnails: $render"
+          echo "Rebuild hero model: $hero"
+
+      - name: Prepare generated visual assets
+        run: |
+          set -euo pipefail
+          rm -rf models/mobile-exercises models/mobile-hero models/ios-exercises .build-human .rendered
+          mkdir -p models/mobile-exercises models/mobile-hero models/ios-exercises .build-human/hero .rendered/exercises
+          if [[ "${{ steps.model_mode.outputs.rebuild_hero }}" == "true" ]]; then
+            rm -rf models/hero
+          fi
+          if [[ "${{ steps.model_mode.outputs.render_thumbnails }}" == "true" ]]; then
+            rm -rf assets/exercises
+          fi
+          mkdir -p models/hero assets/exercises
+
+      - name: Download and verify self-hosted anatomy atlas
+        run: |
+          set -euo pipefail
+          mkdir -p assets/anatomy
+          target="assets/anatomy/male.glb"
+          expected_bytes=20633668
+          if [[ ! -f "$target" ]] || [[ "$(stat -c%s "$target")" -ne "$expected_bytes" ]]; then
+            rm -f "$target.tmp"
+            downloaded=false
+            asset_path="gh/SirwanAfifi/anatomy-atlas@1c4185438dec1e6a396c325c6e07655d05a79c0a/public/assets/anatomy/male.glb"
+            for host in cdn.jsdelivr.net fastly.jsdelivr.net gcore.jsdelivr.net; do
+              echo "Baixando atlas anatômico de $host"
+              if curl --fail --location --retry 2 --retry-all-errors --connect-timeout 20 --max-time 240 "https://$host/$asset_path" -o "$target.tmp"; then
+                actual_bytes="$(stat -c%s "$target.tmp")"
+                if [[ "$actual_bytes" -eq "$expected_bytes" ]]; then
+                  mv "$target.tmp" "$target"
+                  downloaded=true
+                  break
+                fi
+                echo "Tamanho inesperado em $host: $actual_bytes bytes" >&2
+              fi
+              rm -f "$target.tmp"
+            done
+            if [[ "$downloaded" != "true" ]]; then
+              echo "Não foi possível baixar o atlas anatômico completo." >&2
+              exit 1
+            fi
+          fi
+          test "$(stat -c%s "$target")" -eq "$expected_bytes"
+          echo "Atlas anatômico local verificado: $(stat -c%s "$target") bytes"
+
+      - name: Prepare full model folders
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          rm -rf models/realistic models/exercises
+          mkdir -p models/realistic models/exercises .build-human/base
+
+      - name: Build base male and female human characters
+        if: steps.model_mode.outputs.rebuild == 'true'
+        run: |
+          set -euo pipefail
+          npx -y "ara3d@\${ARA3D_VERSION}" retarget model/ \
+            --params characters/fisioar-athlete-male.json \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail high \
+            --name fisioar-base-library \
+            --out models/realistic
+
+      - name: Generate one dedicated GLB for each exercise
+        if: steps.model_mode.outputs.rebuild == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          while IFS='|' read -r exercise_id source_file avatar expected_animation; do
+            [[ -z "$exercise_id" ]] && continue
+
+            case "$avatar" in
+              male)
+                params="characters/fisioar-athlete-male.json"
+                character_label="Masculino"
+                ;;
+              female)
+                params="characters/fisioar-athlete-female.json"
+                character_label="Feminino"
+                ;;
+              *)
+                echo "Avatar desconhecido: $avatar" >&2
+                exit 1
+                ;;
+            esac
+
+            output_dir=".build-human/$exercise_id"
+            mkdir -p "$output_dir"
+
+            echo "Gerando $exercise_id com $avatar — $expected_animation"
+            npx -y "ara3d@\${ARA3D_VERSION}" retarget "model/$source_file" \
+              --params "$params" \
+              --formats glb \
+              --detail high \
+              --name "fisioar-$exercise_id" \
+              --out "$output_dir"
+
+            generated="$output_dir/FisioAR_Atleta_$character_label.glb"
+            if [[ ! -f "$generated" ]]; then
+              generated="$(find "$output_dir" -maxdepth 1 -type f -name '*.glb' -print -quit)"
+            fi
+            if [[ -z "$generated" || ! -f "$generated" ]]; then
+              echo "GLB não foi gerado para $exercise_id" >&2
+              find "$output_dir" -maxdepth 2 -type f -print
+              exit 1
+            fi
+
+            cp "$generated" "models/exercises/$exercise_id.glb"
+          done <<'EXERCISES'
+          back-squat|BackSquat.glb|male|Back squat
+          bicycle-crunch|BicycleCrunch.glb|female|Bicycle crunch
+          burpee|Burpee.glb|male|Burpee
+          jumping-jacks|JumpingJacks.glb|female|Jumping jacks
+          kettlebell-swing|KettlebellSwing.glb|male|Kettlebell swing
+          overhead-squat|OverheadSquat.glb|female|Overhead squat
+          pike-walk|PikeWalk.glb|male|Pike walk
+          pistol|Pistol.glb|female|Pistol
+          plank|Plank.glb|male|Plank
+          push-up|PushUp.glb|female|Push up
+          quick-steps|QuickSteps.glb|male|Quick steps
+          situps|Situps.glb|female|Situps
+          start-bicycle-situp|StartBicycleSitUp.glb|female|Start bicycle sit up
+          EXERCISES
+
+      - name: Build a low-poly jumping-jacks hero model
+        if: steps.model_mode.outputs.rebuild_hero == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .build-human/hero models/hero
+          npx -y "ara3d@\${ARA3D_VERSION}" retarget model/JumpingJacks.glb \
+            --params characters/fisioar-athlete-female.json \
+            --formats glb \
+            --detail low \
+            --name fisioar-polichinelo-lowpoly \
+            --out .build-human/hero
+          generated="$(find .build-human/hero -maxdepth 1 -type f -name '*.glb' -print -quit)"
+          if [[ -z "$generated" ]]; then
+            echo "O modelo do polichinelo não foi gerado." >&2
+            find .build-human/hero -maxdepth 2 -type f -print
+            exit 1
+          fi
+          cp "$generated" models/hero/fisioar-polichinelo-lowpoly.glb
+
+      - name: Install official Blender with USD export support and WebP encoder
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y webp python3-numpy libegl1 libgl1 xvfb curl xz-utils
+          version="5.2.6"
+          archive="blender-${version}-linux-x64.tar.xz"
+          checksum_file="blender-${version}.sha256"
+          base_url="https://download.blender.org/release/Blender5.2"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 "${base_url}/${archive}" -o "$RUNNER_TEMP/${archive}"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 "${base_url}/${checksum_file}" -o "$RUNNER_TEMP/${checksum_file}"
+          # Pin the SHA-256 published for the official Blender 5.2.6 Linux x64 archive.
+          expected_sha="cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e"
+          published_sha="$(grep -F " ${archive}" "$RUNNER_TEMP/${checksum_file}" | head -n 1 | awk '{print $1}')"
+          if [[ "$published_sha" != "$expected_sha" ]]; then
+            echo "O SHA-256 publicado pelo Blender não corresponde ao hash fixado." >&2
+            echo "Esperado: $expected_sha" >&2
+            echo "Publicado: ${published_sha:-ausente}" >&2
+            exit 1
+          fi
+          actual_sha="$(sha256sum "$RUNNER_TEMP/${archive}" | awk '{print $1}')"
+          if [[ "$actual_sha" != "$expected_sha" ]]; then
+            echo "O SHA-256 do arquivo Blender baixado não confere." >&2
+            echo "Esperado: $expected_sha" >&2
+            echo "Calculado: $actual_sha" >&2
+            exit 1
+          fi
+          echo "SHA-256 Blender confirmado: $actual_sha"
+          tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
+          blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
+          test -x "${blender_home}/blender"
+          # Use the verified official binary explicitly; never resolve a distro Blender from PATH.
+          echo "BLENDER_BIN=${blender_home}/blender" >> "$GITHUB_ENV"
+          "${blender_home}/blender" --version
+          "${blender_home}/blender" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; op=bpy.ops.wm.usd_export; props={p.identifier for p in op.get_rna_type().properties}; required={'filepath','export_animation','export_armatures','export_meshes'}; missing=required-props; print('USD exporter available:', bpy.app.version_string); print('USD properties:', ', '.join(sorted(required & props))); assert not missing, 'Missing USD export properties: '+', '.join(sorted(missing))"
+
+      - name: Attach equipment to animated rigs and ground exercise models
+        if: steps.model_mode.outputs.attach_equipment == 'true'
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+
+      - name: Generate low-poly mobile GLB variants
+        run: |
+          set -euo pipefail
+          bash scripts/build-mobile-models.sh
+
+      - name: Detect Blender USD exporter
+        id: usd_exporter
+        run: |
+          set -euo pipefail
+          test -x "$BLENDER_BIN"
+          "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter registered:', bpy.app.version_string)"
+
+      - name: Generate animated USDZ models for iOS AR Quick Look
+        if: steps.usd_exporter.outcome == 'success'
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
+
+      - name: Render lightweight static thumbnails from exercise movements
+        if: steps.model_mode.outputs.render_thumbnails == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .rendered/exercises assets/exercises
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
+          for image in .rendered/exercises/*.png; do
+            id="$(basename "$image" .png)"
+            cwebp -quiet -q 88 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
+          done
+          rm -rf .rendered
+          echo "Generated thumbnails:"
+          du -h assets/exercises/*.webp
+
+      - name: Validate each model, animation, scale and write manifest
+        run: node scripts/validate-fisioar-human-models.mjs
+
+      - name: Commit generated GLB models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/realistic models/exercises models/hero models/mobile-exercises models/mobile-hero models/ios-exercises assets/exercises assets/anatomy/male.glb
+          if git diff --cached --quiet; then
+            echo "No generated model changes."
+            exit 0
+          fi
+          git commit -m "Generate optimized mobile GLBs for FisioAR"
+          git pull --rebase origin main
+          git push
