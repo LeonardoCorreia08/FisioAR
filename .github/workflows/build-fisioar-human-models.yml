@@ -255,7 +255,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y webp python3-numpy libegl1 libgl1 xvfb curl xz-utils
-          version="5.2.5"
+          version="5.2.6"
           archive="blender-${version}-linux-x64.tar.xz"
           checksum_file="blender-${version}.sha256"
           base_url="https://download.blender.org/release/Blender5.2"
@@ -271,15 +271,16 @@ jobs:
           tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
           blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
           test -x "${blender_home}/blender"
-          echo "${blender_home}" >> "$GITHUB_PATH"
+          # Use the verified official binary explicitly; never resolve a distro Blender from PATH.
+          echo "BLENDER_BIN=${blender_home}/blender" >> "$GITHUB_ENV"
           "${blender_home}/blender" --version
-          "${blender_home}/blender" --background --factory-startup --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter available in official Blender', bpy.app.version_string)"
+          "${blender_home}/blender" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; op=bpy.ops.wm.usd_export; props={p.identifier for p in op.get_rna_type().properties}; required={'filepath','export_animation','export_armatures','export_meshes'}; missing=required-props; print('USD exporter available:', bpy.app.version_string); print('USD properties:', ', '.join(sorted(required & props))); assert not missing, 'Missing USD export properties: '+', '.join(sorted(missing))"
 
       - name: Attach equipment to animated rigs and ground exercise models
         if: steps.model_mode.outputs.attach_equipment == 'true'
         run: |
           set -euo pipefail
-          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
 
       - name: Generate low-poly mobile GLB variants
         run: |
@@ -290,7 +291,8 @@ jobs:
         id: usd_exporter
         run: |
           set -euo pipefail
-          blender --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter registered:', bpy.app.version_string)"
+          test -x "$BLENDER_BIN"
+          "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter registered:', bpy.app.version_string)"
 
       - name: Generate animated USDZ models for iOS AR Quick Look
         if: steps.usd_exporter.outcome == 'success'
