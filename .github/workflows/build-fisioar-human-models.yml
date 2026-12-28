@@ -86,7 +86,11 @@ jobs:
             else
               attach=false
             fi
-            if [[ "$rebuild" == "true" ]] || grep -Eq '^(scripts/attach-exercise-equipment.py|scripts/render-exercise-thumbnails.py)
+            if [[ "$rebuild" == "true" ]] || grep -Eq '^(scripts/attach-exercise-equipment.py|scripts/render-exercise-thumbnails.py)$' <<< "$changed"; then
+              render=true
+            else
+              render=false
+            fi
             if [[ "$rebuild" == "true" ]]; then
               hero=true
             else
