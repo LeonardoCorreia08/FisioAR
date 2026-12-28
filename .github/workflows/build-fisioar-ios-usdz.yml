@@ -1,0 +1,112 @@
+name: Build FisioAR iOS USDZ models
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "models/exercises/*.glb"
+      - "models/hero/*.glb"
+      - "scripts/attach-exercise-equipment.py"
+      - "scripts/build-mobile-models.sh"
+      - "scripts/build-ios-usdz.py"
+      - "scripts/strip-mobile-morph-targets.mjs"
+      - "scripts/validate-fisioar-human-models.mjs"
+      - ".github/workflows/build-fisioar-ios-usdz.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fisioar-human-models
+  cancel-in-progress: true
+
+jobs:
+  build-ios-usdz:
+    name: Export and publish 13 animated iOS USDZ models
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout FisioAR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install runtime dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 xvfb curl xz-utils
+
+      - name: Download and verify official Blender 5.2.6
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="5.2.6"
+          archive="blender-${version}-linux-x64.tar.xz"
+          checksum_file="blender-${version}.sha256"
+          base_url="https://download.blender.org/release/Blender5.2"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 "${base_url}/${archive}" -o "$RUNNER_TEMP/${archive}"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 "${base_url}/${checksum_file}" -o "$RUNNER_TEMP/${checksum_file}"
+
+          expected_sha="cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e"
+          published_sha="$(grep -F " ${archive}" "$RUNNER_TEMP/${checksum_file}" | head -n 1 | awk '{print $1}')"
+          actual_sha="$(sha256sum "$RUNNER_TEMP/${archive}" | awk '{print $1}')"
+          if [[ "$published_sha" != "$expected_sha" || "$actual_sha" != "$expected_sha" ]]; then
+            echo "SHA-256 do Blender não confere." >&2
+            echo "Esperado: $expected_sha" >&2
+            echo "Publicado: ${published_sha:-ausente}" >&2
+            echo "Calculado: ${actual_sha:-ausente}" >&2
+            exit 1
+          fi
+          echo "SHA-256 Blender confirmado: $actual_sha"
+
+          tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
+          blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
+          test -x "${blender_home}/blender"
+          echo "BLENDER_BIN=${blender_home}/blender" >> "$GITHUB_ENV"
+          "${blender_home}/blender" --version
+          "${blender_home}/blender" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter ready:', bpy.app.version_string)"
+
+      - name: Attach equipment and ground exercise models
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/attach-exercise-equipment.py
+
+      - name: Generate optimized mobile GLB models
+        run: |
+          set -euo pipefail
+          bash scripts/build-mobile-models.sh
+
+      - name: Confirm USD exporter registration
+        run: |
+          set -euo pipefail
+          "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter registered:', bpy.app.version_string)"
+
+      - name: Export all 13 animated USDZ models
+        run: |
+          set -euo pipefail
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
+
+      - name: Validate GLB, USDZ, animation and thumbnails
+        run: |
+          set -euo pipefail
+          node scripts/validate-fisioar-human-models.mjs
+
+      - name: Commit and publish generated models
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add models/realistic models/exercises models/hero models/mobile-exercises models/mobile-hero models/ios-exercises assets/exercises assets/anatomy/male.glb
+          if git diff --cached --quiet; then
+            echo "No generated model changes."
+            exit 0
+          fi
+          git commit -m "Generate and publish 13 animated iOS USDZ models"
+          git pull --rebase origin main
+          git push
