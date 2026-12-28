@@ -261,13 +261,16 @@ jobs:
           base_url="https://download.blender.org/release/Blender5.2"
           curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 "${base_url}/${archive}" -o "$RUNNER_TEMP/${archive}"
           curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 "${base_url}/${checksum_file}" -o "$RUNNER_TEMP/${checksum_file}"
-          expected_sha="$(grep -F " ${archive}" "$RUNNER_TEMP/${checksum_file}" | head -n 1 | awk '{print $1}')"
-          if [[ ! "$expected_sha" =~ ^[0-9a-fA-F]{64}$ ]]; then
-            echo "Não foi possível obter o SHA-256 oficial de ${archive}." >&2
-            cat "$RUNNER_TEMP/${checksum_file}" >&2
+          # Pin the SHA-256 published for the official Blender 5.2.6 Linux x64 archive.
+          expected_sha="cb46b4a3f2cb033e4a1813d024ca5b184bd8738194e5aca8e6d313cd8a4cde4e"
+          published_sha="$(grep -F " ${archive}" "$RUNNER_TEMP/${checksum_file}" | head -n 1 | awk '{print $1}')"
+          if [[ "$published_sha" != "$expected_sha" ]]; then
+            echo "O SHA-256 publicado pelo Blender não corresponde ao hash fixado." >&2
+            echo "Esperado: $expected_sha" >&2
+            echo "Publicado: ${published_sha:-ausente}" >&2
             exit 1
           fi
-          printf '%s  %s\n' "$expected_sha" "$RUNNER_TEMP/${archive}" | sha256sum --check
+          printf '%s  %s\\n' "$expected_sha" "$RUNNER_TEMP/${archive}" | sha256sum --check
           tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
           blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
           test -x "${blender_home}/blender"
@@ -298,14 +301,14 @@ jobs:
         if: steps.usd_exporter.outcome == 'success'
         run: |
           set -euo pipefail
-          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/build-ios-usdz.py
 
       - name: Render lightweight static thumbnails from exercise movements
         if: steps.model_mode.outputs.render_thumbnails == 'true'
         run: |
           set -euo pipefail
           mkdir -p .rendered/exercises assets/exercises
-          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" blender --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
+          LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s "-screen 0 1280x1024x24" "$BLENDER_BIN" --background --factory-startup --python-exit-code 1 --python scripts/render-exercise-thumbnails.py
           for image in .rendered/exercises/*.png; do
             id="$(basename "$image" .png)"
             cwebp -quiet -q 88 -m 6 -metadata none "$image" -o "assets/exercises/$id.webp"
