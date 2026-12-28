@@ -104,6 +104,12 @@
     .card-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.2),transparent 30%,transparent 72%,rgba(0,0,0,.55))}
     .card-visual{background:linear-gradient(145deg,#263f43 0%,#1b3037 48%,#101d27 100%)}
     .card-visual .exercise-thumb{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 52%;background:#142b31;image-rendering:auto}
+    .card-visual .exercise-card-viewer{position:absolute;inset:0;display:block;width:100%;height:100%;border:0;background:radial-gradient(ellipse at 50% 62%,rgba(57,215,208,.10),transparent 54%),#050b12;--poster-color:#050b12;touch-action:pan-y pinch-zoom}
+    .card-visual .card-ar-btn{position:absolute;left:10px;bottom:10px;z-index:4;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:6px 10px;border:1px solid rgba(118,232,219,.35);border-radius:99px;background:rgba(4,17,27,.86);color:#d9fff8;font-size:10px;font-weight:800;letter-spacing:.2px;box-shadow:0 5px 16px rgba(0,0,0,.28);backdrop-filter:blur(8px);cursor:pointer}
+    .card-visual .card-ar-btn:hover{background:rgba(10,67,67,.92);border-color:rgba(118,232,219,.65)}
+    .card-visual .card-ar-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+    .card-visual .fav-btn{z-index:5}
+    .card-visual .card-number{z-index:4}
 
     .hero-content{position:relative;z-index:1;max-width:56%}
     .hero-demo{position:absolute;z-index:1;right:2.5%;top:9%;width:39%;height:82%;border:1px solid rgba(115,229,224,.24);border-radius:18px;overflow:hidden;background:#02070c;box-shadow:0 14px 35px rgba(0,0,0,.3)}
@@ -878,9 +884,24 @@
 
   function cardMarkup(exercise, index) {
     const favorite = favorites.has(exercise.id);
+    const mobileSource = shouldUseMobileGLB() && exercise.mobileModel;
+    const modelSource = mobileSource || exercise.model || "";
+    const poster = "assets/exercises/" + exercise.id + ".webp?v=" + thumbnailRevision;
+    const animation = exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "";
+    const iosSource = exercise.iosModel || "";
+    const arModes = iosSource ? "webxr quick-look" : "webxr";
+    const preview = modelSource
+      ? '<model-viewer id="cardModel-' + exercise.id + '" class="exercise-card-viewer" src="' + escapeHTML(modelSource) +
+        '" poster="' + escapeHTML(poster) + '" alt="Prévia 3D animada de ' + escapeHTML(exercise.pt) +
+        '" camera-controls autoplay animation-name="' + escapeHTML(animation) +
+        '" ar ar-scale="fixed" ar-placement="floor" ar-modes="' + arModes +
+        '"' + (iosSource ? ' ios-src="' + escapeHTML(iosSource) + '"' : '') +
+        ' loading="lazy" reveal="auto" interaction-prompt="none" shadow-intensity="0.75" exposure="1.05" camera-orbit="0deg 75deg 145%" field-of-view="30deg"></model-viewer>' +
+        '<button class="card-ar-btn" type="button" data-card-ar="' + exercise.id + '" aria-label="Ver ' + escapeHTML(exercise.pt) + ' em realidade aumentada">◈ <span>Ver em AR</span></button>'
+      : '<img class="exercise-thumb" src="' + escapeHTML(poster) + '" alt="Demonstração do exercício ' + escapeHTML(exercise.pt) + '" loading="lazy" decoding="async" width="1280" height="720">';
     return '<article class="exercise-card">' +
       '<div class="card-visual">' +
-        '<img class="exercise-thumb" src="' + escapeHTML("assets/exercises/" + exercise.id + ".webp?v=" + thumbnailRevision) + '" alt="Demonstração do exercício ' + escapeHTML(exercise.pt) + '" loading="lazy" decoding="async" width="1280" height="720">' +
+        preview +
         '<span class="card-number">MOV. ' + String(index + 1).padStart(2,"0") + '</span>' +
         '<button class="fav-btn ' + (favorite ? "active" : "") + '" data-favorite="' + exercise.id + '" aria-label="' + (favorite ? "Remover dos favoritos" : "Adicionar aos favoritos") + '" aria-pressed="' + favorite + '">' + (favorite ? "♥" : "♡") + '</button>' +
       '</div>' +
@@ -1102,6 +1123,32 @@
   }));
 
   document.addEventListener("click", (event) => {
+    const cardArButton = event.target.closest("[data-card-ar]");
+    if (cardArButton) {
+      const exercise = findExercise(cardArButton.dataset.cardAr);
+      const viewer = $("#cardModel-" + cardArButton.dataset.cardAr);
+      const isIOSQuickLook = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (isIOSQuickLook && !exercise?.iosModel) {
+        alert("O USDZ animado deste exercício ainda não está disponível. O Quick Look automático deixaria o atleta parado.");
+        return;
+      }
+      if (!viewer || !viewer.activateAR || !viewer.canActivateAR) {
+        alert("A prévia 3D está disponível, mas este navegador não oferece AR compatível. Use Chrome com WebXR no Android ou Safari com o USDZ animado no iPhone.");
+        return;
+      }
+      try {
+        // Keep AR activation within this user click, as required by WebXR/Quick Look.
+        void viewer.activateAR().catch((error) => {
+          console.error("Falha ao abrir AR pelo cartão:", error);
+          alert("Não foi possível abrir a realidade aumentada. Verifique as permissões e tente novamente.");
+        });
+      } catch (error) {
+        console.error("Falha ao abrir AR pelo cartão:", error);
+        alert("Não foi possível abrir a realidade aumentada neste dispositivo.");
+      }
+      return;
+    }
     const detailsButton = event.target.closest("[data-details]");
     if (detailsButton) {
       openDetails(detailsButton.dataset.details);
