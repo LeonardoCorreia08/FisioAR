@@ -119,6 +119,37 @@ jobs:
           fi
           mkdir -p models/hero assets/exercises
 
+      - name: Download and verify self-hosted anatomy atlas
+        run: |
+          set -euo pipefail
+          mkdir -p assets/anatomy
+          target="assets/anatomy/male.glb"
+          expected_bytes=20633668
+          if [[ ! -f "$target" ]] || [[ "$(stat -c%s "$target")" -ne "$expected_bytes" ]]; then
+            rm -f "$target.tmp"
+            downloaded=false
+            asset_path="gh/SirwanAfifi/anatomy-atlas@1c4185438dec1e6a396c325c6e07655d05a79c0a/public/assets/anatomy/male.glb"
+            for host in cdn.jsdelivr.net fastly.jsdelivr.net gcore.jsdelivr.net; do
+              echo "Baixando atlas anatômico de $host"
+              if curl --fail --location --retry 2 --retry-all-errors --connect-timeout 20 --max-time 240 "https://$host/$asset_path" -o "$target.tmp"; then
+                actual_bytes="$(stat -c%s "$target.tmp")"
+                if [[ "$actual_bytes" -eq "$expected_bytes" ]]; then
+                  mv "$target.tmp" "$target"
+                  downloaded=true
+                  break
+                fi
+                echo "Tamanho inesperado em $host: $actual_bytes bytes" >&2
+              fi
+              rm -f "$target.tmp"
+            done
+            if [[ "$downloaded" != "true" ]]; then
+              echo "Não foi possível baixar o atlas anatômico completo." >&2
+              exit 1
+            fi
+          fi
+          test "$(stat -c%s "$target")" -eq "$expected_bytes"
+          echo "Atlas anatômico local verificado: $(stat -c%s "$target") bytes"
+
       - name: Prepare full model folders
         if: steps.model_mode.outputs.rebuild == 'true'
         run: |

@@ -231,6 +231,11 @@ if (mobileHero.bytes > 900_000 || mobileHero.bytes >= hero.bytes * 0.45 ||
   throw new Error(`Hero mobile não foi otimizado o suficiente: ${mobileHero.bytes} bytes, ${mobileHero.triangles} triângulos; base ${hero.bytes} bytes, ${hero.triangles} triângulos.`);
 }
 
+const anatomyModelPath = join(root, "assets", "anatomy", "male.glb");
+if (!existsSync(anatomyModelPath) || statSync(anatomyModelPath).size !== 20633668) {
+  throw new Error("Atlas anatômico local ausente ou incompleto. Esperados 20.633.668 bytes em assets/anatomy/male.glb.");
+}
+
 const iosManifestPath = join(iosExerciseDir, "manifest.json");
 const iosManifestExists = existsSync(iosManifestPath);
 const iosManifest = iosManifestExists
