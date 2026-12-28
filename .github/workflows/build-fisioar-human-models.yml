@@ -250,10 +250,23 @@ jobs:
           fi
           cp "$generated" models/hero/fisioar-polichinelo-lowpoly.glb
 
-      - name: Install Blender and WebP encoder
+      - name: Install official Blender with USD export support and WebP encoder
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y blender webp python3-numpy libegl1 libgl1 xvfb
+          sudo apt-get install -y webp python3-numpy libegl1 libgl1 xvfb curl xz-utils
+          version="5.2.0"
+          archive="blender-${version}-linux-x64.tar.xz"
+          base_url="https://download.blender.org/release/Blender5.2"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 600 "${base_url}/${archive}" -o "$RUNNER_TEMP/${archive}"
+          curl --fail --location --retry 3 --retry-all-errors --connect-timeout 20 --max-time 60 "${base_url}/${archive}.sha256" -o "$RUNNER_TEMP/${archive}.sha256"
+          (cd "$RUNNER_TEMP" && sha256sum --check "${archive}.sha256")
+          tar -xJf "$RUNNER_TEMP/${archive}" -C "$RUNNER_TEMP"
+          blender_home="$RUNNER_TEMP/blender-${version}-linux-x64"
+          test -x "${blender_home}/blender"
+          echo "${blender_home}" >> "$GITHUB_PATH"
+          "${blender_home}/blender" --version
+          "${blender_home}/blender" --background --factory-startup --python-expr "import bpy; bpy.ops.wm.usd_export.get_rna_type(); print('USD exporter available in official Blender', bpy.app.version_string)"
 
       - name: Attach equipment to animated rigs and ground exercise models
         if: steps.model_mode.outputs.attach_equipment == 'true'
