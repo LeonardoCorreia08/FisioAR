@@ -351,10 +351,10 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer" ar-placement="floor" loading="eager">
+          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="auto" ar-modes="webxr scene-viewer" ar-placement="floor" loading="eager">
             <div class="ar-placement-hint" id="arPlacementHint">Aponte para o piso e mova o celular devagar para posicionar o atleta.</div>
             <div class="ar-playback-controls" id="arPlaybackControls" role="group" aria-label="Controles do exercício em realidade aumentada">
-              <div class="ar-playback-heading"><strong id="arPlaybackTitle">Movimento em execução</strong><span>ESCALA REAL · 1:1</span></div>
+              <div class="ar-playback-heading"><strong id="arPlaybackTitle">Movimento em execução</strong><span>ESCALA AJUSTÁVEL</span></div>
               <div class="ar-playback-buttons">
                 <button type="button" class="ar-control-btn ar-control-play" id="arPlayModel" aria-label="Reproduzir movimento">▶ Play</button>
                 <button type="button" class="ar-control-btn" id="arPauseModel" aria-label="Pausar movimento">Ⅱ Pause</button>
@@ -921,7 +921,7 @@
       ? '<model-viewer id="cardModel-' + exercise.id + '" class="exercise-card-viewer" src="' + escapeHTML(modelSource) +
         '" poster="' + escapeHTML(poster) + '" alt="Prévia 3D animada de ' + escapeHTML(exercise.pt) +
         '" camera-controls autoplay animation-name="' + escapeHTML(animation) +
-        '" ar ar-scale="fixed" ar-placement="floor" ar-modes="' + arModes +
+        '" ar ar-scale="auto" ar-placement="floor" ar-modes="' + arModes +
         '"' + (iosSource ? ' ios-src="' + escapeHTML(iosSource) + '"' : '') +
         ' loading="lazy" reveal="auto" interaction-prompt="none" shadow-intensity="0.75" exposure="1.05" camera-orbit="0deg 75deg 145%" field-of-view="30deg"></model-viewer>' +
         '<button class="card-ar-btn" type="button" data-card-ar="' + exercise.id + '" aria-label="Ver ' + escapeHTML(exercise.pt) + ' em realidade aumentada">◈ <span>Ver em AR</span></button>'
@@ -1087,11 +1087,11 @@
     $("#detailTitle").textContent = exercise.pt + " (" + exercise.name + ")";
     $("#stageLabel").textContent = exercise.pt;
     const heightLabel = exercise.heightMeters
-      ? "Altura do avatar: " + exercise.heightMeters.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " m · escala AR 1:1."
-      : "Escala AR fixa em 1:1 · tamanho original do avatar.";
+      ? "Altura do avatar: " + exercise.heightMeters.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " m · tamanho inicial real; ajuste com pinça."
+      : "Escala inicial em tamanho real · ajuste com pinça no AR.";
     const arPlaybackHint = exercise.iosModel
-      ? "No WebXR, use Play/Pause sobre a câmera; no iPhone, o Quick Look possui controles nativos de animação."
-      : "No WebXR, use Play/Pause sobre a câmera. O AR animado do iPhone será liberado quando o USDZ com animação estiver disponível.";
+      ? "No WebXR e no Scene Viewer, ajuste o tamanho com gesto de pinça. No iPhone, diminua ou aumente o avatar com dois dedos no Quick Look."
+      : "No WebXR e no Scene Viewer, ajuste o tamanho com gesto de pinça. O Quick Look do iPhone também permite redimensionar com dois dedos quando o USDZ estiver disponível.";
     $("#modelScaleHint").textContent = heightLabel + " " + arPlaybackHint;
 
     const model = $("#detailModel");
