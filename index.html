@@ -351,7 +351,7 @@
     <div class="modal-content">
       <div class="model-column">
         <div class="model-stage">
-          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr" ar-placement="floor" loading="eager">
+          <model-viewer id="detailModel" src="" alt="Modelo humano animado em escala real do exercício" camera-controls touch-action="none" orbit-sensitivity="1.35" camera-orbit="0deg 75deg 110%" scale="1 1 1" shadow-intensity="1.15" exposure="1.12" skybox-image="https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/gym_01_1k.hdr" autoplay animation-name="Armature|mixamo.com|Layer0" ar ar-scale="fixed" ar-modes="webxr scene-viewer" ar-placement="floor" loading="eager">
             <div class="ar-placement-hint" id="arPlacementHint">Aponte para o piso e mova o celular devagar para posicionar o atleta.</div>
             <div class="ar-playback-controls" id="arPlaybackControls" role="group" aria-label="Controles do exercício em realidade aumentada">
               <div class="ar-playback-heading"><strong id="arPlaybackTitle">Movimento em execução</strong><span>ESCALA REAL · 1:1</span></div>
@@ -631,7 +631,7 @@
     adductors:["adductors"],
     hamstrings:["hamstrings"],
     calves:["calves","tibialis"],
-    "hip-flexors":[]
+    "hip-flexors":["quads"]
   };
   let anatomyViewerState = null;
   let anatomyViewerPromise = null;
@@ -698,12 +698,25 @@
 
       const loader = new GLTFLoader();
       loader.setMeshoptDecoder(MeshoptDecoder);
-      const loaded = await loader.loadAsync(manifest.model.url,(event) => {
-        if (event.lengthComputable && event.total) {
-          const percent = Math.round(event.loaded/event.total*100);
-          status.textContent = "Carregando anatomia detalhada · " + percent + "%";
+      loader.setCrossOrigin("anonymous");
+      const modelUrls = [manifest.model.url, manifest.model.fallbackUrl].filter(Boolean);
+      let loaded = null;
+      let loadError = null;
+      for (const modelUrl of modelUrls) {
+        try {
+          loaded = await loader.loadAsync(modelUrl,(event) => {
+            if (event.lengthComputable && event.total) {
+              const percent = Math.round(event.loaded/event.total*100);
+              status.textContent = "Carregando anatomia detalhada · " + percent + "%";
+            }
+          });
+          break;
+        } catch (error) {
+          loadError = error;
+          console.warn("Falha ao carregar atlas anatômico por " + modelUrl, error);
         }
-      });
+      }
+      if (!loaded) throw loadError || new Error("O atlas anatômico não pôde ser carregado.");
       const muscleMeshes = [];
       loaded.scene.traverse((object) => {
         if (!object.isMesh) return;
@@ -729,11 +742,16 @@
         muscleMeshes.push({mesh:object,region,materials:clones});
       });
       scene.add(loaded.scene);
+      if (muscleMeshes.length < 80) {
+        throw new Error("O atlas carregou, mas só " + muscleMeshes.length + " regiões musculares foram reconhecidas; esperado pelo menos 80.");
+      }
 
       function setActiveGroups(groups) {
         const selected = new Set(groups);
+        let activeCount = 0;
         for (const entry of muscleMeshes) {
           const active = selected.has(entry.region.muscle);
+          if (active) activeCount += 1;
           for (const material of entry.materials) {
             if (material.color) material.color.set(active ? "#ff657b" : "#687984");
             if (material.emissive) material.emissive.set(active ? "#6e1528" : "#0c1720");
@@ -741,6 +759,10 @@
             material.needsUpdate = true;
           }
         }
+        status.textContent = activeCount
+          ? activeCount + " estruturas anatômicas destacadas · arraste para girar"
+          : "Nenhuma estrutura corresponde aos músculos selecionados.";
+        return activeCount;
       }
       setActiveGroups(activeAnatomyGroups);
 
@@ -773,8 +795,11 @@
         if (raf) cancelAnimationFrame(raf);
         raf = 0;
       };
-      const resizeObserver = new ResizeObserver(() => { resize(); if (visible && !raf) start(); });
-      resizeObserver.observe(mount);
+      const resizeObserver = typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => { resize(); if (visible && !raf) start(); })
+        : null;
+      if (resizeObserver) resizeObserver.observe(mount);
+      else window.addEventListener("resize", resize, {passive:true});
       controls.addEventListener("change",() => { if (visible && !raf) start(); });
 
       const state = {
@@ -793,7 +818,8 @@
         },
         dispose() {
           stop();
-          resizeObserver.disconnect();
+          if (resizeObserver) resizeObserver.disconnect();
+          else window.removeEventListener("resize", resize);
           controls.dispose();
           scene.traverse((object) => {
             if (object.isMesh) {
@@ -809,7 +835,7 @@
       return state;
     })().catch((error) => {
       console.error("FisioAR: falha ao abrir anatomia 3D.",error);
-      $("#anatomyViewStatus").textContent = "Não foi possível abrir o atlas 3D. Verifique a conexão e tente novamente.";
+      $("#anatomyViewStatus").textContent = "Falha ao carregar o atlas muscular: " + (error?.message || "erro desconhecido") + ". Os grupos musculares continuam listados abaixo.";
       anatomyViewerPromise = null;
       return null;
     });
@@ -890,7 +916,7 @@
     const poster = "assets/exercises/" + exercise.id + ".webp?v=" + thumbnailRevision;
     const animation = exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "";
     const iosSource = exercise.iosModel || "";
-    const arModes = iosSource ? "webxr quick-look" : "webxr";
+    const arModes = iosSource ? "webxr scene-viewer quick-look" : "webxr scene-viewer";
     const preview = modelSource
       ? '<model-viewer id="cardModel-' + exercise.id + '" class="exercise-card-viewer" src="' + escapeHTML(modelSource) +
         '" poster="' + escapeHTML(poster) + '" alt="Prévia 3D animada de ' + escapeHTML(exercise.pt) +
@@ -917,6 +943,31 @@
     '</article>';
   }
 
+  function bindCardModelAnimations() {
+    document.querySelectorAll("#exerciseGrid .exercise-card-viewer").forEach((model) => {
+      if (model.dataset.fisioarPlaybackBound === "true") return;
+      model.dataset.fisioarPlaybackBound = "true";
+      const resume = async () => {
+        try {
+          await model.updateComplete;
+          const clips = model.availableAnimations || [];
+          if (!clips.length) return;
+          const selected = model.getAttribute("animation-name");
+          if (!clips.includes(selected)) model.setAttribute("animation-name", clips[0]);
+          model.play({repetitions:Infinity});
+        } catch (error) {
+          console.warn("Falha ao iniciar animação do cartão " + model.id, error);
+        }
+      };
+      model.addEventListener("load", () => { void resume(); });
+      model.addEventListener("ar-status", (event) => {
+        const status = event.detail?.status;
+        if (status === "session-started" || status === "object-placed") void resume();
+      });
+      if (model.loaded && model.availableAnimations?.length) void resume();
+    });
+  }
+
   function renderCatalog() {
     
     const query = $("#searchInput").value.trim().toLocaleLowerCase("pt-BR");
@@ -930,6 +981,7 @@
     $("#exerciseGrid").innerHTML = filtered.length
       ? filtered.map(cardMarkup).join("")
       : '<div class="empty" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>Nenhum exercício encontrado</h3><p>Tente outro termo ou limpe os filtros.</p></div>';
+    bindCardModelAnimations();
     document.querySelectorAll("#quickFilters .chip").forEach((chip) => chip.classList.toggle("active", chip.dataset.group === group));
   }
 
@@ -1048,11 +1100,11 @@
     model.removeAttribute("ios-src");
     if (exercise.iosModel) {
       model.setAttribute("ios-src", exercise.iosModel);
-      model.setAttribute("ar-modes","webxr quick-look");
+      model.setAttribute("ar-modes","webxr scene-viewer quick-look");
     } else {
       // Never allow Quick Look to silently create a static USDZ: the generated
       // USDZ conversion in model-viewer does not preserve skeletal animation.
-      model.setAttribute("ar-modes","webxr");
+      model.setAttribute("ar-modes","webxr scene-viewer");
     }
 
     model.setAttribute("skybox-image",FISIOAR_GYM_HDR);

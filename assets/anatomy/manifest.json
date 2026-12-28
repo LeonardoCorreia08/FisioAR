@@ -3,7 +3,8 @@
   "model": {
     "id": "male",
     "label": "Male anatomical model",
-    "url": "https://raw.githubusercontent.com/SirwanAfifi/anatomy-atlas/1c4185438dec1e6a396c325c6e07655d05a79c0a/public/assets/anatomy/male.glb"
+    "url": "https://cdn.jsdelivr.net/gh/SirwanAfifi/anatomy-atlas@1c4185438dec1e6a396c325c6e07655d05a79c0a/public/assets/anatomy/male.glb",
+    "fallbackUrl": "https://raw.githubusercontent.com/SirwanAfifi/anatomy-atlas/1c4185438dec1e6a396c325c6e07655d05a79c0a/public/assets/anatomy/male.glb"
   },
   "regions": [
     {
