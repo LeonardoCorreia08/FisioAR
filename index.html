@@ -181,6 +181,8 @@
     .stage-label{position:absolute;left:12px;bottom:12px;padding:6px 10px;border-radius:99px;background:rgba(5,15,26,.67);border:1px solid rgba(255,255,255,.12);font-size:9px;color:#bcd5e6;pointer-events:none}
     .model-actions{display:flex;gap:8px;flex-wrap:wrap}
     .model-actions .btn{flex:1}
+    .model-view-actions{margin-top:-5px;align-items:center}
+    .model-view-actions .btn{min-width:82px}
     .muscle-panel{margin-top:3px;padding:16px;border:1px solid rgba(255,112,128,.25);border-radius:17px;background:linear-gradient(145deg,rgba(20,35,48,.96),rgba(11,25,38,.96));box-shadow:0 14px 34px rgba(0,0,0,.18)}
     .muscle-panel[hidden]{display:none}
     .muscle-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
@@ -369,6 +371,13 @@
           <button class="btn" id="resetModel">↺ Reiniciar</button>
           <button class="btn" id="toggleMuscles" aria-expanded="false" aria-controls="musclePanel">◎ Mostrar músculos</button>
           <button class="btn" id="openAR">◈ Abrir AR</button>
+        </div>
+        <div class="model-actions model-view-actions" role="group" aria-label="Ajustes de zoom e enquadramento da prévia 3D">
+          <button class="btn" type="button" id="zoomOutModel" aria-label="Diminuir zoom">− Zoom</button>
+          <button class="btn" type="button" id="zoomInModel" aria-label="Aumentar zoom">＋ Zoom</button>
+          <button class="btn" type="button" id="rotateLeftModel" aria-label="Girar para a esquerda">↶ Girar</button>
+          <button class="btn" type="button" id="rotateRightModel" aria-label="Girar para a direita">↷ Girar</button>
+          <button class="btn" type="button" id="frameModel">↺ Enquadrar</button>
         </div>
         <div class="muscle-panel" id="musclePanel" hidden>
           <div class="muscle-panel-heading">
@@ -862,6 +871,8 @@
   let currentSection = "catalog";
   let modelsReady = false;
   let thumbnailRevision = "initial";
+  let modelViewSaveTimer = null;
+  const MODEL_VIEW_STATE_KEY = "fisioar_model_view_state_v1";
 
   const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
@@ -869,6 +880,65 @@
 
   const levelClass = (level) => level === "Iniciante" ? "beginner" : level === "Avançado" ? "advanced" : "intermediate";
   const findExercise = (id) => EXERCISES.find((exercise) => exercise.id === id);
+
+  function quickLookSource(source) {
+    if (!source) return "";
+    const url = new URL(source, window.location.href);
+    url.hash = "allowsContentScaling=1";
+    return url.href;
+  }
+
+  function readModelViewStates() {
+    try {
+      const value = JSON.parse(localStorage.getItem(MODEL_VIEW_STATE_KEY) || "{}");
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch (error) {
+      console.warn("Não foi possível ler o enquadramento salvo:", error);
+      return {};
+    }
+  }
+
+  function persistModelViewState() {
+    const model = $("#detailModel");
+    if (!currentExercise || !model || !model.loaded ||
+        typeof model.getCameraOrbit !== "function" || typeof model.getCameraTarget !== "function") return;
+    try {
+      const orbit = model.getCameraOrbit();
+      const target = model.getCameraTarget();
+      const fieldOfView = model.getFieldOfView();
+      const states = readModelViewStates();
+      states[currentExercise.id] = {
+        cameraOrbit: orbit.toString(),
+        cameraTarget: target.toString(),
+        fieldOfView: Number.isFinite(fieldOfView) ? String(fieldOfView) + "deg" : "auto",
+        savedAt: Date.now()
+      };
+      localStorage.setItem(MODEL_VIEW_STATE_KEY, JSON.stringify(states));
+    } catch (error) {
+      console.warn("Não foi possível salvar o enquadramento:", error);
+    }
+  }
+
+  function scheduleModelViewSave() {
+    if (modelViewSaveTimer !== null) window.clearTimeout(modelViewSaveTimer);
+    modelViewSaveTimer = window.setTimeout(() => {
+      modelViewSaveTimer = null;
+      persistModelViewState();
+    }, 220);
+  }
+
+  function restoreModelViewState(model, exerciseId) {
+    const state = readModelViewStates()[exerciseId];
+    if (!state || !state.cameraOrbit || !state.cameraTarget) return;
+    try {
+      model.cameraOrbit = state.cameraOrbit;
+      model.cameraTarget = state.cameraTarget;
+      model.fieldOfView = state.fieldOfView || "auto";
+      model.jumpCameraToGoal();
+    } catch (error) {
+      console.warn("Não foi possível restaurar o enquadramento:", error);
+    }
+  }
 
   function saveFavorites() {
     localStorage.setItem("fisioar_favs", JSON.stringify([...favorites]));
@@ -915,7 +985,7 @@
     const modelSource = exercise.mobileModel || exercise.model || "";
     const poster = "assets/exercises/" + exercise.id + ".webp?v=" + thumbnailRevision;
     const animation = exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "";
-    const iosSource = exercise.iosModel || "";
+    const iosSource = exercise.iosModel ? quickLookSource(exercise.iosModel) : "";
     const arModes = iosSource ? "webxr scene-viewer quick-look" : "webxr scene-viewer";
     const preview = modelSource
       ? '<model-viewer id="cardModel-' + exercise.id + '" class="exercise-card-viewer" src="' + escapeHTML(modelSource) +
@@ -1078,9 +1148,40 @@
     updateExercisePlaybackUI(false, "Movimento pausado.");
   }
 
+  function changeDetailZoom(direction) {
+    const model = $("#detailModel");
+    if (!model || !model.loaded || typeof model.zoom !== "function") return;
+    model.zoom(direction);
+    model.jumpCameraToGoal();
+  }
+
+  function rotateDetailView(direction) {
+    const model = $("#detailModel");
+    if (!model || !model.loaded || typeof model.getCameraOrbit !== "function") return;
+    const orbit = model.getCameraOrbit();
+    orbit.theta += direction * (Math.PI / 12);
+    model.cameraOrbit = orbit.toString();
+    model.jumpCameraToGoal();
+  }
+
+  function resetDetailFraming() {
+    const model = $("#detailModel");
+    if (!model) return;
+    model.cameraOrbit = "0deg 75deg 110%";
+    model.cameraTarget = "auto auto auto";
+    model.fieldOfView = "auto";
+    model.jumpCameraToGoal();
+    persistModelViewState();
+  }
+
   function openDetails(id) {
     const exercise = findExercise(id);
     if (!exercise) return;
+    if (modelViewSaveTimer !== null) {
+      window.clearTimeout(modelViewSaveTimer);
+      modelViewSaveTimer = null;
+    }
+    persistModelViewState();
     currentExercise = exercise;
     recordView(exercise);
     
@@ -1090,8 +1191,8 @@
       ? "Altura do avatar: " + exercise.heightMeters.toLocaleString("pt-BR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " m · tamanho inicial real; ajuste com pinça."
       : "Escala inicial em tamanho real · ajuste com pinça no AR.";
     const arPlaybackHint = exercise.iosModel
-      ? "No WebXR e no Scene Viewer, ajuste o tamanho com gesto de pinça. No iPhone, diminua ou aumente o avatar com dois dedos no Quick Look."
-      : "No WebXR e no Scene Viewer, ajuste o tamanho com gesto de pinça. O Quick Look do iPhone também permite redimensionar com dois dedos quando o USDZ estiver disponível.";
+      ? "Na prévia 3D, zoom e enquadramento são salvos automaticamente por exercício. No iPhone, o Quick Look controla escala e rotação dentro da sessão AR; o site não recebe esses valores ao fechar o Quick Look."
+      : "Na prévia 3D, zoom e enquadramento são salvos automaticamente por exercício. No WebXR e no Scene Viewer, ajuste o tamanho com pinça durante a sessão AR.";
     $("#modelScaleHint").textContent = heightLabel + " " + arPlaybackHint;
 
     const model = $("#detailModel");
@@ -1099,7 +1200,7 @@
     model.removeAttribute("src");
     model.removeAttribute("ios-src");
     if (exercise.iosModel) {
-      model.setAttribute("ios-src", exercise.iosModel);
+      model.setAttribute("ios-src", quickLookSource(exercise.iosModel));
       model.setAttribute("ar-modes","webxr scene-viewer quick-look");
     } else {
       // Never allow Quick Look to silently create a static USDZ: the generated
@@ -1118,6 +1219,7 @@
     model.addEventListener("load", async () => {
       try {
         await model.updateComplete;
+        restoreModelViewState(model, exercise.id);
         const selectedClip = exercise.animation || EXERCISE_ANIMATIONS[exercise.id] || "";
         if (model.availableAnimations && model.availableAnimations.includes(selectedClip)) {
           await playExerciseModel(true);
@@ -1153,6 +1255,11 @@
   }
 
   function closeDetails() {
+    if (modelViewSaveTimer !== null) {
+      window.clearTimeout(modelViewSaveTimer);
+      modelViewSaveTimer = null;
+    }
+    persistModelViewState();
     const detailModel = $("#detailModel");
     detailModel.pause();
     detailModel.removeAttribute("src");
@@ -1295,6 +1402,12 @@
       void playExerciseModel(true);
     }
   });
+  $("#zoomOutModel").addEventListener("click", () => changeDetailZoom(-1));
+  $("#zoomInModel").addEventListener("click", () => changeDetailZoom(1));
+  $("#rotateLeftModel").addEventListener("click", () => rotateDetailView(-1));
+  $("#rotateRightModel").addEventListener("click", () => rotateDetailView(1));
+  $("#frameModel").addEventListener("click", resetDetailFraming);
+  $("#detailModel").addEventListener("camera-change", scheduleModelViewSave);
   $("#openAR").addEventListener("click", async () => {
     const model = $("#detailModel");
     const isIOSQuickLook = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
